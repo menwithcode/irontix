@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gym App Admin</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="signin" class="signin hidden">
+  <div class="logo">G</div>
+  <h1>Gym App Admin</h1>
+  <p class="muted">Sign in with an authorised Google account.</p>
+  <div id="g-btn"></div>
+  <div id="signin-msg" class="msg hidden"></div>
+</div>
+<div id="shell" class="shell hidden">
+  <aside class="side" id="side">
+    <div class="brand"><div class="logo sm">G</div><span>Gym App Admin</span></div>
+    <nav id="nav"></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main class="main">
+    <header class="top">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" class="ic"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <h1 id="title">Overview</h1>
+      <div class="tools">
+        <div class="seg" id="range" role="group" aria-label="Date range">
+          <button data-days="1">Today</button><button data-days="7">7 days</button><button data-days="30" class="on">30 days</button><button data-days="90">90 days</button>
+        </div>
+        <label class="toggle-wrap" id="cmp-wrap"><span class="muted small">Compare to previous</span><input type="checkbox" id="cmp"><span class="toggle"></span></label>
+        <span class="chip">IST</span>
+        <button class="icon-btn" id="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" class="ic"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></button>
+        <span class="muted small" id="updated"></span>
+        <button class="avatar" id="avatar" title="Sign out">A</button>
+      </div>
+    </header>
+    <section id="view"></section>
+  </main>
+</div>
+<div id="tip" class="tip hidden"></div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script type="module" src="/src/admin.js"></script>
+</body>
+</html>

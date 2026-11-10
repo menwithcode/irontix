@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0e">
+<title>Gym App</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+  <section id="v-auth" class="view">
+    <div class="auth-card">
+      <div class="logo">G</div>
+      <h1>Gym App</h1>
+      <p class="muted">Push, pull and legs plans that grow with you. Continue with Google to sign in or create your account.</p>
+      <div id="g-btn" class="g-btn"></div>
+      <p id="g-unavailable" class="muted small hidden">Google sign-in is not available right now. Please try again later.</p>
+      <p id="auth-err" class="error hidden"></p>
+      <p class="muted small"><a href="/privacy.html" style="color:inherit">Privacy</a> &middot; <a href="/terms.html" style="color:inherit">Terms and health notice</a></p>
+    </div>
+  </section>
+
+  <section id="v-onboard" class="view hidden">
+    <div class="page">
+      <h1>Set up your plan</h1>
+      <p class="muted">Three quick questions. You can change any of them later.</p>
+      <form id="onboard-form"></form>
+      <p id="onboard-err" class="error hidden"></p>
+    </div>
+  </section>
+
+  <section id="v-main" class="view hidden chat-view">
+    <header class="top-bar">
+      <nav class="pills" aria-label="Main">
+        <button data-act="panel" data-name="dashboard">Dashboard</button>
+        <button data-act="today">What to do today</button>
+        <button data-act="panel" data-name="library">Library</button>
+      </nav>
+      <button class="icon-btn" data-act="panel" data-name="people" aria-label="Manage plans">&#128101;</button>
+      <button class="icon-btn avatar" id="h-avatar" data-act="panel" data-name="settings" aria-label="Settings">?</button>
+    </header>
+    <div id="dock" class="dock"></div>
+    <main id="thread" class="thread"></main>
+    <footer class="composer-wrap">
+      <div class="chips" id="chips"></div>
+      <form id="chat-form" class="composer">
+        <input id="chat-in" placeholder="Ask coach anything..." maxlength="1000" autocomplete="off" enterkeyhint="send">
+        <button class="send" type="submit" aria-label="Send">&#8593;</button>
+      </form>
+    </footer>
+  </section>
+</div>
+
+<div id="player" class="player hidden" role="dialog" aria-modal="true" aria-label="Workout">
+  <div class="pl-progress"><div id="pl-bar"></div></div>
+  <div class="pl-top">
+    <div><div id="pl-counter" class="small muted"></div><div class="pl-clock">&#9201; <span id="pl-clock">0:00</span></div></div>
+    <div class="row">
+      <button class="icon-btn" data-act="pl-swap" aria-label="Swap exercise">&#8644;</button>
+      <button class="icon-btn" id="pl-pause" data-act="pl-pause" aria-label="Pause">&#10074;&#10074;</button>
+      <button class="icon-btn" data-act="pl-close" aria-label="End workout">&times;</button>
+    </div>
+  </div>
+  <div id="pl-body" class="pl-body"></div>
+  <div id="pl-rest" class="pl-rest hidden"></div>
+  <div id="pl-foot" class="pl-foot"></div>
+</div>
+
+<div id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
+  <div class="sheet-body">
+    <button class="sheet-back hidden" id="sheet-back" data-act="back" aria-label="Back">&lsaquo; Back</button>
+    <button class="sheet-close" data-act="close-sheet" aria-label="Close">&times;</button>
+    <div id="sheet-content"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

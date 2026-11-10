@@ -1,0 +1,15 @@
+plan_code,day_number,weekday,category
+ppl_3day,1,Mon,push
+ppl_3day,2,Tue,rest
+ppl_3day,3,Wed,pull
+ppl_3day,4,Thu,rest
+ppl_3day,5,Fri,legs
+ppl_3day,6,Sat,rest
+ppl_3day,7,Sun,rest
+ppl_6day,1,Mon,push
+ppl_6day,2,Tue,pull
+ppl_6day,3,Wed,legs
+ppl_6day,4,Thu,push
+ppl_6day,5,Fri,pull
+ppl_6day,6,Sat,legs
+ppl_6day,7,Sun,rest

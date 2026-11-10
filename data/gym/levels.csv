@@ -1,0 +1,5 @@
+level,onboarding_label,sort_order,visible_levels,exercises_push,exercises_pull,exercises_legs
+easy,Beginner,1,easy,3,3,5
+medium,Little Experienced,2,easy|medium,5,5,5
+hard,Pro,3,easy|medium|hard,6,6,6
+pro,Elite,4,easy|medium|hard|pro,7,7,7

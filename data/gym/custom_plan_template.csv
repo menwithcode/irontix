@@ -1,0 +1,16 @@
+day_number,weekday,day_label,order,exercise_key,start_weight_kg
+1,mon,Push Focus,1,barbell_bench_press,40.0
+1,mon,Push Focus,2,dumbbell_seated_shoulder_press,10.0
+1,mon,Push Focus,3,cable_pushdown,15.0
+1,mon,Push Focus,4,dumbbell_lateral_raise,7.5
+1,mon,Push Focus,5,close_grip_push_up,0.0
+2,wed,Pull Focus,1,barbell_bent_over_row,40.0
+2,wed,Pull Focus,2,cable_pulldown_wide_bar,30.0
+2,wed,Pull Focus,3,barbell_curl,20.0
+2,wed,Pull Focus,4,barbell_wrist_curl_over_bench,15.0
+2,wed,Pull Focus,5,cable_hammer_curl_rope,12.5
+3,fri,Legs Focus,1,barbell_full_squat,50.0
+3,fri,Legs Focus,2,barbell_romanian_deadlift,50.0
+3,fri,Legs Focus,3,barbell_lunge,35.0
+3,fri,Legs Focus,4,barbell_seated_calf_raise,25.0
+3,fri,Legs Focus,5,dead_bug,0.0

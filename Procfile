@@ -1,0 +1,1 @@
+web: alembic upgrade head && python -m app.gym.loader && gunicorn wsgi:app --worker-class gthread --workers 2 --threads 8 --max-requests 500 --max-requests-jitter 50 --timeout 300 --bind 0.0.0.0:$PORT

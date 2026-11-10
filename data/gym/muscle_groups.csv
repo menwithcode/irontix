@@ -1,0 +1,12 @@
+category,muscle_group,display_name,sort_order
+push,chest,Chest,1
+push,shoulders,Shoulders,2
+push,triceps,Triceps,3
+pull,back,Back,4
+pull,biceps,Biceps,5
+pull,forearms,Forearms,6
+legs,quads,Quads,7
+legs,hamstrings,Hamstrings,8
+legs,glutes,Glutes,9
+legs,calves,Calves,10
+legs,abs,Abs,11

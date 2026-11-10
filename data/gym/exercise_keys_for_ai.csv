@@ -1,0 +1,1276 @@
+exercise_key,name,category,muscle_group,level,equipment,is_curated
+lever_chest_press,Lever Chest Press,push,chest,easy,machine,TRUE
+cable_standing_fly,Cable Standing Fly,push,chest,easy,cable,TRUE
+cable_incline_fly,Cable Incline Fly,push,chest,easy,cable,TRUE
+cable_bench_press,Cable Bench Press,push,chest,easy,cable,TRUE
+cable_decline_fly,Cable Decline Fly,push,chest,easy,cable,TRUE
+assisted_chest_dip_kneeling,Assisted Chest Dip (Kneeling),push,chest,easy,machine,TRUE
+assisted_seated_pectoralis_major_stretch_with_stability_ball,Assisted Seated Pectoralis Major Stretch With Stability Ball,push,chest,easy,machine,FALSE
+assisted_wide_grip_chest_dip_kneeling,Assisted Wide-grip Chest Dip (kneeling),push,chest,easy,machine,FALSE
+behind_head_chest_stretch,Behind Head Chest Stretch,push,chest,easy,machine,FALSE
+cable_decline_fly_id_0158,Cable Decline Fly (ID 0158),push,chest,easy,cable,FALSE
+cable_decline_one_arm_press,Cable Decline One Arm Press,push,chest,easy,cable,FALSE
+cable_decline_press,Cable Decline Press,push,chest,easy,cable,FALSE
+cable_low_fly,Cable Low Fly,push,chest,easy,cable,FALSE
+cable_lying_fly,Cable Lying Fly,push,chest,easy,cable,FALSE
+cable_middle_fly,Cable Middle Fly,push,chest,easy,cable,FALSE
+cable_one_arm_decline_chest_fly,Cable One Arm Decline Chest Fly,push,chest,easy,cable,FALSE
+cable_one_arm_fly_on_exercise_ball,Cable One Arm Fly On Exercise Ball,push,chest,easy,cable,FALSE
+cable_one_arm_lateral_bent_over,Cable One Arm Lateral Bent-over,push,chest,easy,cable,FALSE
+cable_one_arm_press_on_exercise_ball,Cable One Arm Press On Exercise Ball,push,chest,easy,cable,FALSE
+cable_press_on_exercise_ball,Cable Press On Exercise Ball,push,chest,easy,cable,FALSE
+cable_seated_chest_press,Cable Seated Chest Press,push,chest,easy,cable,FALSE
+cable_standing_fly_id_0227,Cable Standing Fly (ID 0227),push,chest,easy,cable,FALSE
+cable_standing_up_straight_crossovers,Cable Standing Up Straight Crossovers,push,chest,easy,cable,FALSE
+cable_upper_chest_crossovers,Cable Upper Chest Crossovers,push,chest,easy,cable,FALSE
+lever_chest_press_vertical,Lever Chest Press (Vertical),push,chest,easy,machine,FALSE
+lever_decline_chest_press,Lever Decline Chest Press,push,chest,easy,machine,FALSE
+lever_seated_fly,Lever Seated Fly,push,chest,easy,machine,FALSE
+lever_standing_chest_press,Lever Standing Chest Press,push,chest,easy,machine,FALSE
+machine_inner_chest_press,Machine Inner Chest Press,push,chest,easy,machine,FALSE
+barbell_bench_press,Barbell Bench Press,push,chest,medium,barbell,TRUE
+dumbbell_incline_bench_press,Dumbbell Incline Bench Press,push,chest,medium,dumbbell,TRUE
+dumbbell_bench_press,Dumbbell Bench Press,push,chest,medium,dumbbell,TRUE
+push_up,Push-Up,push,chest,medium,body weight,TRUE
+dumbbell_decline_bench_press,Dumbbell Decline Bench Press,push,chest,medium,dumbbell,TRUE
+barbell_reverse_grip_incline_bench_press,Barbell Reverse Grip Incline Bench Press,push,chest,medium,barbell,FALSE
+barbell_wide_bench_press,Barbell Wide Bench Press,push,chest,medium,barbell,FALSE
+barbell_wide_reverse_grip_bench_press,Barbell Wide Reverse Grip Bench Press,push,chest,medium,barbell,FALSE
+dumbbell_one_arm_bench_fly,Dumbbell One Arm Bench Fly,push,chest,medium,dumbbell,FALSE
+dumbbell_reverse_bench_press,Dumbbell Reverse Bench Press,push,chest,medium,dumbbell,FALSE
+barbell_incline_bench_press,Barbell Incline Bench Press,push,chest,hard,barbell,TRUE
+barbell_decline_bench_press,Barbell Decline Bench Press,push,chest,hard,barbell,TRUE
+dumbbell_fly,Dumbbell Fly,push,chest,hard,dumbbell,TRUE
+cable_incline_bench_press,Cable Incline Bench Press,push,chest,hard,cable,TRUE
+barbell_decline_wide_grip_press,Barbell Decline Wide-grip Press,push,chest,hard,barbell,FALSE
+barbell_reverse_grip_decline_bench_press,Barbell Reverse Grip Decline Bench Press,push,chest,hard,barbell,FALSE
+chest_dip,Chest Dip,push,chest,hard,body weight,FALSE
+chest_dip_on_dip_pull_up_cage,Chest Dip (on Dip-pull-up Cage),push,chest,hard,body weight,FALSE
+chest_dip_on_straight_bar,Chest Dip On Straight Bar,push,chest,hard,body weight,FALSE
+chest_tap_push_up_male,Chest Tap Push-up (male),push,chest,hard,body weight,FALSE
+clock_push_up,Clock Push-up,push,chest,hard,body weight,FALSE
+decline_push_up,Decline Push-up,push,chest,hard,body weight,FALSE
+dumbbell_decline_bench_press_id_0301,Dumbbell Decline Bench Press (ID 0301),push,chest,hard,dumbbell,FALSE
+dumbbell_decline_hammer_press,Dumbbell Decline Hammer Press,push,chest,hard,dumbbell,FALSE
+dumbbell_decline_one_arm_fly,Dumbbell Decline One Arm Fly,push,chest,hard,dumbbell,FALSE
+dumbbell_decline_twist_fly,Dumbbell Decline Twist Fly,push,chest,hard,dumbbell,FALSE
+dumbbell_one_arm_decline_chest_press,Dumbbell One Arm Decline Chest Press,push,chest,hard,dumbbell,FALSE
+full_planche_push_up,Full Planche Push-up,push,chest,hard,body weight,FALSE
+incline_push_up,Incline Push-up,push,chest,hard,body weight,FALSE
+incline_push_up_on_box,Incline Push-up (on Box),push,chest,hard,body weight,FALSE
+incline_reverse_grip_push_up,Incline Reverse Grip Push-up,push,chest,hard,body weight,FALSE
+kettlebell_plyo_push_up,Kettlebell Plyo Push-up,push,chest,hard,kettlebell,FALSE
+kneeling_push_up_male,Kneeling Push-up (male),push,chest,hard,body weight,FALSE
+korean_dips,Korean Dips,push,chest,hard,body weight,FALSE
+modified_hindu_push_up_male,Modified Hindu Push-up (male),push,chest,hard,body weight,FALSE
+push_up_bosu_ball,Push-up (bosu Ball),push,chest,hard,other,FALSE
+push_up_wall,Push-up (wall),push,chest,hard,body weight,FALSE
+push_up_wall_var_0659,Push-up (wall) (Var 0659),push,chest,hard,body weight,FALSE
+push_up_medicine_ball,Push-up Medicine Ball,push,chest,hard,other,FALSE
+push_up_plus,Push-up Plus,push,chest,hard,body weight,FALSE
+raise_single_arm_push_up,Raise Single Arm Push-up,push,chest,hard,body weight,FALSE
+scapula_push_up,Scapula Push-up,push,chest,hard,body weight,FALSE
+shoulder_tap_push_up,Shoulder Tap Push-up,push,chest,hard,body weight,FALSE
+smith_decline_bench_press,Smith Decline Bench Press,push,chest,hard,smith machine,FALSE
+smith_decline_reverse_grip_press,Smith Decline Reverse-grip Press,push,chest,hard,smith machine,FALSE
+smith_machine_reverse_decline_close_grip_bench_press,Smith Machine Reverse Decline Close Grip Bench Press,push,chest,hard,smith machine,FALSE
+smith_wide_grip_decline_bench_press,Smith Wide Grip Decline Bench Press,push,chest,hard,smith machine,FALSE
+stability_ball_push_up_feet_on_ball,Stability Ball Push-Up (Feet on Ball),push,chest,hard,other,FALSE
+stability_ball_push_up_hands_on_ball,Stability Ball Push-Up (Hands on Ball),push,chest,hard,other,FALSE
+superman_push_up,Superman Push-up,push,chest,hard,body weight,FALSE
+suspended_push_up,Suspended Push-up,push,chest,hard,body weight,FALSE
+weighted_straight_bar_dip,Weighted Straight Bar Dip,push,chest,hard,other,FALSE
+wide_grip_chest_dip_on_high_parallel_bars,Wide-grip Chest Dip On High Parallel Bars,push,chest,hard,body weight,FALSE
+barbell_one_arm_floor_press,Barbell One Arm Floor Press,push,chest,pro,barbell,TRUE
+single_arm_push_up,Single Arm Push-Up,push,chest,pro,body weight,TRUE
+archer_push_up,Archer Push Up,push,chest,pro,body weight,FALSE
+band_bench_press,Band Bench Press,push,chest,pro,resistance band,FALSE
+band_one_arm_twisting_chest_press,Band One Arm Twisting Chest Press,push,chest,pro,resistance band,FALSE
+barbell_incline_shoulder_raise,Barbell Incline Shoulder Raise,push,chest,pro,barbell,FALSE
+cable_incline_fly_on_stability_ball,Cable Incline Fly (on Stability Ball),push,chest,pro,cable,FALSE
+cable_one_arm_incline_fly_on_exercise_ball,Cable One Arm Incline Fly On Exercise Ball,push,chest,pro,cable,FALSE
+cable_one_arm_incline_press,Cable One Arm Incline Press,push,chest,pro,cable,FALSE
+cable_one_arm_incline_press_on_exercise_ball,Cable One Arm Incline Press On Exercise Ball,push,chest,pro,cable,FALSE
+chest_and_front_of_shoulder_stretch,Chest And Front Of Shoulder Stretch,push,chest,pro,body weight,FALSE
+chest_stretch_with_exercise_ball,Chest Stretch With Exercise Ball,push,chest,pro,other,FALSE
+clap_push_up,Clap Push Up,push,chest,pro,body weight,FALSE
+deep_push_up,Deep Push Up,push,chest,pro,other,FALSE
+drop_push_up,Drop Push Up,push,chest,pro,body weight,FALSE
+dumbbell_fly_on_exercise_ball,Dumbbell Fly On Exercise Ball,push,chest,pro,dumbbell,FALSE
+dumbbell_incline_alternate_press,Dumbbell Incline Alternate Press,push,chest,pro,dumbbell,FALSE
+dumbbell_incline_breeding,Dumbbell Incline Breeding,push,chest,pro,dumbbell,FALSE
+dumbbell_incline_fly,Dumbbell Incline Fly,push,chest,pro,dumbbell,FALSE
+dumbbell_incline_fly_on_exercise_ball,Dumbbell Incline Fly On Exercise Ball,push,chest,pro,other,FALSE
+dumbbell_incline_hammer_press,Dumbbell Incline Hammer Press,push,chest,pro,dumbbell,FALSE
+dumbbell_incline_one_arm_fly,Dumbbell Incline One Arm Fly,push,chest,pro,dumbbell,FALSE
+dumbbell_incline_one_arm_fly_on_exercise_ball,Dumbbell Incline One Arm Fly On Exercise Ball,push,chest,pro,dumbbell,FALSE
+dumbbell_incline_one_arm_press,Dumbbell Incline One Arm Press,push,chest,pro,dumbbell,FALSE
+dumbbell_incline_one_arm_press_on_exercise_ball,Dumbbell Incline One Arm Press On Exercise Ball,push,chest,pro,dumbbell,FALSE
+dumbbell_incline_palm_in_press,Dumbbell Incline Palm-in Press,push,chest,pro,dumbbell,FALSE
+dumbbell_incline_press_on_exercise_ball,Dumbbell Incline Press On Exercise Ball,push,chest,pro,other,FALSE
+dumbbell_incline_shoulder_raise,Dumbbell Incline Shoulder Raise,push,chest,pro,dumbbell,FALSE
+dumbbell_incline_twisted_flyes,Dumbbell Incline Twisted Flyes,push,chest,pro,dumbbell,FALSE
+dumbbell_lying_hammer_press,Dumbbell Lying Hammer Press,push,chest,pro,dumbbell,FALSE
+dumbbell_lying_one_arm_press,Dumbbell Lying One Arm Press,push,chest,pro,dumbbell,FALSE
+dumbbell_lying_one_arm_press_var_0343,Dumbbell Lying One Arm Press (Var 0343),push,chest,pro,dumbbell,FALSE
+dumbbell_one_arm_chest_fly_on_exercise_ball,Dumbbell One Arm Chest Fly On Exercise Ball,push,chest,pro,dumbbell,FALSE
+dumbbell_one_arm_fly_on_exercise_ball,Dumbbell One Arm Fly On Exercise Ball,push,chest,pro,dumbbell,FALSE
+dumbbell_one_arm_incline_chest_press,Dumbbell One Arm Incline Chest Press,push,chest,pro,dumbbell,FALSE
+dumbbell_one_arm_press_on_exercise_ball,Dumbbell One Arm Press On Exercise Ball,push,chest,pro,dumbbell,FALSE
+dumbbell_one_arm_reverse_grip_press,Dumbbell One Arm Reverse Grip Press,push,chest,pro,dumbbell,FALSE
+dumbbell_one_leg_fly_on_exercise_ball,Dumbbell One Leg Fly On Exercise Ball,push,chest,pro,other,FALSE
+dumbbell_press_on_exercise_ball,Dumbbell Press On Exercise Ball,push,chest,pro,dumbbell,FALSE
+dynamic_chest_stretch_male,Dynamic Chest Stretch (male),push,chest,pro,body weight,FALSE
+exercise_ball_pike_push_up,Exercise Ball Pike Push Up,push,chest,pro,other,FALSE
+floor_fly_with_barbell,Floor Fly (with Barbell),push,chest,pro,barbell,FALSE
+hands_bike,Hands Bike,push,chest,pro,other,FALSE
+hyght_dumbbell_fly,Hyght Dumbbell Fly,push,chest,pro,dumbbell,FALSE
+incline_push_up_depth_jump,Incline Push Up Depth Jump,push,chest,pro,body weight,FALSE
+incline_scapula_push_up,Incline Scapula Push Up,push,chest,pro,body weight,FALSE
+isometric_chest_squeeze,Isometric Chest Squeeze,push,chest,pro,body weight,FALSE
+isometric_wipers,Isometric Wipers,push,chest,pro,body weight,FALSE
+kettlebell_alternating_press_on_floor,Kettlebell Alternating Press On Floor,push,chest,pro,kettlebell,FALSE
+kettlebell_extended_range_one_arm_press_on_floor,Kettlebell Extended Range One Arm Press On Floor,push,chest,pro,kettlebell,FALSE
+kettlebell_one_arm_floor_press,Kettlebell One Arm Floor Press,push,chest,pro,kettlebell,FALSE
+lever_incline_chest_press,Lever Incline Chest Press,push,chest,pro,machine,FALSE
+lever_incline_chest_press_var_1479,Lever Incline Chest Press (Var 1479),push,chest,pro,machine,FALSE
+medicine_ball_chest_pass,Medicine Ball Chest Pass,push,chest,pro,other,FALSE
+medicine_ball_chest_push_from_3_point_stance,Medicine Ball Chest Push From 3 Point Stance,push,chest,pro,other,FALSE
+medicine_ball_chest_push_multiple_response,Medicine Ball Chest Push Multiple Response,push,chest,pro,other,FALSE
+medicine_ball_chest_push_single_response,Medicine Ball Chest Push Single Response,push,chest,pro,other,FALSE
+medicine_ball_chest_push_with_run_release,Medicine Ball Chest Push With Run Release,push,chest,pro,other,FALSE
+plyo_push_up,Plyo Push Up,push,chest,pro,body weight,FALSE
+push_and_pull_bodyweight,Push And Pull Bodyweight,push,chest,pro,body weight,FALSE
+push_up_on_bosu_ball,Push Up On Bosu Ball,push,chest,pro,other,FALSE
+resistance_band_seated_chest_press,Resistance Band Seated Chest Press,push,chest,pro,resistance band,FALSE
+roller_seated_shoulder_flexor_depresor_retractor,Roller Seated Shoulder Flexor Depresor Retractor,push,chest,pro,other,FALSE
+roller_seated_single_leg_shoulder_flexor_depresor_retractor,Roller Seated Single Leg Shoulder Flexor Depresor Retractor,push,chest,pro,other,FALSE
+smith_bench_press,Smith Bench Press,push,chest,pro,smith machine,FALSE
+smith_incline_bench_press,Smith Incline Bench Press,push,chest,pro,smith machine,FALSE
+smith_incline_reverse_grip_press,Smith Incline Reverse-grip Press,push,chest,pro,smith machine,FALSE
+smith_incline_shoulder_raises,Smith Incline Shoulder Raises,push,chest,pro,smith machine,FALSE
+smith_reverse_grip_press,Smith Reverse-grip Press,push,chest,pro,smith machine,FALSE
+smith_wide_grip_bench_press,Smith Wide Grip Bench Press,push,chest,pro,smith machine,FALSE
+weighted_drop_push_up,Weighted Drop Push Up,push,chest,pro,other,FALSE
+weighted_svend_press,Weighted Svend Press,push,chest,pro,other,FALSE
+wide_hand_push_up,Wide Hand Push Up,push,chest,pro,body weight,FALSE
+dumbbell_seated_shoulder_press,Dumbbell Seated Shoulder Press,push,shoulders,easy,dumbbell,TRUE
+cable_lateral_raise,Cable Lateral Raise,push,shoulders,easy,cable,TRUE
+cable_front_raise,Cable Front Raise,push,shoulders,easy,cable,TRUE
+cable_one_arm_lateral_raise,Cable One Arm Lateral Raise,push,shoulders,easy,cable,TRUE
+dumbbell_front_raise,Dumbbell Front Raise,push,shoulders,easy,dumbbell,FALSE
+cable_forward_raise,Cable Forward Raise,push,shoulders,easy,cable,FALSE
+cable_front_shoulder_raise,Cable Front Shoulder Raise,push,shoulders,easy,cable,FALSE
+lever_lateral_raise,Lever Lateral Raise,push,shoulders,easy,machine,FALSE
+dumbbell_lateral_raise,Dumbbell Lateral Raise,push,shoulders,medium,dumbbell,TRUE
+dumbbell_arnold_press,Dumbbell Arnold Press,push,shoulders,medium,dumbbell,TRUE
+barbell_seated_overhead_press,Barbell Seated Overhead Press,push,shoulders,medium,barbell,TRUE
+dumbbell_alternate_side_press,Dumbbell Alternate Side Press,push,shoulders,medium,dumbbell,TRUE
+dumbbell_arnold_press_var_2137,Dumbbell Arnold Press (Var 2137),push,shoulders,medium,dumbbell,FALSE
+dumbbell_cuban_press,Dumbbell Cuban Press,push,shoulders,medium,dumbbell,FALSE
+dumbbell_cuban_press_var_2136,Dumbbell Cuban Press (Var 2136),push,shoulders,medium,dumbbell,FALSE
+dumbbell_front_raise_id_0309,Dumbbell Front Raise (ID 0309),push,shoulders,medium,dumbbell,FALSE
+dumbbell_front_raise_var_0310,Dumbbell Front Raise (Var 0310),push,shoulders,medium,dumbbell,FALSE
+dumbbell_full_can_lateral_raise,Dumbbell Full Can Lateral Raise,push,shoulders,medium,dumbbell,FALSE
+dumbbell_incline_one_arm_lateral_raise,Dumbbell Incline One Arm Lateral Raise,push,shoulders,medium,dumbbell,FALSE
+dumbbell_incline_raise,Dumbbell Incline Raise,push,shoulders,medium,dumbbell,FALSE
+dumbbell_incline_t_raise,Dumbbell Incline T-raise,push,shoulders,medium,dumbbell,FALSE
+dumbbell_iron_cross,Dumbbell Iron Cross,push,shoulders,medium,dumbbell,FALSE
+dumbbell_lateral_to_front_raise,Dumbbell Lateral To Front Raise,push,shoulders,medium,dumbbell,FALSE
+dumbbell_lying_external_shoulder_rotation,Dumbbell Lying External Shoulder Rotation,push,shoulders,medium,dumbbell,FALSE
+dumbbell_one_arm_lateral_raise,Dumbbell One Arm Lateral Raise,push,shoulders,medium,dumbbell,FALSE
+dumbbell_one_arm_lateral_raise_with_support,Dumbbell One Arm Lateral Raise With Support,push,shoulders,medium,dumbbell,FALSE
+dumbbell_one_arm_shoulder_press,Dumbbell One Arm Shoulder Press,push,shoulders,medium,dumbbell,FALSE
+dumbbell_one_arm_shoulder_press_var_0361,Dumbbell One Arm Shoulder Press (Var 0361),push,shoulders,medium,dumbbell,FALSE
+dumbbell_push_press,Dumbbell Push Press,push,shoulders,medium,dumbbell,FALSE
+dumbbell_raise,Dumbbell Raise,push,shoulders,medium,dumbbell,FALSE
+dumbbell_scott_press,Dumbbell Scott Press,push,shoulders,medium,dumbbell,FALSE
+dumbbell_seated_alternate_press,Dumbbell Seated Alternate Press,push,shoulders,medium,dumbbell,FALSE
+dumbbell_seated_alternate_shoulder,Dumbbell Seated Alternate Shoulder,push,shoulders,medium,dumbbell,FALSE
+dumbbell_seated_bent_arm_lateral_raise,Dumbbell Seated Bent Arm Lateral Raise,push,shoulders,medium,dumbbell,FALSE
+dumbbell_seated_front_raise,Dumbbell Seated Front Raise,push,shoulders,medium,dumbbell,FALSE
+dumbbell_seated_lateral_raise,Dumbbell Seated Lateral Raise,push,shoulders,medium,dumbbell,FALSE
+dumbbell_seated_lateral_raise_var_0396,Dumbbell Seated Lateral Raise (Var 0396),push,shoulders,medium,dumbbell,FALSE
+dumbbell_seated_shoulder_press_id_0405,Dumbbell Seated Shoulder Press (ID 0405),push,shoulders,medium,dumbbell,FALSE
+dumbbell_seated_shoulder_press_parallel_grip,Dumbbell Seated Shoulder Press (parallel Grip),push,shoulders,medium,dumbbell,FALSE
+dumbbell_side_lying_one_hand_raise,Dumbbell Side Lying One Hand Raise,push,shoulders,medium,dumbbell,FALSE
+dumbbell_single_arm_overhead_carry,Dumbbell Single Arm Overhead Carry,push,shoulders,medium,dumbbell,FALSE
+dumbbell_standing_alternate_overhead_press,Dumbbell Standing Alternate Overhead Press,push,shoulders,medium,dumbbell,FALSE
+dumbbell_standing_alternate_raise,Dumbbell Standing Alternate Raise,push,shoulders,medium,dumbbell,FALSE
+dumbbell_standing_around_world,Dumbbell Standing Around World,push,shoulders,medium,dumbbell,FALSE
+dumbbell_standing_front_raise_above_head,Dumbbell Standing Front Raise Above Head,push,shoulders,medium,dumbbell,FALSE
+dumbbell_standing_one_arm_palm_in_press,Dumbbell Standing One Arm Palm In Press,push,shoulders,medium,dumbbell,FALSE
+dumbbell_standing_overhead_press,Dumbbell Standing Overhead Press,push,shoulders,medium,dumbbell,FALSE
+dumbbell_standing_palms_in_press,Dumbbell Standing Palms In Press,push,shoulders,medium,dumbbell,FALSE
+dumbbell_upright_shoulder_external_rotation,Dumbbell Upright Shoulder External Rotation,push,shoulders,medium,dumbbell,FALSE
+dumbbell_w_press,Dumbbell W-press,push,shoulders,medium,dumbbell,FALSE
+barbell_front_raise,Barbell Front Raise,push,shoulders,hard,barbell,TRUE
+band_twisting_overhead_press,Band Twisting Overhead Press,push,shoulders,hard,resistance band,FALSE
+barbell_standing_close_grip_military_press,Barbell Standing Close Grip Military Press,push,shoulders,hard,barbell,FALSE
+barbell_standing_front_raise_over_head,Barbell Standing Front Raise Over Head,push,shoulders,hard,barbell,FALSE
+barbell_standing_wide_military_press,Barbell Standing Wide Military Press,push,shoulders,hard,barbell,FALSE
+barbell_thruster,Barbell Thruster,push,shoulders,hard,barbell,FALSE
+landmine_lateral_raise,Landmine Lateral Raise,push,shoulders,hard,barbell,FALSE
+barbell_one_arm_snatch,Barbell One Arm Snatch,push,shoulders,pro,barbell,FALSE
+barbell_skier,Barbell Skier,push,shoulders,pro,barbell,FALSE
+band_front_lateral_raise,Band Front Lateral Raise,push,shoulders,pro,resistance band,FALSE
+band_front_raise,Band Front Raise,push,shoulders,pro,resistance band,FALSE
+band_shoulder_press,Band Shoulder Press,push,shoulders,pro,resistance band,FALSE
+band_y_raise,Band Y-raise,push,shoulders,pro,resistance band,FALSE
+battling_ropes_conditioning_wave,Battling Ropes Conditioning Wave,push,shoulders,pro,other,FALSE
+cable_alternate_shoulder_press,Cable Alternate Shoulder Press,push,shoulders,pro,cable,FALSE
+cable_seated_shoulder_internal_rotation,Cable Seated Shoulder Internal Rotation,push,shoulders,pro,cable,FALSE
+cable_shoulder_press,Cable Shoulder Press,push,shoulders,pro,cable,FALSE
+cable_standing_shoulder_external_rotation,Cable Standing Shoulder External Rotation,push,shoulders,pro,cable,FALSE
+ez_barbell_anti_gravity_press,Ez Barbell Anti Gravity Press,push,shoulders,pro,ez bar,FALSE
+kettlebell_alternating_press,Kettlebell Alternating Press,push,shoulders,pro,kettlebell,FALSE
+kettlebell_arnold_press,Kettlebell Arnold Press,push,shoulders,pro,kettlebell,FALSE
+kettlebell_double_jerk,Kettlebell Double Jerk,push,shoulders,pro,kettlebell,FALSE
+kettlebell_double_push_press,Kettlebell Double Push Press,push,shoulders,pro,kettlebell,FALSE
+kettlebell_double_snatch,Kettlebell Double Snatch,push,shoulders,pro,kettlebell,FALSE
+kettlebell_one_arm_clean_and_jerk,Kettlebell One Arm Clean And Jerk,push,shoulders,pro,kettlebell,FALSE
+kettlebell_one_arm_jerk,Kettlebell One Arm Jerk,push,shoulders,pro,kettlebell,FALSE
+kettlebell_one_arm_military_press_to_the_side,Kettlebell One Arm Military Press To The Side,push,shoulders,pro,kettlebell,FALSE
+kettlebell_one_arm_push_press,Kettlebell One Arm Push Press,push,shoulders,pro,kettlebell,FALSE
+kettlebell_one_arm_snatch,Kettlebell One Arm Snatch,push,shoulders,pro,kettlebell,FALSE
+kettlebell_pirate_supper_legs,Kettlebell Pirate Supper Legs,push,shoulders,pro,kettlebell,FALSE
+kettlebell_seated_press,Kettlebell Seated Press,push,shoulders,pro,kettlebell,FALSE
+kettlebell_seated_two_arm_military_press,Kettlebell Seated Two Arm Military Press,push,shoulders,pro,kettlebell,FALSE
+kettlebell_seesaw_press,Kettlebell Seesaw Press,push,shoulders,pro,kettlebell,FALSE
+kettlebell_thruster,Kettlebell Thruster,push,shoulders,pro,kettlebell,FALSE
+kettlebell_two_arm_clean,Kettlebell Two Arm Clean,push,shoulders,pro,kettlebell,FALSE
+kettlebell_two_arm_military_press,Kettlebell Two Arm Military Press,push,shoulders,pro,kettlebell,FALSE
+left_hook_boxing,Left Hook (boxing),push,shoulders,pro,body weight,FALSE
+lever_military_press,Lever Military Press,push,shoulders,pro,machine,FALSE
+lever_one_arm_shoulder_press,Lever One Arm Shoulder Press,push,shoulders,pro,machine,FALSE
+lever_shoulder_press,Lever Shoulder Press,push,shoulders,pro,machine,FALSE
+lever_shoulder_press_var_0869,Lever Shoulder Press (Var 0869),push,shoulders,pro,machine,FALSE
+lever_shoulder_press_var_2318,Lever Shoulder Press (Var 2318),push,shoulders,pro,machine,FALSE
+resistance_band_seated_shoulder_press,Resistance Band Seated Shoulder Press,push,shoulders,pro,resistance band,FALSE
+smith_seated_shoulder_press,Smith Seated Shoulder Press,push,shoulders,pro,smith machine,FALSE
+smith_shoulder_press,Smith Shoulder Press,push,shoulders,pro,smith machine,FALSE
+smith_standing_military_press,Smith Standing Military Press,push,shoulders,pro,smith machine,FALSE
+weighted_front_raise,Weighted Front Raise,push,shoulders,pro,other,FALSE
+weighted_kneeling_step_with_swing,Weighted Kneeling Step With Swing,push,shoulders,pro,other,FALSE
+weighted_round_arm,Weighted Round Arm,push,shoulders,pro,other,FALSE
+cable_pushdown,Cable Pushdown,push,triceps,easy,cable,TRUE
+cable_pushdown_rope,Cable Pushdown (Rope),push,triceps,easy,cable,FALSE
+cable_triceps_pushdown_v_bar,Cable Triceps Pushdown (V-Bar),push,triceps,easy,cable,FALSE
+cable_incline_triceps_extension,Cable Incline Triceps Extension,push,triceps,easy,cable,TRUE
+bench_dip_knees_bent,Bench Dip (Knees Bent),push,triceps,easy,body weight,TRUE
+assisted_triceps_dip_kneeling,Assisted Triceps Dip (Kneeling),push,triceps,easy,machine,TRUE
+cable_alternate_triceps_extension,Cable Alternate Triceps Extension,push,triceps,easy,cable,FALSE
+cable_concentration_extension_on_knee,Cable Concentration Extension (on Knee),push,triceps,easy,cable,FALSE
+cable_high_pulley_overhead_tricep_extension,Cable High Pulley Overhead Tricep Extension,push,triceps,easy,cable,FALSE
+cable_kickback,Cable Kickback,push,triceps,easy,cable,FALSE
+cable_kneeling_triceps_extension,Cable Kneeling Triceps Extension,push,triceps,easy,cable,FALSE
+cable_lying_triceps_extension,Cable Lying Triceps Extension,push,triceps,easy,cable,FALSE
+cable_rear_drive,Cable Rear Drive,push,triceps,easy,cable,FALSE
+cable_reverse_grip_triceps_pushdown_sz_bar_with_arm_blaster,Cable Reverse Grip Triceps Pushdown (sz-bar) (with Arm Blaster),push,triceps,easy,cable,FALSE
+cable_reverse_grip_pushdown,Cable Reverse-grip Pushdown,push,triceps,easy,cable,FALSE
+cable_rope_high_pulley_overhead_tricep_extension,Cable Rope High Pulley Overhead Tricep Extension,push,triceps,easy,cable,FALSE
+cable_rope_incline_tricep_extension,Cable Rope Incline Tricep Extension,push,triceps,easy,cable,FALSE
+cable_rope_lying_on_floor_tricep_extension,Cable Rope Lying On Floor Tricep Extension,push,triceps,easy,cable,FALSE
+cable_triceps_pushdown_v_bar_with_arm_blaster,Cable Triceps Pushdown (v-bar) (with Arm Blaster),push,triceps,easy,cable,FALSE
+cable_two_arm_tricep_kickback,Cable Two Arm Tricep Kickback,push,triceps,easy,cable,FALSE
+lever_overhand_triceps_dip,Lever Overhand Triceps Dip,push,triceps,easy,machine,FALSE
+lever_seated_dip,Lever Seated Dip,push,triceps,easy,machine,FALSE
+lever_triceps_extension,Lever Triceps Extension,push,triceps,easy,machine,FALSE
+barbell_lying_triceps_extension_skull_crusher,Barbell Lying Triceps Extension Skull Crusher,push,triceps,medium,barbell,TRUE
+barbell_lying_close_grip_press,Barbell Lying Close-Grip Press,push,triceps,medium,barbell,TRUE
+dumbbell_close_grip_press,Dumbbell Close-Grip Press,push,triceps,medium,dumbbell,TRUE
+close_grip_push_up,Close-Grip Push-Up,push,triceps,medium,body weight,TRUE
+cable_standing_one_arm_triceps_extension,Cable Standing One Arm Triceps Extension,push,triceps,medium,cable,TRUE
+cable_one_arm_tricep_pushdown,Cable One Arm Tricep Pushdown,push,triceps,medium,cable,FALSE
+cable_standing_reverse_grip_one_arm_overhead_tricep_extension,Cable Standing Reverse Grip One Arm Overhead Tricep Extension,push,triceps,medium,cable,FALSE
+dumbbell_close_grip_press_1731,Dumbbell Close Grip Press,push,triceps,medium,dumbbell,FALSE
+dumbbell_decline_one_arm_hammer_press,Dumbbell Decline One Arm Hammer Press,push,triceps,medium,dumbbell,FALSE
+dumbbell_decline_triceps_extension,Dumbbell Decline Triceps Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_forward_lunge_triceps_extension,Dumbbell Forward Lunge Triceps Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_incline_hammer_press_on_exercise_ball,Dumbbell Incline Hammer Press On Exercise Ball,push,triceps,medium,dumbbell,FALSE
+dumbbell_incline_one_arm_hammer_press,Dumbbell Incline One Arm Hammer Press,push,triceps,medium,dumbbell,FALSE
+dumbbell_incline_one_arm_hammer_press_on_exercise_ball,Dumbbell Incline One Arm Hammer Press On Exercise Ball,push,triceps,medium,dumbbell,FALSE
+dumbbell_incline_triceps_extension,Dumbbell Incline Triceps Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_incline_two_arm_extension,Dumbbell Incline Two Arm Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_kickback,Dumbbell Kickback,push,triceps,medium,dumbbell,FALSE
+dumbbell_kickbacks_on_exercise_ball,Dumbbell Kickbacks On Exercise Ball,push,triceps,medium,dumbbell,FALSE
+dumbbell_lying_alternate_extension,Dumbbell Lying Alternate Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_lying_elbow_press,Dumbbell Lying Elbow Press,push,triceps,medium,dumbbell,FALSE
+dumbbell_lying_one_arm_pronated_triceps_extension,Dumbbell Lying One Arm Pronated Triceps Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_lying_one_arm_supinated_triceps_extension,Dumbbell Lying One Arm Supinated Triceps Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_lying_single_extension,Dumbbell Lying Single Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_lying_triceps_extension,Dumbbell Lying Triceps Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_neutral_grip_bench_press,Dumbbell Neutral Grip Bench Press,push,triceps,medium,dumbbell,FALSE
+dumbbell_one_arm_french_press_on_exercise_ball,Dumbbell One Arm French Press On Exercise Ball,push,triceps,medium,dumbbell,FALSE
+dumbbell_one_arm_hammer_press_on_exercise_ball,Dumbbell One Arm Hammer Press On Exercise Ball,push,triceps,medium,dumbbell,FALSE
+dumbbell_one_arm_kickback,Dumbbell One Arm Kickback,push,triceps,medium,dumbbell,FALSE
+dumbbell_one_arm_triceps_extension_on_bench,Dumbbell One Arm Triceps Extension (on Bench),push,triceps,medium,dumbbell,FALSE
+dumbbell_palms_in_incline_bench_press,Dumbbell Palms In Incline Bench Press,push,triceps,medium,dumbbell,FALSE
+dumbbell_pronate_grip_triceps_extension,Dumbbell Pronate-grip Triceps Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_seated_bench_extension,Dumbbell Seated Bench Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_seated_bent_over_alternate_kickback,Dumbbell Seated Bent Over Alternate Kickback,push,triceps,medium,dumbbell,FALSE
+dumbbell_seated_bent_over_triceps_extension,Dumbbell Seated Bent Over Triceps Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_seated_kickback,Dumbbell Seated Kickback,push,triceps,medium,dumbbell,FALSE
+dumbbell_seated_one_arm_kickback,Dumbbell Seated One Arm Kickback,push,triceps,medium,dumbbell,FALSE
+dumbbell_seated_reverse_grip_one_arm_overhead_tricep_extension,Dumbbell Seated Reverse Grip One Arm Overhead Tricep Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_seated_triceps_extension,Dumbbell Seated Triceps Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_standing_alternating_tricep_kickback,Dumbbell Standing Alternating Tricep Kickback,push,triceps,medium,dumbbell,FALSE
+dumbbell_standing_bent_over_one_arm_triceps_extension,Dumbbell Standing Bent Over One Arm Triceps Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_standing_bent_over_two_arm_triceps_extension,Dumbbell Standing Bent Over Two Arm Triceps Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_standing_kickback,Dumbbell Standing Kickback,push,triceps,medium,dumbbell,FALSE
+dumbbell_standing_one_arm_extension,Dumbbell Standing One Arm Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_standing_triceps_extension,Dumbbell Standing Triceps Extension,push,triceps,medium,dumbbell,FALSE
+dumbbell_tate_press,Dumbbell Tate Press,push,triceps,medium,dumbbell,FALSE
+dumbbell_tricep_kickback_with_stork_stance,Dumbbell Tricep Kickback With Stork Stance,push,triceps,medium,dumbbell,FALSE
+dumbbell_twisting_bench_press,Dumbbell Twisting Bench Press,push,triceps,medium,dumbbell,FALSE
+dumbbells_seated_triceps_extension,Dumbbells Seated Triceps Extension,push,triceps,medium,dumbbell,FALSE
+exercise_ball_supine_triceps_extension,Exercise Ball Supine Triceps Extension,push,triceps,medium,dumbbell,FALSE
+push_up_close_grip_off_dumbbell,Push-up Close-grip Off Dumbbell,push,triceps,medium,dumbbell,FALSE
+barbell_standing_overhead_triceps_extension,Barbell Standing Overhead Triceps Extension,push,triceps,hard,barbell,TRUE
+barbell_seated_overhead_triceps_extension,Barbell Seated Overhead Triceps Extension,push,triceps,hard,barbell,FALSE
+diamond_push_up,Diamond Push-Up,push,triceps,hard,body weight,TRUE
+cable_overhead_triceps_extension_rope,Cable Overhead Triceps Extension (Rope),push,triceps,hard,cable,TRUE
+band_close_grip_push_up,Band Close-grip Push-up,push,triceps,hard,resistance band,FALSE
+barbell_close_grip_bench_press,Barbell Close-grip Bench Press,push,triceps,hard,barbell,FALSE
+barbell_lying_close_grip_triceps_extension,Barbell Lying Close-grip Triceps Extension,push,triceps,hard,barbell,FALSE
+barbell_reverse_close_grip_bench_press,Barbell Reverse Close-grip Bench Press,push,triceps,hard,barbell,FALSE
+close_grip_push_up_kneeling,Close-grip Push-up (Kneeling),push,triceps,hard,body weight,FALSE
+ez_bar_close_grip_bench_press,Ez-bar Close-grip Bench Press,push,triceps,hard,ez bar,FALSE
+incline_close_grip_push_up,Incline Close-grip Push-up,push,triceps,hard,body weight,FALSE
+smith_close_grip_bench_press,Smith Close-grip Bench Press,push,triceps,hard,smith machine,FALSE
+barbell_decline_close_grip_to_skull_press,Barbell Decline Close Grip to Skull Press,push,triceps,pro,barbell,TRUE
+barbell_incline_reverse_grip_press,Barbell Incline Reverse-Grip Press,push,triceps,pro,barbell,TRUE
+body_up,Body-Up,push,triceps,pro,body weight,TRUE
+assisted_standing_triceps_extension_with_towel,Assisted Standing Triceps Extension (with Towel),push,triceps,pro,other,FALSE
+band_side_triceps_extension,Band Side Triceps Extension,push,triceps,pro,resistance band,FALSE
+barbell_incline_close_grip_bench_press,Barbell Incline Close Grip Bench Press,push,triceps,pro,barbell,FALSE
+barbell_jm_bench_press,Barbell Jm Bench Press,push,triceps,pro,barbell,FALSE
+barbell_lying_back_of_the_head_tricep_extension,Barbell Lying Back Of The Head Tricep Extension,push,triceps,pro,barbell,FALSE
+barbell_lying_extension,Barbell Lying Extension,push,triceps,pro,barbell,FALSE
+barbell_lying_triceps_extension,Barbell Lying Triceps Extension,push,triceps,pro,barbell,FALSE
+barbell_pin_presses,Barbell Pin Presses,push,triceps,pro,barbell,FALSE
+barbell_reverse_grip_skullcrusher,Barbell Reverse Grip Skullcrusher,push,triceps,pro,barbell,FALSE
+bench_dip_on_floor,Bench Dip On Floor,push,triceps,pro,body weight,FALSE
+bodyweight_kneeling_triceps_extension,Bodyweight Kneeling Triceps Extension,push,triceps,pro,body weight,FALSE
+elbow_dips,Elbow Dips,push,triceps,pro,body weight,FALSE
+exercise_ball_dip,Exercise Ball Dip,push,triceps,pro,other,FALSE
+exercise_ball_seated_triceps_stretch,Exercise Ball Seated Triceps Stretch,push,triceps,pro,other,FALSE
+ez_bar_french_press_on_exercise_ball,Ez Bar French Press On Exercise Ball,push,triceps,pro,other,FALSE
+ez_bar_lying_close_grip_triceps_extension_behind_head,Ez Bar Lying Close Grip Triceps Extension Behind Head,push,triceps,pro,ez bar,FALSE
+ez_bar_standing_french_press,Ez Bar Standing French Press,push,triceps,pro,ez bar,FALSE
+ez_barbell_decline_close_grip_face_press,Ez Barbell Decline Close Grip Face Press,push,triceps,pro,ez bar,FALSE
+ez_barbell_decline_triceps_extension,Ez Barbell Decline Triceps Extension,push,triceps,pro,ez bar,FALSE
+ez_barbell_incline_triceps_extension,Ez Barbell Incline Triceps Extension,push,triceps,pro,ez bar,FALSE
+ez_barbell_jm_bench_press,Ez Barbell Jm Bench Press,push,triceps,pro,ez bar,FALSE
+ez_barbell_seated_triceps_extension,Ez Barbell Seated Triceps Extension,push,triceps,pro,ez bar,FALSE
+handstand,Handstand,push,triceps,pro,body weight,FALSE
+handstand_push_up,Handstand Push-up,push,triceps,pro,body weight,FALSE
+impossible_dips,Impossible Dips,push,triceps,pro,body weight,FALSE
+medicine_ball_close_grip_push_up,Medicine Ball Close Grip Push Up,push,triceps,pro,other,FALSE
+medicine_ball_supine_chest_throw,Medicine Ball Supine Chest Throw,push,triceps,pro,other,FALSE
+narrow_push_up_on_exercise_ball,Narrow Push-up On Exercise Ball,push,triceps,pro,other,FALSE
+olympic_barbell_triceps_extension,Olympic Barbell Triceps Extension,push,triceps,pro,barbell,FALSE
+one_arm_dip,One Arm Dip,push,triceps,pro,body weight,FALSE
+overhead_triceps_stretch,Overhead Triceps Stretch,push,triceps,pro,body weight,FALSE
+push_up_on_lower_arms,Push-up On Lower Arms,push,triceps,pro,body weight,FALSE
+reverse_dip,Reverse Dip,push,triceps,pro,body weight,FALSE
+ring_dips,Ring Dips,push,triceps,pro,body weight,FALSE
+side_push_up,Side Push-up,push,triceps,pro,body weight,FALSE
+ski_ergometer,Ski Ergometer,push,triceps,pro,other,FALSE
+smith_machine_decline_close_grip_bench_press,Smith Machine Decline Close Grip Bench Press,push,triceps,pro,smith machine,FALSE
+smith_machine_incline_tricep_extension,Smith Machine Incline Tricep Extension,push,triceps,pro,smith machine,FALSE
+stalder_press,Stalder Press,push,triceps,pro,body weight,FALSE
+three_bench_dip,Three Bench Dip,push,triceps,pro,body weight,FALSE
+triceps_dip,Triceps Dip,push,triceps,pro,body weight,FALSE
+triceps_dip_bench_leg,Triceps Dip (bench Leg),push,triceps,pro,body weight,FALSE
+triceps_dip_between_benches,Triceps Dip (between Benches),push,triceps,pro,body weight,FALSE
+triceps_dips_floor,Triceps Dips Floor,push,triceps,pro,body weight,FALSE
+triceps_press,Triceps Press,push,triceps,pro,body weight,FALSE
+triceps_stretch,Triceps Stretch,push,triceps,pro,body weight,FALSE
+weighted_bench_dip,Weighted Bench Dip,push,triceps,pro,other,FALSE
+weighted_three_bench_dips,Weighted Three Bench Dips,push,triceps,pro,other,FALSE
+weighted_tricep_dips,Weighted Tricep Dips,push,triceps,pro,other,FALSE
+weighted_triceps_dip_on_high_parallel_bars,Weighted Triceps Dip On High Parallel Bars,push,triceps,pro,other,FALSE
+cable_pulldown_wide_bar,Cable Pulldown (Wide Bar),pull,back,easy,cable,TRUE
+cable_low_seated_row,Cable Low Seated Row,pull,back,easy,cable,TRUE
+cable_pushdown_straight_arm,Cable Pushdown (Straight Arm),pull,back,easy,cable,TRUE
+cable_seated_high_row_v_bar,Cable Seated High Row (V-Bar),pull,back,easy,cable,TRUE
+cable_rear_delt_row,Cable Rear Delt Row,pull,back,easy,cable,TRUE
+assisted_pull_up,Assisted Pull-Up,pull,back,easy,machine,TRUE
+cable_decline_seated_wide_grip_row,Cable Decline Seated Wide-grip Row,pull,back,easy,cable,FALSE
+cable_floor_seated_wide_grip_row,Cable Floor Seated Wide-grip Row,pull,back,easy,cable,FALSE
+cable_reverse_grip_straight_back_seated_high_row,Cable Reverse-grip Straight Back Seated High Row,pull,back,easy,cable,FALSE
+cable_rope_crossover_seated_row,Cable Rope Crossover Seated Row,pull,back,easy,cable,FALSE
+cable_rope_elevated_seated_row,Cable Rope Elevated Seated Row,pull,back,easy,cable,FALSE
+cable_rope_seated_row,Cable Rope Seated Row,pull,back,easy,cable,FALSE
+cable_seated_one_arm_alternate_row,Cable Seated One Arm Alternate Row,pull,back,easy,cable,FALSE
+cable_seated_row,Cable Seated Row,pull,back,easy,cable,FALSE
+cable_seated_wide_grip_row,Cable Seated Wide-grip Row,pull,back,easy,cable,FALSE
+cable_straight_back_seated_row,Cable Straight Back Seated Row,pull,back,easy,cable,FALSE
+lever_alternating_narrow_grip_seated_row,Lever Alternating Narrow Grip Seated Row,pull,back,easy,machine,FALSE
+lever_narrow_grip_seated_row,Lever Narrow Grip Seated Row,pull,back,easy,machine,FALSE
+lever_seated_row,Lever Seated Row,pull,back,easy,machine,FALSE
+barbell_bent_over_row,Barbell Bent Over Row,pull,back,medium,barbell,TRUE
+dumbbell_bent_over_row,Dumbbell Bent Over Row,pull,back,medium,dumbbell,TRUE
+barbell_reverse_grip_bent_over_row,Barbell Reverse Grip Bent Over Row,pull,back,medium,barbell,TRUE
+barbell_shrug,Barbell Shrug,pull,back,medium,barbell,TRUE
+barbell_rear_delt_raise,Barbell Rear Delt Raise,pull,back,medium,barbell,TRUE
+band_reverse_fly,Band Reverse Fly,pull,back,medium,resistance band,FALSE
+band_standing_rear_delt_row,Band Standing Rear Delt Row,pull,back,medium,resistance band,FALSE
+barbell_decline_pullover,Barbell Decline Pullover,pull,back,medium,barbell,FALSE
+barbell_front_raise_and_pullover,Barbell Front Raise And Pullover,pull,back,medium,barbell,FALSE
+barbell_rear_delt_row,Barbell Rear Delt Row,pull,back,medium,barbell,FALSE
+cable_cross_over_reverse_fly,Cable Cross-over Reverse Fly,pull,back,medium,cable,FALSE
+cable_high_row_kneeling,Cable High Row (kneeling),pull,back,medium,cable,FALSE
+cable_incline_bench_row,Cable Incline Bench Row,pull,back,medium,cable,FALSE
+cable_kneeling_rear_delt_row_rope_male,Cable Kneeling Rear Delt Row (Rope) (male),pull,back,medium,cable,FALSE
+cable_one_arm_straight_back_high_row_kneeling,Cable One Arm Straight Back High Row (kneeling),pull,back,medium,cable,FALSE
+cable_palm_rotational_row,Cable Palm Rotational Row,pull,back,medium,cable,FALSE
+cable_rear_delt_row_rope,Cable Rear Delt Row (Rope),pull,back,medium,cable,FALSE
+cable_rope_extension_incline_bench_row,Cable Rope Extension Incline Bench Row,pull,back,medium,cable,FALSE
+cable_seated_rear_lateral_raise,Cable Seated Rear Lateral Raise,pull,back,medium,cable,FALSE
+cable_squat_row_rope,Cable Squat Row (Rope),pull,back,medium,cable,FALSE
+cable_standing_cross_over_high_reverse_fly,Cable Standing Cross-over High Reverse Fly,pull,back,medium,cable,FALSE
+cable_standing_rear_delt_row_rope,Cable Standing Rear Delt Row (Rope),pull,back,medium,cable,FALSE
+cable_standing_row_v_bar,Cable Standing Row (v-bar),pull,back,medium,cable,FALSE
+cable_standing_twist_row_v_bar,Cable Standing Twist Row (v-bar),pull,back,medium,cable,FALSE
+cable_supine_reverse_fly,Cable Supine Reverse Fly,pull,back,medium,cable,FALSE
+cable_thibaudeau_kayak_row,Cable Thibaudeau Kayak Row,pull,back,medium,cable,FALSE
+cable_upper_row,Cable Upper Row,pull,back,medium,cable,FALSE
+dumbbell_around_pullover,Dumbbell Around Pullover,pull,back,medium,dumbbell,FALSE
+dumbbell_bent_over_row_id_0293,Dumbbell Bent Over Row (ID 0293),pull,back,medium,dumbbell,FALSE
+dumbbell_incline_rear_lateral_raise,Dumbbell Incline Rear Lateral Raise,pull,back,medium,dumbbell,FALSE
+dumbbell_incline_row,Dumbbell Incline Row,pull,back,medium,dumbbell,FALSE
+dumbbell_lying_on_floor_rear_delt_raise,Dumbbell Lying On Floor Rear Delt Raise,pull,back,medium,dumbbell,FALSE
+dumbbell_lying_one_arm_deltoid_rear,Dumbbell Lying One Arm Deltoid Rear,pull,back,medium,dumbbell,FALSE
+dumbbell_lying_one_arm_rear_lateral_raise,Dumbbell Lying One Arm Rear Lateral Raise,pull,back,medium,dumbbell,FALSE
+dumbbell_lying_pullover_on_exercise_ball,Dumbbell Lying Pullover On Exercise Ball,pull,back,medium,dumbbell,FALSE
+dumbbell_lying_rear_delt_row,Dumbbell Lying Rear Delt Row,pull,back,medium,dumbbell,FALSE
+dumbbell_lying_rear_lateral_raise,Dumbbell Lying Rear Lateral Raise,pull,back,medium,dumbbell,FALSE
+dumbbell_one_arm_pullover_on_exercise_ball,Dumbbell One Arm Pullover On Exercise Ball,pull,back,medium,dumbbell,FALSE
+dumbbell_one_arm_reverse_fly_with_support,Dumbbell One Arm Reverse Fly (with Support),pull,back,medium,dumbbell,FALSE
+dumbbell_palm_rotational_bent_over_row,Dumbbell Palm Rotational Bent Over Row,pull,back,medium,dumbbell,FALSE
+dumbbell_pullover,Dumbbell Pullover,pull,back,medium,dumbbell,FALSE
+dumbbell_pullover_hip_extension_on_exercise_ball,Dumbbell Pullover Hip Extension On Exercise Ball,pull,back,medium,dumbbell,FALSE
+dumbbell_pullover_on_exercise_ball,Dumbbell Pullover On Exercise Ball,pull,back,medium,other,FALSE
+dumbbell_rear_delt_raise,Dumbbell Rear Delt Raise,pull,back,medium,dumbbell,FALSE
+dumbbell_rear_delt_row_shoulder,Dumbbell Rear Delt Row (shoulder),pull,back,medium,dumbbell,FALSE
+dumbbell_rear_fly,Dumbbell Rear Fly,pull,back,medium,dumbbell,FALSE
+dumbbell_rear_lateral_raise_support_head,Dumbbell Rear Lateral Raise (support Head),pull,back,medium,dumbbell,FALSE
+dumbbell_reverse_fly,Dumbbell Reverse Fly,pull,back,medium,dumbbell,FALSE
+dumbbell_reverse_grip_incline_bench_one_arm_row,Dumbbell Reverse Grip Incline Bench One Arm Row,pull,back,medium,dumbbell,FALSE
+dumbbell_reverse_grip_incline_bench_two_arm_row,Dumbbell Reverse Grip Incline Bench Two Arm Row,pull,back,medium,dumbbell,FALSE
+dumbbell_reverse_grip_row_female,Dumbbell Reverse Grip Row (female),pull,back,medium,dumbbell,FALSE
+dumbbell_rotation_reverse_fly,Dumbbell Rotation Reverse Fly,pull,back,medium,dumbbell,FALSE
+dumbbell_straight_arm_pullover,Dumbbell Straight Arm Pullover,pull,back,medium,dumbbell,FALSE
+lever_seated_reverse_fly,Lever Seated Reverse Fly,pull,back,medium,machine,FALSE
+lever_seated_reverse_fly_parallel_grip,Lever Seated Reverse Fly (parallel Grip),pull,back,medium,machine,FALSE
+rear_deltoid_stretch,Rear Deltoid Stretch,pull,back,medium,body weight,FALSE
+smith_rear_delt_row,Smith Rear Delt Row,pull,back,medium,smith machine,FALSE
+pull_up,Pull-Up,pull,back,hard,body weight,TRUE
+barbell_incline_row,Barbell Incline Row,pull,back,hard,barbell,TRUE
+cable_one_arm_bent_over_row,Cable One Arm Bent Over Row,pull,back,hard,cable,TRUE
+barbell_pullover,Barbell Pullover,pull,back,hard,barbell,FALSE
+assisted_parallel_close_grip_pull_up,Assisted Parallel Close Grip Pull-up,pull,back,hard,machine,FALSE
+assisted_standing_pull_up,Assisted Standing Pull-up,pull,back,hard,machine,FALSE
+band_assisted_pull_up,Band Assisted Pull-up,pull,back,hard,resistance band,FALSE
+barbell_bent_arm_pullover,Barbell Bent Arm Pullover,pull,back,hard,barbell,FALSE
+barbell_decline_bent_arm_pullover,Barbell Decline Bent Arm Pullover,pull,back,hard,barbell,FALSE
+barbell_decline_wide_grip_pullover,Barbell Decline Wide-grip Pullover,pull,back,hard,barbell,FALSE
+barbell_one_arm_bent_over_row,Barbell One Arm Bent Over Row,pull,back,hard,barbell,FALSE
+barbell_pendlay_row,Barbell Pendlay Row,pull,back,hard,barbell,FALSE
+barbell_reverse_grip_incline_bench_row,Barbell Reverse Grip Incline Bench Row,pull,back,hard,barbell,FALSE
+bench_pull_ups,Bench Pull-ups,pull,back,hard,body weight,FALSE
+inverse_leg_curl_on_pull_up_cable_machine,Inverse Leg Curl (on Pull-up Cable Machine),pull,back,hard,body weight,FALSE
+l_pull_up,L-pull-up,pull,back,hard,body weight,FALSE
+lever_bent_over_row,Lever Bent Over Row,pull,back,hard,barbell,FALSE
+lever_one_arm_bent_over_row,Lever One Arm Bent Over Row,pull,back,hard,barbell,FALSE
+rear_pull_up,Rear Pull-up,pull,back,hard,body weight,FALSE
+reverse_grip_pull_up,Reverse Grip Pull-up,pull,back,hard,body weight,FALSE
+rocky_pull_up_pulldown,Rocky Pull-up Pulldown,pull,back,hard,body weight,FALSE
+shoulder_grip_pull_up,Shoulder Grip Pull-up,pull,back,hard,body weight,FALSE
+weighted_pull_up,Weighted Pull-up,pull,back,hard,other,FALSE
+wide_grip_pull_up,Wide Grip Pull-up,pull,back,hard,body weight,FALSE
+wide_grip_rear_pull_up,Wide Grip Rear Pull-up,pull,back,hard,body weight,FALSE
+barbell_deadlift,Barbell Deadlift,pull,back,pro,barbell,TRUE
+barbell_rack_pull,Barbell Rack Pull,pull,back,pro,barbell,FALSE
+barbell_pullover_to_press,Barbell Pullover to Press,pull,back,pro,barbell,FALSE
+alternate_lateral_pulldown,Alternate Lateral Pulldown,pull,back,pro,cable,FALSE
+archer_pull_up,Archer Pull Up,pull,back,pro,body weight,FALSE
+assisted_hanging_knee_raise_with_throw_down,Assisted Hanging Knee Raise With Throw Down,pull,back,pro,machine,FALSE
+assisted_lying_leg_raise_with_lateral_throw_down,Assisted Lying Leg Raise With Lateral Throw Down,pull,back,pro,machine,FALSE
+assisted_standing_chin_up,Assisted Standing Chin-up,pull,back,pro,machine,FALSE
+back_extension_on_exercise_ball,Back Extension On Exercise Ball,pull,back,pro,other,FALSE
+back_lever,Back Lever,pull,back,pro,body weight,FALSE
+back_pec_stretch,Back Pec Stretch,pull,back,pro,body weight,FALSE
+band_close_grip_pulldown,Band Close-grip Pulldown,pull,back,pro,resistance band,FALSE
+band_fixed_back_close_grip_pulldown,Band Fixed Back Close Grip Pulldown,pull,back,pro,resistance band,FALSE
+band_fixed_back_underhand_pulldown,Band Fixed Back Underhand Pulldown,pull,back,pro,resistance band,FALSE
+band_kneeling_one_arm_pulldown,Band Kneeling One Arm Pulldown,pull,back,pro,resistance band,FALSE
+band_one_arm_standing_low_row,Band One Arm Standing Low Row,pull,back,pro,resistance band,FALSE
+band_one_arm_twisting_seated_row,Band One Arm Twisting Seated Row,pull,back,pro,resistance band,FALSE
+band_shrug,Band Shrug,pull,back,pro,resistance band,FALSE
+band_squat_row,Band Squat Row,pull,back,pro,resistance band,FALSE
+band_straight_leg_deadlift,Band Straight Leg Deadlift,pull,back,pro,resistance band,FALSE
+band_underhand_pulldown,Band Underhand Pulldown,pull,back,pro,resistance band,FALSE
+bodyweight_squatting_row,Bodyweight Squatting Row,pull,back,pro,body weight,FALSE
+bodyweight_squatting_row_with_towel,Bodyweight Squatting Row (with Towel),pull,back,pro,body weight,FALSE
+bodyweight_standing_close_grip_one_arm_row,Bodyweight Standing Close-grip One Arm Row,pull,back,pro,body weight,FALSE
+bodyweight_standing_close_grip_row,Bodyweight Standing Close-grip Row,pull,back,pro,body weight,FALSE
+bodyweight_standing_one_arm_row,Bodyweight Standing One Arm Row,pull,back,pro,body weight,FALSE
+bodyweight_standing_one_arm_row_with_towel,Bodyweight Standing One Arm Row (with Towel),pull,back,pro,body weight,FALSE
+bodyweight_standing_row,Bodyweight Standing Row,pull,back,pro,body weight,FALSE
+bodyweight_standing_row_with_towel,Bodyweight Standing Row (with Towel),pull,back,pro,body weight,FALSE
+cable_bar_lateral_pulldown,Cable Bar Lateral Pulldown,pull,back,pro,cable,FALSE
+cable_cross_over_lateral_pulldown,Cable Cross-over Lateral Pulldown,pull,back,pro,cable,FALSE
+cable_incline_pushdown,Cable Incline Pushdown,pull,back,pro,cable,FALSE
+cable_lat_pulldown_full_range_of_motion,Cable Lat Pulldown Full Range Of Motion,pull,back,pro,cable,FALSE
+cable_lateral_pulldown_rope,Cable Lateral Pulldown (Rope),pull,back,pro,cable,FALSE
+cable_lateral_pulldown_with_v_bar,Cable Lateral Pulldown With V-bar,pull,back,pro,cable,FALSE
+cable_lying_extension_pullover_rope,Cable Lying Extension Pullover (Rope),pull,back,pro,cable,FALSE
+cable_one_arm_pulldown,Cable One Arm Pulldown,pull,back,pro,cable,FALSE
+cable_pulldown,Cable Pulldown,pull,back,pro,cable,FALSE
+cable_rear_pulldown,Cable Rear Pulldown,pull,back,pro,cable,FALSE
+cable_shrug,Cable Shrug,pull,back,pro,cable,FALSE
+cable_straight_arm_pulldown,Cable Straight Arm Pulldown,pull,back,pro,cable,FALSE
+cable_twisting_pull,Cable Twisting Pull,pull,back,pro,cable,FALSE
+cable_underhand_pulldown,Cable Underhand Pulldown,pull,back,pro,cable,FALSE
+chin_up,Chin-up,pull,back,pro,body weight,FALSE
+chin_ups_narrow_parallel_grip,Chin-ups (narrow Parallel Grip),pull,back,pro,body weight,FALSE
+close_grip_chin_up,Close Grip Chin-up,pull,back,pro,body weight,FALSE
+dumbbell_decline_shrug,Dumbbell Decline Shrug,pull,back,pro,dumbbell,FALSE
+dumbbell_decline_shrug_var_0305,Dumbbell Decline Shrug (Var 0305),pull,back,pro,dumbbell,FALSE
+dumbbell_incline_shrug,Dumbbell Incline Shrug,pull,back,pro,dumbbell,FALSE
+dumbbell_incline_y_raise,Dumbbell Incline Y-raise,pull,back,pro,dumbbell,FALSE
+dumbbell_shrug,Dumbbell Shrug,pull,back,pro,dumbbell,FALSE
+dumbbell_side_plank_with_rear_fly,Dumbbell Side Plank With Rear Fly,pull,back,pro,dumbbell,FALSE
+elbow_lift_reverse_push_up,Elbow Lift - Reverse Push-up,pull,back,pro,body weight,FALSE
+elevator,Elevator,pull,back,pro,body weight,FALSE
+exercise_ball_alternating_arm_ups,Exercise Ball Alternating Arm Ups,pull,back,pro,other,FALSE
+exercise_ball_back_extension_with_arms_extended,Exercise Ball Back Extension With Arms Extended,pull,back,pro,other,FALSE
+exercise_ball_back_extension_with_hands_behind_head,Exercise Ball Back Extension With Hands Behind Head,pull,back,pro,other,FALSE
+exercise_ball_back_extension_with_knees_off_ground,Exercise Ball Back Extension With Knees Off Ground,pull,back,pro,other,FALSE
+exercise_ball_back_extension_with_rotation,Exercise Ball Back Extension With Rotation,pull,back,pro,other,FALSE
+exercise_ball_hug,Exercise Ball Hug,pull,back,pro,other,FALSE
+exercise_ball_lat_stretch,Exercise Ball Lat Stretch,pull,back,pro,other,FALSE
+exercise_ball_lower_back_stretch_pyramid,Exercise Ball Lower Back Stretch (pyramid),pull,back,pro,other,FALSE
+exercise_ball_lying_side_lat_stretch,Exercise Ball Lying Side Lat Stretch,pull,back,pro,other,FALSE
+exercise_ball_prone_leg_raise,Exercise Ball Prone Leg Raise,pull,back,pro,other,FALSE
+ez_bar_lying_bent_arms_pullover,Ez Bar Lying Bent Arms Pullover,pull,back,pro,ez bar,FALSE
+ez_bar_reverse_grip_bent_over_row,Ez Bar Reverse Grip Bent Over Row,pull,back,pro,ez bar,FALSE
+front_lever_reps,Front Lever Reps,pull,back,pro,body weight,FALSE
+gironda_sternum_chin,Gironda Sternum Chin,pull,back,pro,body weight,FALSE
+hyperextension,Hyperextension,pull,back,pro,body weight,FALSE
+hyperextension_on_bench,Hyperextension (on Bench),pull,back,pro,body weight,FALSE
+inverted_row,Inverted Row,pull,back,pro,body weight,FALSE
+inverted_row_var_0499,Inverted Row (Var 0499),pull,back,pro,body weight,FALSE
+inverted_row_bent_knees,Inverted Row Bent Knees,pull,back,pro,body weight,FALSE
+inverted_row_on_bench,Inverted Row On Bench,pull,back,pro,body weight,FALSE
+inverted_row_with_straps,Inverted Row With Straps,pull,back,pro,body weight,FALSE
+kettlebell_alternating_renegade_row,Kettlebell Alternating Renegade Row,pull,back,pro,kettlebell,FALSE
+kettlebell_alternating_row,Kettlebell Alternating Row,pull,back,pro,kettlebell,FALSE
+kettlebell_one_arm_row,Kettlebell One Arm Row,pull,back,pro,kettlebell,FALSE
+kettlebell_sumo_high_pull,Kettlebell Sumo High Pull,pull,back,pro,kettlebell,FALSE
+kettlebell_two_arm_row,Kettlebell Two Arm Row,pull,back,pro,kettlebell,FALSE
+kipping_muscle_up,Kipping Muscle Up,pull,back,pro,body weight,FALSE
+kneeling_lat_stretch,Kneeling Lat Stretch,pull,back,pro,body weight,FALSE
+lever_assisted_chin_up,Lever Assisted Chin-up,pull,back,pro,machine,FALSE
+lever_back_extension,Lever Back Extension,pull,back,pro,machine,FALSE
+lever_bent_over_row_with_v_bar,Lever Bent-over Row With V-bar,pull,back,pro,machine,FALSE
+lever_front_pulldown,Lever Front Pulldown,pull,back,pro,machine,FALSE
+lever_gripless_shrug,Lever Gripless Shrug,pull,back,pro,machine,FALSE
+lever_gripless_shrug_var_1439,Lever Gripless Shrug (Var 1439),pull,back,pro,machine,FALSE
+lever_high_row,Lever High Row,pull,back,pro,machine,FALSE
+lever_one_arm_lateral_high_row,Lever One Arm Lateral High Row,pull,back,pro,machine,FALSE
+lever_one_arm_lateral_wide_pulldown,Lever One Arm Lateral Wide Pulldown,pull,back,pro,machine,FALSE
+lever_pullover,Lever Pullover,pull,back,pro,machine,FALSE
+lever_reverse_grip_lateral_pulldown,Lever Reverse Grip Lateral Pulldown,pull,back,pro,machine,FALSE
+lever_reverse_grip_vertical_row,Lever Reverse Grip Vertical Row,pull,back,pro,machine,FALSE
+lever_reverse_t_bar_row,Lever Reverse T-bar Row,pull,back,pro,machine,FALSE
+lever_shrug,Lever Shrug,pull,back,pro,machine,FALSE
+lever_t_bar_row,Lever T Bar Row,pull,back,pro,machine,FALSE
+lever_t_bar_reverse_grip_row,Lever T-bar Reverse Grip Row,pull,back,pro,machine,FALSE
+lever_unilateral_row,Lever Unilateral Row,pull,back,pro,machine,FALSE
+london_bridge,London Bridge,pull,back,pro,other,FALSE
+lower_back_curl,Lower Back Curl,pull,back,pro,body weight,FALSE
+medicine_ball_catch_and_overhead_throw,Medicine Ball Catch And Overhead Throw,pull,back,pro,other,FALSE
+medicine_ball_overhead_slam,Medicine Ball Overhead Slam,pull,back,pro,other,FALSE
+mixed_grip_chin_up,Mixed Grip Chin-up,pull,back,pro,body weight,FALSE
+muscle_up,Muscle Up,pull,back,pro,body weight,FALSE
+muscle_up_on_vertical_bar,Muscle-up (on Vertical Bar),pull,back,pro,body weight,FALSE
+one_arm_against_wall,One Arm Against Wall,pull,back,pro,body weight,FALSE
+one_arm_chin_up,One Arm Chin-up,pull,back,pro,body weight,FALSE
+one_arm_towel_row,One Arm Towel Row,pull,back,pro,body weight,FALSE
+pull_up_neutral_grip,Pull Up (neutral Grip),pull,back,pro,body weight,FALSE
+resistance_band_seated_straight_back_row,Resistance Band Seated Straight Back Row,pull,back,pro,resistance band,FALSE
+reverse_grip_machine_lat_pulldown,Reverse Grip Machine Lat Pulldown,pull,back,pro,machine,FALSE
+roller_back_stretch,Roller Back Stretch,pull,back,pro,other,FALSE
+roller_side_lat_stretch,Roller Side Lat Stretch,pull,back,pro,other,FALSE
+rope_climb,Rope Climb,pull,back,pro,other,FALSE
+scapula_dips,Scapula Dips,pull,back,pro,body weight,FALSE
+seated_lower_back_stretch,Seated Lower Back Stretch,pull,back,pro,body weight,FALSE
+side_lying_floor_stretch,Side Lying Floor Stretch,pull,back,pro,body weight,FALSE
+side_to_side_chin,Side-to-side Chin,pull,back,pro,body weight,FALSE
+skin_the_cat,Skin The Cat,pull,back,pro,body weight,FALSE
+smith_back_shrug,Smith Back Shrug,pull,back,pro,smith machine,FALSE
+smith_bent_over_row,Smith Bent Over Row,pull,back,pro,smith machine,FALSE
+smith_narrow_row,Smith Narrow Row,pull,back,pro,smith machine,FALSE
+smith_one_arm_row,Smith One Arm Row,pull,back,pro,smith machine,FALSE
+smith_reverse_grip_bent_over_row,Smith Reverse Grip Bent Over Row,pull,back,pro,smith machine,FALSE
+smith_shrug,Smith Shrug,pull,back,pro,smith machine,FALSE
+sphinx,Sphinx,pull,back,pro,body weight,FALSE
+spine_stretch,Spine Stretch,pull,back,pro,body weight,FALSE
+standing_archer,Standing Archer,pull,back,pro,body weight,FALSE
+standing_lateral_stretch,Standing Lateral Stretch,pull,back,pro,body weight,FALSE
+standing_pelvic_tilt,Standing Pelvic Tilt,pull,back,pro,body weight,FALSE
+suspended_row,Suspended Row,pull,back,pro,body weight,FALSE
+twin_handle_parallel_grip_lat_pulldown,Twin Handle Parallel Grip Lat Pulldown,pull,back,pro,cable,FALSE
+two_toe_touch_male,Two Toe Touch (male),pull,back,pro,body weight,FALSE
+upper_back_stretch,Upper Back Stretch,pull,back,pro,body weight,FALSE
+upward_facing_dog,Upward Facing Dog,pull,back,pro,body weight,FALSE
+weighted_close_grip_chin_up_on_dip_cage,Weighted Close Grip Chin-up On Dip Cage,pull,back,pro,other,FALSE
+weighted_hyperextension_on_stability_ball,Weighted Hyperextension (on Stability Ball),pull,back,pro,other,FALSE
+weighted_muscle_up,Weighted Muscle Up,pull,back,pro,other,FALSE
+weighted_muscle_up_on_bar,Weighted Muscle Up (on Bar),pull,back,pro,other,FALSE
+weighted_one_hand_pull_up,Weighted One Hand Pull Up,pull,back,pro,other,FALSE
+cable_curl,Cable Curl,pull,biceps,easy,cable,TRUE
+dumbbell_biceps_curl,Dumbbell Biceps Curl,pull,biceps,easy,dumbbell,TRUE
+cable_hammer_curl_rope,Cable Hammer Curl (Rope),pull,biceps,easy,cable,TRUE
+cable_preacher_curl,Cable Preacher Curl,pull,biceps,easy,cable,TRUE
+cable_lying_close_grip_curl,Cable Lying Close-Grip Curl,pull,biceps,easy,cable,TRUE
+cable_close_grip_curl,Cable Close Grip Curl,pull,biceps,easy,cable,FALSE
+cable_concentration_curl,Cable Concentration Curl,pull,biceps,easy,cable,FALSE
+cable_drag_curl,Cable Drag Curl,pull,biceps,easy,cable,FALSE
+cable_lying_bicep_curl,Cable Lying Bicep Curl,pull,biceps,easy,cable,FALSE
+cable_one_arm_curl,Cable One Arm Curl,pull,biceps,easy,cable,FALSE
+cable_one_arm_preacher_curl,Cable One Arm Preacher Curl,pull,biceps,easy,cable,FALSE
+cable_one_arm_reverse_preacher_curl,Cable One Arm Reverse Preacher Curl,pull,biceps,easy,cable,FALSE
+cable_overhead_curl,Cable Overhead Curl,pull,biceps,easy,cable,FALSE
+cable_overhead_curl_on_exercise_ball,Cable Overhead Curl On Exercise Ball,pull,biceps,easy,cable,FALSE
+cable_pulldown_bicep_curl,Cable Pulldown Bicep Curl,pull,biceps,easy,cable,FALSE
+cable_reverse_curl,Cable Reverse Curl,pull,biceps,easy,cable,FALSE
+cable_reverse_one_arm_curl,Cable Reverse One Arm Curl,pull,biceps,easy,cable,FALSE
+cable_reverse_preacher_curl,Cable Reverse Preacher Curl,pull,biceps,easy,cable,FALSE
+cable_rope_hammer_preacher_curl,Cable Rope Hammer Preacher Curl,pull,biceps,easy,cable,FALSE
+cable_rope_one_arm_hammer_preacher_curl,Cable Rope One Arm Hammer Preacher Curl,pull,biceps,easy,cable,FALSE
+cable_seated_curl,Cable Seated Curl,pull,biceps,easy,cable,FALSE
+cable_seated_one_arm_concentration_curl,Cable Seated One Arm Concentration Curl,pull,biceps,easy,cable,FALSE
+cable_seated_overhead_curl,Cable Seated Overhead Curl,pull,biceps,easy,cable,FALSE
+cable_squatting_curl,Cable Squatting Curl,pull,biceps,easy,cable,FALSE
+cable_standing_inner_curl,Cable Standing Inner Curl,pull,biceps,easy,cable,FALSE
+cable_standing_pulldown_rope,Cable Standing Pulldown (Rope),pull,biceps,easy,cable,FALSE
+cable_two_arm_curl_on_incline_bench,Cable Two Arm Curl On Incline Bench,pull,biceps,easy,cable,FALSE
+dumbbell_alternating_seated_bicep_curl_on_exercise_ball,Dumbbell Alternating Seated Bicep Curl On Exercise Ball,pull,biceps,easy,dumbbell,FALSE
+dumbbell_bicep_curl_lunge_with_bowling_motion,Dumbbell Bicep Curl Lunge With Bowling Motion,pull,biceps,easy,dumbbell,FALSE
+dumbbell_bicep_curl_on_exercise_ball_with_leg_raised,Dumbbell Bicep Curl On Exercise Ball With Leg Raised,pull,biceps,easy,dumbbell,FALSE
+dumbbell_bicep_curl_with_stork_stance,Dumbbell Bicep Curl With Stork Stance,pull,biceps,easy,dumbbell,FALSE
+dumbbell_biceps_curl_with_arm_blaster,Dumbbell Biceps Curl (with Arm Blaster),pull,biceps,easy,dumbbell,FALSE
+dumbbell_biceps_curl_reverse,Dumbbell Biceps Curl Reverse,pull,biceps,easy,dumbbell,FALSE
+dumbbell_biceps_curl_squat,Dumbbell Biceps Curl Squat,pull,biceps,easy,dumbbell,FALSE
+dumbbell_biceps_curl_v_sit_on_bosu_ball,Dumbbell Biceps Curl V Sit On Bosu Ball,pull,biceps,easy,dumbbell,FALSE
+dumbbell_cross_body_hammer_curl,Dumbbell Cross Body Hammer Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_cross_body_hammer_curl_var_1657,Dumbbell Cross Body Hammer Curl (Var 1657),pull,biceps,easy,dumbbell,FALSE
+dumbbell_finger_curls,Dumbbell Finger Curls,pull,biceps,easy,dumbbell,FALSE
+dumbbell_hammer_curl_id_0312,Dumbbell Hammer Curl (ID 0312),pull,biceps,easy,dumbbell,FALSE
+dumbbell_hammer_curls_with_arm_blaster,Dumbbell Hammer Curls (with Arm Blaster),pull,biceps,easy,dumbbell,FALSE
+dumbbell_high_curl,Dumbbell High Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_incline_curl,Dumbbell Incline Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_incline_curl_var_0318,Dumbbell Incline Curl (Var 0318),pull,biceps,easy,dumbbell,FALSE
+dumbbell_incline_hammer_curl,Dumbbell Incline Hammer Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_incline_inner_biceps_curl,Dumbbell Incline Inner Biceps Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_lunge_with_bicep_curl,Dumbbell Lunge With Bicep Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_lying_supine_biceps_curl,Dumbbell Lying Supine Biceps Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_lying_supine_curl,Dumbbell Lying Supine Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_lying_wide_curl,Dumbbell Lying Wide Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_over_bench_neutral_wrist_curl,Dumbbell Over Bench Neutral Wrist Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_preacher_curl,Dumbbell Preacher Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_preacher_curl_over_exercise_ball,Dumbbell Preacher Curl Over Exercise Ball,pull,biceps,easy,dumbbell,FALSE
+dumbbell_preacher_hammer_curl,Dumbbell Preacher Hammer Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_prone_incline_curl,Dumbbell Prone Incline Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_prone_incline_hammer_curl,Dumbbell Prone Incline Hammer Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_reverse_grip_biceps_curl,Dumbbell Reverse Grip Biceps Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_reverse_preacher_curl,Dumbbell Reverse Preacher Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_reverse_spider_curl,Dumbbell Reverse Spider Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_seated_bicep_curl,Dumbbell Seated Bicep Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_seated_biceps_curl_on_stability_ball,Dumbbell Seated Biceps Curl (on Stability Ball),pull,biceps,easy,dumbbell,FALSE
+dumbbell_seated_biceps_curl_to_shoulder_press,Dumbbell Seated Biceps Curl To Shoulder Press,pull,biceps,easy,dumbbell,FALSE
+dumbbell_seated_curl,Dumbbell Seated Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_seated_hammer_curl,Dumbbell Seated Hammer Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_seated_inner_biceps_curl,Dumbbell Seated Inner Biceps Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_seated_neutral_wrist_curl,Dumbbell Seated Neutral Wrist Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_seated_preacher_curl,Dumbbell Seated Preacher Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_standing_biceps_curl,Dumbbell Standing Biceps Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_standing_inner_biceps_curl,Dumbbell Standing Inner Biceps Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_standing_preacher_curl,Dumbbell Standing Preacher Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_standing_reverse_curl,Dumbbell Standing Reverse Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_standing_zottman_preacher_curl,Dumbbell Standing Zottman Preacher Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_step_up_single_leg_balance_with_bicep_curl,Dumbbell Step Up Single Leg Balance With Bicep Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_waiter_biceps_curl,Dumbbell Waiter Biceps Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_zottman_curl,Dumbbell Zottman Curl,pull,biceps,easy,dumbbell,FALSE
+dumbbell_zottman_preacher_curl,Dumbbell Zottman Preacher Curl,pull,biceps,easy,dumbbell,FALSE
+lever_bicep_curl,Lever Bicep Curl,pull,biceps,easy,machine,FALSE
+lever_hammer_grip_preacher_curl,Lever Hammer Grip Preacher Curl,pull,biceps,easy,machine,FALSE
+lever_preacher_curl,Lever Preacher Curl,pull,biceps,easy,machine,FALSE
+lever_preacher_curl_var_1614,Lever Preacher Curl (Var 1614),pull,biceps,easy,machine,FALSE
+lever_reverse_grip_preacher_curl,Lever Reverse Grip Preacher Curl,pull,biceps,easy,machine,FALSE
+barbell_curl,Barbell Curl,pull,biceps,medium,barbell,TRUE
+dumbbell_incline_biceps_curl,Dumbbell Incline Biceps Curl,pull,biceps,medium,dumbbell,TRUE
+dumbbell_hammer_curl,Dumbbell Hammer Curl,pull,biceps,medium,dumbbell,TRUE
+barbell_preacher_curl,Barbell Preacher Curl,pull,biceps,medium,barbell,TRUE
+dumbbell_alternate_biceps_curl,Dumbbell Alternate Biceps Curl,pull,biceps,medium,dumbbell,TRUE
+band_concentration_curl,Band Concentration Curl,pull,biceps,medium,resistance band,FALSE
+band_one_arm_overhead_biceps_curl,Band One Arm Overhead Biceps Curl,pull,biceps,medium,resistance band,FALSE
+barbell_alternate_biceps_curl,Barbell Alternate Biceps Curl,pull,biceps,medium,barbell,FALSE
+barbell_biceps_curl_with_arm_blaster,Barbell Biceps Curl (with Arm Blaster),pull,biceps,medium,barbell,FALSE
+barbell_lying_preacher_curl,Barbell Lying Preacher Curl,pull,biceps,medium,barbell,FALSE
+barbell_reverse_preacher_curl,Barbell Reverse Preacher Curl,pull,biceps,medium,barbell,FALSE
+barbell_seated_close_grip_concentration_curl,Barbell Seated Close-grip Concentration Curl,pull,biceps,medium,barbell,FALSE
+barbell_standing_close_grip_curl,Barbell Standing Close Grip Curl,pull,biceps,medium,barbell,FALSE
+barbell_standing_concentration_curl,Barbell Standing Concentration Curl,pull,biceps,medium,barbell,FALSE
+barbell_standing_wide_grip_biceps_curl,Barbell Standing Wide Grip Biceps Curl,pull,biceps,medium,barbell,FALSE
+barbell_standing_wide_grip_curl,Barbell Standing Wide-grip Curl,pull,biceps,medium,barbell,FALSE
+biceps_leg_concentration_curl,Biceps Leg Concentration Curl,pull,biceps,medium,body weight,FALSE
+dumbbell_alternate_biceps_curl_with_arm_blaster,Dumbbell Alternate Biceps Curl (with Arm Blaster),pull,biceps,medium,dumbbell,FALSE
+dumbbell_alternate_hammer_preacher_curl,Dumbbell Alternate Hammer Preacher Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_alternate_preacher_curl,Dumbbell Alternate Preacher Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_alternate_seated_hammer_curl,Dumbbell Alternate Seated Hammer Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_one_arm_concentration_curl_on_stability_ball,Dumbbell One Arm Concentration Curl (on Stability Ball),pull,biceps,medium,dumbbell,FALSE
+dumbbell_one_arm_hammer_preacher_curl,Dumbbell One Arm Hammer Preacher Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_one_arm_prone_curl,Dumbbell One Arm Prone Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_one_arm_prone_hammer_curl,Dumbbell One Arm Prone Hammer Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_one_arm_reverse_preacher_curl,Dumbbell One Arm Reverse Preacher Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_one_arm_reverse_spider_curl,Dumbbell One Arm Reverse Spider Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_one_arm_seated_bicep_curl_on_exercise_ball,Dumbbell One Arm Seated Bicep Curl On Exercise Ball,pull,biceps,medium,dumbbell,FALSE
+dumbbell_one_arm_seated_hammer_curl,Dumbbell One Arm Seated Hammer Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_one_arm_standing_curl,Dumbbell One Arm Standing Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_one_arm_standing_hammer_curl,Dumbbell One Arm Standing Hammer Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_one_arm_zottman_preacher_curl,Dumbbell One Arm Zottman Preacher Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_over_bench_one_arm_neutral_wrist_curl,Dumbbell Over Bench One Arm Neutral Wrist Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_seated_alternate_hammer_curl_on_exercise_ball,Dumbbell Seated Alternate Hammer Curl On Exercise Ball,pull,biceps,medium,dumbbell,FALSE
+dumbbell_seated_one_arm_bicep_curl_on_exercise_ball_with_leg_raised,Dumbbell Seated One Arm Bicep Curl On Exercise Ball With Leg Raised,pull,biceps,medium,dumbbell,FALSE
+dumbbell_seated_reverse_grip_concentration_curl,Dumbbell Seated Reverse Grip Concentration Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_standing_alternate_hammer_curl_and_press,Dumbbell Standing Alternate Hammer Curl And Press,pull,biceps,medium,dumbbell,FALSE
+dumbbell_standing_concentration_curl,Dumbbell Standing Concentration Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_standing_one_arm_concentration_curl,Dumbbell Standing One Arm Concentration Curl,pull,biceps,medium,dumbbell,FALSE
+dumbbell_standing_one_arm_curl_over_incline_bench,Dumbbell Standing One Arm Curl (over Incline Bench),pull,biceps,medium,dumbbell,FALSE
+dumbbell_standing_one_arm_curl_over_incline_bench_1680,Dumbbell Standing One Arm Curl Over Incline Bench,pull,biceps,medium,dumbbell,FALSE
+dumbbell_standing_one_arm_reverse_curl,Dumbbell Standing One Arm Reverse Curl,pull,biceps,medium,dumbbell,FALSE
+ez_bar_seated_close_grip_concentration_curl,Ez Bar Seated Close Grip Concentration Curl,pull,biceps,medium,ez bar,FALSE
+finger_curls,Finger Curls,pull,biceps,medium,barbell,FALSE
+olympic_barbell_hammer_curl,Olympic Barbell Hammer Curl,pull,biceps,medium,barbell,FALSE
+dumbbell_concentration_curl,Dumbbell Concentration Curl,pull,biceps,hard,dumbbell,TRUE
+ez_barbell_spider_curl,EZ Barbell Spider Curl,pull,biceps,hard,ez bar,TRUE
+barbell_prone_incline_curl,Barbell Prone Incline Curl,pull,biceps,hard,barbell,TRUE
+barbell_reverse_curl,Barbell Reverse Curl,pull,biceps,hard,barbell,TRUE
+ez_barbell_incline_spider_curl,EZ Barbell Incline Spider Curl,pull,biceps,hard,ez bar,FALSE
+ez_barbell_close_grip_preacher_curl,Ez Barbell Close Grip Preacher Curl,pull,biceps,hard,ez bar,FALSE
+ez_barbell_reverse_grip_preacher_curl,Ez Barbell Reverse Grip Preacher Curl,pull,biceps,hard,ez bar,FALSE
+biceps_chin_up,Biceps Chin-Up,pull,biceps,pro,body weight,TRUE
+barbell_drag_curl,Barbell Drag Curl,pull,biceps,pro,barbell,TRUE
+biceps_narrow_pull_up,Biceps Narrow Pull-Up,pull,biceps,pro,body weight,TRUE
+band_alternating_biceps_curl,Band Alternating Biceps Curl,pull,biceps,pro,resistance band,FALSE
+bodyweight_side_lying_biceps_curl,Bodyweight Side Lying Biceps Curl,pull,biceps,pro,body weight,FALSE
+curl_up,Curl-up,pull,biceps,pro,body weight,FALSE
+dumbbell_alternating_bicep_curl_with_leg_raised_on_exercise_ball,Dumbbell Alternating Bicep Curl With Leg Raised On Exercise Ball,pull,biceps,pro,other,FALSE
+dumbbell_hammer_curl_on_exercise_ball,Dumbbell Hammer Curl On Exercise Ball,pull,biceps,pro,other,FALSE
+dumbbell_kneeling_bicep_curl_exercise_ball,Dumbbell Kneeling Bicep Curl Exercise Ball,pull,biceps,pro,other,FALSE
+ez_barbell_close_grip_curl,Ez Barbell Close-grip Curl,pull,biceps,pro,ez bar,FALSE
+ez_barbell_curl,Ez Barbell Curl,pull,biceps,pro,ez bar,FALSE
+ez_barbell_reverse_grip_curl,Ez Barbell Reverse Grip Curl,pull,biceps,pro,ez bar,FALSE
+ez_barbell_seated_curls,Ez Barbell Seated Curls,pull,biceps,pro,ez bar,FALSE
+ez_bar_biceps_curl_with_arm_blaster,Ez-bar Biceps Curl (with Arm Blaster),pull,biceps,pro,ez bar,FALSE
+ez_barbell_standing_wide_grip_biceps_curl,Ez-barbell Standing Wide Grip Biceps Curl,pull,biceps,pro,ez bar,FALSE
+kettlebell_bottoms_up_clean_from_the_hang_position,Kettlebell Bottoms Up Clean From The Hang Position,pull,biceps,pro,kettlebell,FALSE
+kettlebell_double_alternating_hang_clean,Kettlebell Double Alternating Hang Clean,pull,biceps,pro,kettlebell,FALSE
+resistance_band_seated_biceps_curl,Resistance Band Seated Biceps Curl,pull,biceps,pro,resistance band,FALSE
+smith_machine_bicep_curl,Smith Machine Bicep Curl,pull,biceps,pro,smith machine,FALSE
+weighted_seated_bicep_curl_on_stability_ball,Weighted Seated Bicep Curl (on Stability Ball),pull,biceps,pro,other,FALSE
+weighted_standing_curl,Weighted Standing Curl,pull,biceps,pro,other,FALSE
+barbell_wrist_curl_over_bench,Barbell Wrist Curl (Over Bench),pull,forearms,easy,barbell,FALSE
+dumbbell_wrist_curl,Dumbbell Wrist Curl,pull,forearms,easy,dumbbell,FALSE
+barbell_wrist_curl_seated,Barbell Wrist Curl (Seated),pull,forearms,easy,barbell,FALSE
+band_wrist_curl,Band Wrist Curl,pull,forearms,easy,resistance band,FALSE
+barbell_palms_down_wrist_curl_over_a_bench,Barbell Palms Down Wrist Curl Over A Bench,pull,forearms,easy,barbell,FALSE
+barbell_palms_up_wrist_curl_over_a_bench,Barbell Palms Up Wrist Curl Over A Bench,pull,forearms,easy,barbell,FALSE
+dumbbell_one_arm_seated_neutral_wrist_curl,Dumbbell One Arm Seated Neutral Wrist Curl,pull,forearms,easy,dumbbell,FALSE
+dumbbell_one_arm_wrist_curl,Dumbbell One Arm Wrist Curl,pull,forearms,easy,dumbbell,FALSE
+dumbbell_over_bench_one_arm_wrist_curl,Dumbbell Over Bench One Arm Wrist Curl,pull,forearms,easy,dumbbell,FALSE
+dumbbell_over_bench_wrist_curl,Dumbbell Over Bench Wrist Curl,pull,forearms,easy,dumbbell,FALSE
+dumbbell_seated_palms_up_wrist_curl,Dumbbell Seated Palms Up Wrist Curl,pull,forearms,easy,dumbbell,FALSE
+smith_seated_wrist_curl,Smith Seated Wrist Curl,pull,forearms,easy,smith machine,FALSE
+smith_standing_back_wrist_curl,Smith Standing Back Wrist Curl,pull,forearms,easy,smith machine,FALSE
+barbell_reverse_wrist_curl_over_bench,Barbell Reverse Wrist Curl (Over Bench),pull,forearms,medium,barbell,TRUE
+dumbbell_reverse_wrist_curl,Dumbbell Reverse Wrist Curl,pull,forearms,medium,dumbbell,FALSE
+barbell_reverse_wrist_curl_seated,Barbell Reverse Wrist Curl (Seated),pull,forearms,medium,barbell,TRUE
+band_reverse_wrist_curl,Band Reverse Wrist Curl,pull,forearms,medium,resistance band,FALSE
+cable_reverse_wrist_curl_id_0210,Cable Reverse Wrist Curl (ID 0210),pull,forearms,medium,cable,FALSE
+dumbbell_one_arm_reverse_wrist_curl,Dumbbell One Arm Reverse Wrist Curl,pull,forearms,medium,dumbbell,FALSE
+dumbbell_over_bench_one_arm_reverse_wrist_curl,Dumbbell Over Bench One Arm Reverse Wrist Curl,pull,forearms,medium,dumbbell,FALSE
+dumbbell_over_bench_reverse_wrist_curl,Dumbbell Over Bench Reverse Wrist Curl,pull,forearms,medium,dumbbell,FALSE
+dumbbell_reverse_wrist_curl_id_0385,Dumbbell Reverse Wrist Curl (ID 0385),pull,forearms,medium,dumbbell,FALSE
+cable_wrist_curl,Cable Wrist Curl,pull,forearms,hard,cable,TRUE
+cable_reverse_wrist_curl,Cable Reverse Wrist Curl,pull,forearms,hard,cable,FALSE
+barbell_standing_reverse_grip_curl,Barbell Standing Reverse Grip Curl,pull,forearms,hard,barbell,TRUE
+barbell_standing_back_wrist_curl,Barbell Standing Back Wrist Curl,pull,forearms,pro,barbell,FALSE
+cable_standing_back_wrist_curl,Cable Standing Back Wrist Curl,pull,forearms,pro,cable,FALSE
+dumbbell_lying_pronation,Dumbbell Lying Pronation,pull,forearms,pro,dumbbell,FALSE
+dumbbell_lying_pronation_on_floor,Dumbbell Lying Pronation On Floor,pull,forearms,pro,dumbbell,FALSE
+dumbbell_lying_supination,Dumbbell Lying Supination,pull,forearms,pro,dumbbell,FALSE
+dumbbell_lying_supination_on_floor,Dumbbell Lying Supination On Floor,pull,forearms,pro,dumbbell,FALSE
+dumbbell_seated_one_arm_rotate,Dumbbell Seated One Arm Rotate,pull,forearms,pro,dumbbell,FALSE
+kettlebell_alternating_hang_clean,Kettlebell Alternating Hang Clean,pull,forearms,pro,kettlebell,FALSE
+lever_gripper_hands,Lever Gripper Hands,pull,forearms,pro,machine,FALSE
+modified_push_up_to_lower_arms,Modified Push Up To Lower Arms,pull,forearms,pro,body weight,FALSE
+side_wrist_pull_stretch,Side Wrist Pull Stretch,pull,forearms,pro,body weight,FALSE
+weighted_standing_hand_squeeze,Weighted Standing Hand Squeeze,pull,forearms,pro,other,FALSE
+wrist_circles,Wrist Circles,pull,forearms,pro,body weight,FALSE
+wrist_rollerer,Wrist Rollerer,pull,forearms,pro,other,FALSE
+sled_45_degree_leg_press,Sled 45-Degree Leg Press,legs,quads,easy,machine,TRUE
+lever_leg_extension,Lever Leg Extension,legs,quads,easy,machine,TRUE
+barbell_bench_squat,Barbell Bench Squat,legs,quads,easy,barbell,FALSE
+dumbbell_bench_squat,Dumbbell Bench Squat,legs,quads,easy,dumbbell,TRUE
+barbell_squat_kneeling,Barbell Squat (Kneeling),legs,quads,easy,barbell,FALSE
+assisted_prone_lying_quads_stretch,Assisted Prone Lying Quads Stretch,legs,quads,easy,machine,FALSE
+dumbbell_goblet_squat,Dumbbell Goblet Squat,legs,quads,easy,dumbbell,TRUE
+kettlebell_goblet_squat,Kettlebell Goblet Squat,legs,quads,easy,kettlebell,FALSE
+lever_alternate_leg_press,Lever Alternate Leg Press,legs,quads,easy,machine,FALSE
+lever_horizontal_one_leg_press,Lever Horizontal One Leg Press,legs,quads,easy,machine,FALSE
+sled_45_degrees_leg_press_back_pov,Sled 45 Degrees Leg Press (back Pov),legs,quads,easy,machine,FALSE
+sled_45_degrees_leg_press_side_pov,Sled 45 Degrees Leg Press (side Pov),legs,quads,easy,machine,FALSE
+sled_45_degrees_one_leg_press,Sled 45 Degrees One Leg Press,legs,quads,easy,machine,FALSE
+sled_closer_hack_squat,Sled Closer Hack Squat,legs,quads,easy,machine,FALSE
+sled_hack_squat_id_0743,Sled Hack Squat (ID 0743),legs,quads,easy,machine,FALSE
+barbell_full_squat,Barbell Full Squat,legs,quads,medium,barbell,TRUE
+barbell_wide_squat,Barbell Wide Squat,legs,quads,medium,barbell,TRUE
+barbell_narrow_stance_squat,Barbell Narrow Stance Squat,legs,quads,medium,barbell,FALSE
+barbell_bench_front_squat,Barbell Bench Front Squat,legs,quads,medium,barbell,TRUE
+sled_hack_squat,Sled Hack Squat,legs,quads,medium,machine,TRUE
+dumbbell_plyo_squat,Dumbbell Plyo Squat,legs,quads,medium,dumbbell,FALSE
+dumbbell_single_leg_squat,Dumbbell Single Leg Squat,legs,quads,medium,dumbbell,FALSE
+dumbbell_squat,Dumbbell Squat,legs,quads,medium,dumbbell,FALSE
+dumbbell_step_up_lunge,Dumbbell Step-up Lunge,legs,quads,medium,dumbbell,FALSE
+dumbbell_step_up_split_squat,Dumbbell Step-up Split Squat,legs,quads,medium,dumbbell,FALSE
+dumbbell_supported_squat,Dumbbell Supported Squat,legs,quads,medium,dumbbell,FALSE
+farmers_walk,Farmers Walk,legs,quads,medium,dumbbell,FALSE
+kettlebell_front_squat,Kettlebell Front Squat,legs,quads,medium,kettlebell,FALSE
+smith_front_squat_clean_grip,Smith Front Squat (clean Grip),legs,quads,medium,smith machine,FALSE
+barbell_front_squat,Barbell Front Squat,legs,quads,hard,barbell,TRUE
+barbell_single_leg_split_squat,Barbell Single Leg Split Squat,legs,quads,hard,barbell,TRUE
+barbell_hack_squat,Barbell Hack Squat,legs,quads,hard,barbell,FALSE
+barbell_side_split_squat,Barbell Side Split Squat,legs,quads,hard,barbell,FALSE
+barbell_clean_grip_front_squat,Barbell Clean-Grip Front Squat,legs,quads,hard,barbell,TRUE
+barbell_full_squat_back_pov,Barbell Full Squat (back Pov),legs,quads,hard,barbell,FALSE
+barbell_zercher_squat,Barbell Zercher Squat,legs,quads,pro,barbell,FALSE
+barbell_overhead_squat,Barbell Overhead Squat,legs,quads,pro,barbell,FALSE
+barbell_one_leg_squat,Barbell One Leg Squat,legs,quads,pro,barbell,FALSE
+barbell_clean_and_press,Barbell Clean and Press,legs,quads,pro,barbell,FALSE
+all_fours_squad_stretch,All Fours Squad Stretch,legs,quads,pro,body weight,FALSE
+backward_jump,Backward Jump,legs,quads,pro,body weight,FALSE
+balance_board,Balance Board,legs,quads,pro,body weight,FALSE
+band_one_arm_single_leg_split_squat,Band One Arm Single Leg Split Squat,legs,quads,pro,resistance band,FALSE
+band_single_leg_split_squat,Band Single Leg Split Squat,legs,quads,pro,resistance band,FALSE
+band_squat,Band Squat,legs,quads,pro,resistance band,FALSE
+barbell_front_chest_squat,Barbell Front Chest Squat,legs,quads,pro,barbell,FALSE
+barbell_full_squat_side_pov,Barbell Full Squat (side Pov),legs,quads,pro,barbell,FALSE
+barbell_full_zercher_squat,Barbell Full Zercher Squat,legs,quads,pro,barbell,FALSE
+barbell_high_bar_squat,Barbell High Bar Squat,legs,quads,pro,barbell,FALSE
+barbell_low_bar_squat,Barbell Low Bar Squat,legs,quads,pro,barbell,FALSE
+barbell_speed_squat,Barbell Speed Squat,legs,quads,pro,barbell,FALSE
+barbell_split_squat,Barbell Split Squat,legs,quads,pro,barbell,FALSE
+barbell_squat_jump_step_rear_lunge,Barbell Squat Jump Step Rear Lunge,legs,quads,pro,barbell,FALSE
+barbell_wide_split_squat,Barbell Wide Split Squat,legs,quads,pro,barbell,FALSE
+bodyweight_drop_jump_squat,Bodyweight Drop Jump Squat,legs,quads,pro,body weight,FALSE
+chair_leg_extended_stretch,Chair Leg Extended Stretch,legs,quads,pro,body weight,FALSE
+curtsey_squat,Curtsey Squat,legs,quads,pro,body weight,FALSE
+forward_jump,Forward Jump,legs,quads,pro,body weight,FALSE
+frankenstein_squat,Frankenstein Squat,legs,quads,pro,barbell,FALSE
+intermediate_hip_flexor_and_quad_stretch,Intermediate Hip Flexor And Quad Stretch,legs,quads,pro,other,FALSE
+jump_squat,Jump Squat,legs,quads,pro,body weight,FALSE
+jump_squat_var_0514,Jump Squat (Var 0514),legs,quads,pro,body weight,FALSE
+kettlebell_pistol_squat,Kettlebell Pistol Squat,legs,quads,pro,kettlebell,FALSE
+kettlebell_turkish_get_up_squat_style,Kettlebell Turkish Get Up (squat Style),legs,quads,pro,kettlebell,FALSE
+kneeling_jump_squat,Kneeling Jump Squat,legs,quads,pro,barbell,FALSE
+lying_side_quads_stretch,Lying (side) Quads Stretch,legs,quads,pro,body weight,FALSE
+one_leg_squat,One Leg Squat,legs,quads,pro,body weight,FALSE
+potty_squat_with_support,Potty Squat With Support,legs,quads,pro,body weight,FALSE
+quads_bodyweight_squat,Quads (bodyweight Squat),legs,quads,pro,body weight,FALSE
+quick_feet,Quick Feet,legs,quads,pro,body weight,FALSE
+resistance_band_leg_extension,Resistance Band Leg Extension,legs,quads,pro,resistance band,FALSE
+single_leg_squat_pistol_male,Single Leg Squat (pistol) Male,legs,quads,pro,body weight,FALSE
+sissy_squat,Sissy Squat,legs,quads,pro,body weight,FALSE
+smith_chair_squat,Smith Chair Squat,legs,quads,pro,smith machine,FALSE
+smith_full_squat,Smith Full Squat,legs,quads,pro,smith machine,FALSE
+smith_hack_squat,Smith Hack Squat,legs,quads,pro,smith machine,FALSE
+smith_leg_press,Smith Leg Press,legs,quads,pro,smith machine,FALSE
+smith_low_bar_squat,Smith Low Bar Squat,legs,quads,pro,smith machine,FALSE
+smith_single_leg_split_squat,Smith Single Leg Split Squat,legs,quads,pro,smith machine,FALSE
+smith_squat,Smith Squat,legs,quads,pro,smith machine,FALSE
+smith_sumo_squat,Smith Sumo Squat,legs,quads,pro,smith machine,FALSE
+snatch_pull,Snatch Pull,legs,quads,pro,barbell,FALSE
+split_squats,Split Squats,legs,quads,pro,body weight,FALSE
+squat_jerk,Squat Jerk,legs,quads,pro,barbell,FALSE
+squat_on_bosu_ball,Squat On Bosu Ball,legs,quads,pro,other,FALSE
+squat_to_overhead_reach,Squat To Overhead Reach,legs,quads,pro,body weight,FALSE
+squat_to_overhead_reach_with_twist,Squat To Overhead Reach With Twist,legs,quads,pro,body weight,FALSE
+suspended_split_squat,Suspended Split Squat,legs,quads,pro,body weight,FALSE
+weighted_cossack_squats_male,Weighted Cossack Squats (male),legs,quads,pro,other,FALSE
+weighted_sissy_squat,Weighted Sissy Squat,legs,quads,pro,other,FALSE
+weighted_squat,Weighted Squat,legs,quads,pro,other,FALSE
+lever_lying_leg_curl,Lever Lying Leg Curl,legs,hamstrings,easy,machine,TRUE
+lever_seated_leg_curl,Lever Seated Leg Curl,legs,hamstrings,easy,machine,TRUE
+cable_pull_through,Cable Pull Through,legs,hamstrings,easy,cable,TRUE
+cable_deadlift,Cable Deadlift,legs,hamstrings,easy,cable,TRUE
+assisted_prone_hamstring,Assisted Prone Hamstring,legs,hamstrings,easy,machine,FALSE
+cable_assisted_inverse_leg_curl,Cable Assisted Inverse Leg Curl,legs,hamstrings,easy,cable,FALSE
+lever_lying_two_one_leg_curl,Lever Lying Two-one Leg Curl,legs,hamstrings,easy,machine,FALSE
+barbell_romanian_deadlift,Barbell Romanian Deadlift,legs,hamstrings,medium,barbell,TRUE
+dumbbell_romanian_deadlift,Dumbbell Romanian Deadlift,legs,hamstrings,medium,dumbbell,FALSE
+barbell_good_morning,Barbell Good Morning,legs,hamstrings,medium,barbell,TRUE
+lever_kneeling_leg_curl,Lever Kneeling Leg Curl,legs,hamstrings,medium,machine,TRUE
+dumbbell_romanian_deadlift_id_1459,Dumbbell Romanian Deadlift (ID 1459),legs,hamstrings,medium,dumbbell,FALSE
+lever_seated_good_morning,Lever Seated Good Morning,legs,hamstrings,medium,machine,FALSE
+smith_bent_knee_good_morning,Smith Bent Knee Good Morning,legs,hamstrings,medium,smith machine,FALSE
+barbell_straight_leg_deadlift,Barbell Straight Leg Deadlift,legs,hamstrings,hard,barbell,TRUE
+barbell_seated_good_morning,Barbell Seated Good Morning,legs,hamstrings,hard,barbell,FALSE
+self_assisted_inverse_leg_curl,Self Assisted Inverse Leg Curl,legs,hamstrings,hard,body weight,FALSE
+barbell_stiff_leg_good_morning,Barbell Stiff Leg Good Morning,legs,hamstrings,hard,barbell,FALSE
+band_stiff_leg_deadlift,Band Stiff Leg Deadlift,legs,hamstrings,hard,resistance band,FALSE
+band_straight_back_stiff_leg_deadlift,Band Straight Back Stiff Leg Deadlift,legs,hamstrings,hard,resistance band,FALSE
+dumbbell_stiff_leg_deadlift,Dumbbell Stiff Leg Deadlift,legs,hamstrings,hard,dumbbell,FALSE
+barbell_sumo_deadlift,Barbell Sumo Deadlift,legs,hamstrings,pro,barbell,TRUE
+trap_bar_deadlift,Trap Bar Deadlift,legs,hamstrings,pro,trap bar,FALSE
+glute_ham_raise,Glute-Ham Raise,legs,hamstrings,pro,body weight,TRUE
+exercise_ball_one_legged_diagonal_kick_hamstring_curl,Exercise Ball One Legged Diagonal Kick Hamstring Curl,legs,hamstrings,pro,other,FALSE
+exercise_ball_seated_hamstring_stretch,Exercise Ball Seated Hamstring Stretch,legs,hamstrings,pro,other,FALSE
+hamstring_stretch,Hamstring Stretch,legs,hamstrings,pro,body weight,FALSE
+inverse_leg_curl_bench_support,Inverse Leg Curl (bench Support),legs,hamstrings,pro,body weight,FALSE
+kettlebell_hang_clean,Kettlebell Hang Clean,legs,hamstrings,pro,kettlebell,FALSE
+kick_out_sit,Kick Out Sit,legs,hamstrings,pro,body weight,FALSE
+leg_up_hamstring_stretch,Leg Up Hamstring Stretch,legs,hamstrings,pro,body weight,FALSE
+power_clean,Power Clean,legs,hamstrings,pro,barbell,FALSE
+reclining_big_toe_pose_with_rope,Reclining Big Toe Pose With Rope,legs,hamstrings,pro,other,FALSE
+runners_stretch,Runners Stretch,legs,hamstrings,pro,body weight,FALSE
+seated_wide_angle_pose_sequence,Seated Wide Angle Pose Sequence,legs,hamstrings,pro,body weight,FALSE
+self_assisted_inverse_leg_curl_on_floor,Self Assisted Inverse Leg Curl (on Floor),legs,hamstrings,pro,body weight,FALSE
+self_assisted_nordic_leg_curl,Self Assisted Nordic Leg Curl,legs,hamstrings,pro,body weight,FALSE
+single_leg_platform_slide,Single Leg Platform Slide,legs,hamstrings,pro,body weight,FALSE
+standing_single_leg_curl,Standing Single Leg Curl,legs,hamstrings,pro,body weight,FALSE
+world_greatest_stretch,World Greatest Stretch,legs,hamstrings,pro,body weight,FALSE
+bench_hip_extension,Bench Hip Extension,legs,glutes,easy,body weight,TRUE
+cable_standing_hip_extension,Cable Standing Hip Extension,legs,glutes,easy,cable,TRUE
+cable_hip_adduction,Cable Hip Adduction,legs,glutes,easy,cable,TRUE
+barbell_step_up,Barbell Step-Up,legs,glutes,easy,barbell,FALSE
+dumbbell_step_up,Dumbbell Step-Up,legs,glutes,easy,dumbbell,FALSE
+assisted_lying_glutes_stretch,Assisted Lying Glutes Stretch,legs,glutes,easy,machine,FALSE
+assisted_lying_gluteus_and_piriformis_stretch,Assisted Lying Gluteus And Piriformis Stretch,legs,glutes,easy,machine,FALSE
+assisted_side_lying_adductor_stretch,Assisted Side Lying Adductor Stretch,legs,glutes,easy,machine,FALSE
+band_bent_over_hip_extension,Band Bent-over Hip Extension,legs,glutes,easy,resistance band,FALSE
+barbell_glute_bridge,Barbell Glute Bridge,legs,glutes,easy,barbell,FALSE
+barbell_glute_bridge_two_legs_on_bench_male,Barbell Glute Bridge Two Legs On Bench (male),legs,glutes,easy,barbell,FALSE
+glute_bridge_march,Glute Bridge March,legs,glutes,easy,body weight,FALSE
+glute_bridge_two_legs_on_bench_male,Glute Bridge Two Legs On Bench (male),legs,glutes,easy,body weight,FALSE
+lever_deadlift,Lever Deadlift,legs,glutes,easy,machine,FALSE
+lever_hip_extension,Lever Hip Extension,legs,glutes,easy,machine,FALSE
+lever_reverse_hyperextension,Lever Reverse Hyperextension,legs,glutes,easy,machine,FALSE
+lever_seated_hip_abduction,Lever Seated Hip Abduction,legs,glutes,easy,machine,FALSE
+lever_seated_hip_adduction,Lever Seated Hip Adduction,legs,glutes,easy,machine,FALSE
+low_glute_bridge_on_floor,Low Glute Bridge On Floor,legs,glutes,easy,body weight,FALSE
+pelvic_tilt_into_bridge,Pelvic Tilt Into Bridge,legs,glutes,easy,body weight,FALSE
+rear_decline_bridge,Rear Decline Bridge,legs,glutes,easy,body weight,FALSE
+reverse_hyper_extension_on_stability_ball,Reverse Hyper Extension (on Stability Ball),legs,glutes,easy,other,FALSE
+side_bridge_hip_abduction,Side Bridge Hip Abduction,legs,glutes,easy,body weight,FALSE
+single_leg_bridge_with_outstretched_leg,Single Leg Bridge With Outstretched Leg,legs,glutes,easy,body weight,FALSE
+sled_45_degrees_leg_wide_press,Sled 45 Degrees Leg Wide Press,legs,glutes,easy,machine,FALSE
+barbell_hip_thrust_floor,Barbell Hip Thrust (Bench),legs,glutes,medium,barbell,TRUE
+barbell_lunge,Barbell Lunge,legs,glutes,medium,barbell,TRUE
+barbell_rear_lunge,Barbell Rear Lunge,legs,glutes,medium,barbell,TRUE
+dumbbell_lunge,Dumbbell Lunge,legs,glutes,medium,dumbbell,FALSE
+band_step_up,Band Step-up,legs,glutes,medium,resistance band,FALSE
+barbell_lateral_lunge,Barbell Lateral Lunge,legs,glutes,medium,barbell,FALSE
+dumbbell_contralateral_forward_lunge,Dumbbell Contralateral Forward Lunge,legs,glutes,medium,dumbbell,FALSE
+dumbbell_lunge_id_0336,Dumbbell Lunge (ID 0336),legs,glutes,medium,dumbbell,FALSE
+dumbbell_rear_lunge,Dumbbell Rear Lunge,legs,glutes,medium,dumbbell,FALSE
+dumbbell_step_up_id_0431,Dumbbell Step-up (ID 0431),legs,glutes,medium,dumbbell,FALSE
+forward_lunge_male,Forward Lunge (male),legs,glutes,medium,body weight,FALSE
+kettlebell_lunge_pass_through,Kettlebell Lunge Pass Through,legs,glutes,medium,kettlebell,FALSE
+lunge_with_jump,Lunge With Jump,legs,glutes,medium,body weight,FALSE
+smith_sprint_lunge,Smith Sprint Lunge,legs,glutes,medium,smith machine,FALSE
+walking_lunge,Walking Lunge,legs,glutes,medium,body weight,FALSE
+weighted_lunge_with_swing,Weighted Lunge With Swing,legs,glutes,medium,other,FALSE
+weighted_stretch_lunge,Weighted Stretch Lunge,legs,glutes,medium,other,FALSE
+barbell_deficit_rear_lunge,Barbell Deficit Rear Lunge,legs,glutes,hard,barbell,TRUE
+barbell_jump_squat,Barbell Jump Squat,legs,glutes,hard,barbell,FALSE
+barbell_reverse_lunge,Barbell Reverse Lunge,legs,glutes,hard,barbell,FALSE
+barbell_single_leg_deadlift,Barbell Single Leg Deadlift,legs,glutes,hard,barbell,FALSE
+dumbbell_single_leg_deadlift,Dumbbell Single Leg Deadlift,legs,glutes,hard,dumbbell,FALSE
+dumbbell_single_leg_deadlift_with_stepbox_support,Dumbbell Single Leg Deadlift With Stepbox Support,legs,glutes,hard,dumbbell,FALSE
+exercise_ball_one_leg_prone_lower_body_rotation,Exercise Ball One Leg Prone Lower Body Rotation,legs,glutes,hard,other,FALSE
+resistance_band_hip_thrusts_on_knees_female,Resistance Band Hip Thrusts On Knees (female),legs,glutes,hard,resistance band,FALSE
+barbell_jefferson_squat,Barbell Jefferson Squat,legs,glutes,pro,barbell,FALSE
+barbell_one_arm_side_deadlift,Barbell One Arm Side Deadlift,legs,glutes,pro,barbell,FALSE
+dumbbell_clean,Dumbbell Clean,legs,glutes,pro,dumbbell,FALSE
+arms_apart_circular_toe_touch_male,Arms Apart Circular Toe Touch (male),legs,glutes,pro,body weight,FALSE
+band_hip_lift,Band Hip Lift,legs,glutes,pro,resistance band,FALSE
+band_lying_hip_internal_rotation,Band Lying Hip Internal Rotation,legs,glutes,pro,resistance band,FALSE
+band_pull_through,Band Pull Through,legs,glutes,pro,resistance band,FALSE
+band_seated_hip_internal_rotation,Band Seated Hip Internal Rotation,legs,glutes,pro,resistance band,FALSE
+basic_toe_touch_male,Basic Toe Touch (male),legs,glutes,pro,body weight,FALSE
+bent_knee_lying_twist_male,Bent Knee Lying Twist (male),legs,glutes,pro,body weight,FALSE
+butterfly_yoga_pose,Butterfly Yoga Pose,legs,glutes,pro,body weight,FALSE
+dumbbell_deadlift,Dumbbell Deadlift,legs,glutes,pro,dumbbell,FALSE
+dumbbell_one_arm_snatch,Dumbbell One Arm Snatch,legs,glutes,pro,dumbbell,FALSE
+dumbbell_straight_leg_deadlift,Dumbbell Straight Leg Deadlift,legs,glutes,pro,dumbbell,FALSE
+dumbbell_sumo_pull_through,Dumbbell Sumo Pull Through,legs,glutes,pro,dumbbell,FALSE
+exercise_ball_hip_flexor_stretch,Exercise Ball Hip Flexor Stretch,legs,glutes,pro,other,FALSE
+flutter_kicks,Flutter Kicks,legs,glutes,pro,body weight,FALSE
+hands_clasped_circular_toe_touch_male,Hands Clasped Circular Toe Touch (male),legs,glutes,pro,body weight,FALSE
+hands_reversed_clasped_circular_toe_touch_male,Hands Reversed Clasped Circular Toe Touch (male),legs,glutes,pro,body weight,FALSE
+hug_knees_to_chest,Hug Knees To Chest,legs,glutes,pro,body weight,FALSE
+iron_cross_stretch,Iron Cross Stretch,legs,glutes,pro,body weight,FALSE
+kettlebell_swing,Kettlebell Swing,legs,glutes,pro,kettlebell,FALSE
+march_sit_wall,March Sit (wall),legs,glutes,pro,body weight,FALSE
+monster_walk,Monster Walk,legs,glutes,pro,other,FALSE
+outside_leg_kick_push_up,Outside Leg Kick Push-up,legs,glutes,pro,body weight,FALSE
+pike_to_cobra_push_up,Pike-to-cobra Push-up,legs,glutes,pro,body weight,FALSE
+push_up_inside_leg_kick,Push-up Inside Leg Kick,legs,glutes,pro,body weight,FALSE
+resistance_band_seated_hip_abduction,Resistance Band Seated Hip Abduction,legs,glutes,pro,resistance band,FALSE
+reverse_hyper_on_flat_bench,Reverse Hyper On Flat Bench,legs,glutes,pro,body weight,FALSE
+rocking_frog_stretch,Rocking Frog Stretch,legs,glutes,pro,body weight,FALSE
+roller_hip_lat_stretch,Roller Hip Lat Stretch,legs,glutes,pro,other,FALSE
+roller_hip_stretch,Roller Hip Stretch,legs,glutes,pro,other,FALSE
+seated_glute_stretch,Seated Glute Stretch,legs,glutes,pro,body weight,FALSE
+seated_piriformis_stretch,Seated Piriformis Stretch,legs,glutes,pro,body weight,FALSE
+side_hip_abduction,Side Hip Abduction,legs,glutes,pro,body weight,FALSE
+side_lying_hip_adduction_male,Side Lying Hip Adduction (male),legs,glutes,pro,body weight,FALSE
+side_plank_hip_adduction,Side Plank Hip Adduction,legs,glutes,pro,body weight,FALSE
+smith_deadlift,Smith Deadlift,legs,glutes,pro,smith machine,FALSE
+spider_crawl_push_up,Spider Crawl Push Up,legs,glutes,pro,body weight,FALSE
+straight_leg_outer_hip_abductor,Straight Leg Outer Hip Abductor,legs,glutes,pro,body weight,FALSE
+swimmer_kicks_male,Swimmer Kicks (male),legs,glutes,pro,body weight,FALSE
+tire_flip,Tire Flip,legs,glutes,pro,other,FALSE
+twist_hip_lift,Twist Hip Lift,legs,glutes,pro,body weight,FALSE
+barbell_seated_calf_raise,Barbell Seated Calf Raise,legs,calves,easy,barbell,FALSE
+lever_seated_calf_raise,Lever Seated Calf Raise,legs,calves,easy,machine,TRUE
+sled_45_degree_calf_press,Sled 45-Degree Calf Press,legs,calves,easy,machine,TRUE
+barbell_seated_calf_raise_plates,Barbell Seated Calf Raise (Plates),legs,calves,easy,barbell,FALSE
+dumbbell_seated_calf_raise,Dumbbell Seated Calf Raise,legs,calves,easy,dumbbell,FALSE
+dumbbell_seated_one_leg_calf_raise,Dumbbell Seated One Leg Calf Raise,legs,calves,easy,dumbbell,FALSE
+dumbbell_seated_one_leg_calf_raise_hammer_grip,Dumbbell Seated One Leg Calf Raise - Hammer Grip,legs,calves,easy,dumbbell,FALSE
+dumbbell_seated_one_leg_calf_raise_palm_up,Dumbbell Seated One Leg Calf Raise - Palm Up,legs,calves,easy,dumbbell,FALSE
+lever_seated_calf_press,Lever Seated Calf Press,legs,calves,easy,machine,FALSE
+lever_seated_squat_calf_raise_on_leg_press_machine,Lever Seated Squat Calf Raise On Leg Press Machine,legs,calves,easy,machine,FALSE
+seated_calf_stretch_male,Seated Calf Stretch (male),legs,calves,easy,body weight,FALSE
+smith_seated_one_leg_calf_raise,Smith Seated One Leg Calf Raise,legs,calves,easy,smith machine,FALSE
+barbell_standing_leg_calf_raise,Barbell Standing Leg Calf Raise,legs,calves,medium,barbell,TRUE
+lever_standing_calf_raise,Lever Standing Calf Raise,legs,calves,medium,machine,TRUE
+cable_standing_calf_raise,Cable Standing Calf Raise,legs,calves,medium,cable,TRUE
+smith_machine_reverse_calf_raise,Smith Machine Reverse Calf Raise,legs,calves,medium,smith machine,TRUE
+barbell_standing_calf_raise,Barbell Standing Calf Raise,legs,calves,medium,barbell,FALSE
+bodyweight_standing_calf_raise,Bodyweight Standing Calf Raise,legs,calves,medium,body weight,FALSE
+smith_standing_leg_calf_raise,Smith Standing Leg Calf Raise,legs,calves,medium,smith machine,FALSE
+standing_calf_raise_on_a_staircase,Standing Calf Raise (on A Staircase),legs,calves,medium,body weight,FALSE
+standing_calves,Standing Calves,legs,calves,medium,body weight,FALSE
+standing_calves_calf_stretch,Standing Calves Calf Stretch,legs,calves,medium,body weight,FALSE
+standing_hamstring_and_calf_stretch_with_strap,Standing Hamstring And Calf Stretch With Strap,legs,calves,medium,other,FALSE
+dumbbell_single_leg_calf_raise,Dumbbell Single Leg Calf Raise,legs,calves,hard,dumbbell,TRUE
+barbell_standing_rocking_leg_calf_raise,Barbell Standing Rocking Leg Calf Raise,legs,calves,hard,barbell,TRUE
+cable_standing_one_leg_calf_raise,Cable Standing One Leg Calf Raise,legs,calves,hard,cable,TRUE
+band_single_leg_calf_raise,Band Single Leg Calf Raise,legs,calves,hard,resistance band,FALSE
+band_single_leg_reverse_calf_raise,Band Single Leg Reverse Calf Raise,legs,calves,hard,resistance band,FALSE
+box_jump_down_with_one_leg_stabilization,Box Jump Down With One Leg Stabilization,legs,calves,hard,body weight,FALSE
+hack_one_leg_calf_raise,Hack One Leg Calf Raise,legs,calves,hard,machine,FALSE
+one_leg_donkey_calf_raise,One Leg Donkey Calf Raise,legs,calves,hard,body weight,FALSE
+one_leg_floor_calf_raise,One Leg Floor Calf Raise,legs,calves,hard,body weight,FALSE
+single_leg_calf_raise_on_a_dumbbell,Single Leg Calf Raise (on A Dumbbell),legs,calves,hard,dumbbell,FALSE
+sled_one_leg_calf_press_on_leg_press,Sled One Leg Calf Press On Leg Press,legs,calves,hard,machine,FALSE
+smith_one_leg_floor_calf_raise,Smith One Leg Floor Calf Raise,legs,calves,hard,smith machine,FALSE
+donkey_calf_raise,Donkey Calf Raise,legs,calves,pro,body weight,TRUE
+lever_donkey_calf_raise,Lever Donkey Calf Raise,legs,calves,pro,machine,TRUE
+smith_machine_reverse_calf_raise_deficit,Smith Machine Reverse Calf Raise (Deficit),legs,calves,pro,smith machine,TRUE
+ankle_circles,Ankle Circles,legs,calves,pro,body weight,FALSE
+assisted_lying_calves_stretch,Assisted Lying Calves Stretch,legs,calves,pro,machine,FALSE
+band_two_legs_calf_raise_band_under_both_legs,Band Two Legs Calf Raise - (band Under Both Legs),legs,calves,pro,resistance band,FALSE
+barbell_floor_calf_raise,Barbell Floor Calf Raise,legs,calves,pro,barbell,FALSE
+calf_push_stretch_with_hands_against_wall,Calf Push Stretch With Hands Against Wall,legs,calves,pro,body weight,FALSE
+calf_stretch_with_hands_against_wall,Calf Stretch With Hands Against Wall,legs,calves,pro,body weight,FALSE
+calf_stretch_with_rope,Calf Stretch With Rope,legs,calves,pro,other,FALSE
+circles_knee_stretch,Circles Knee Stretch,legs,calves,pro,body weight,FALSE
+exercise_ball_on_the_wall_calf_raise,Exercise Ball On The Wall Calf Raise,legs,calves,pro,dumbbell,FALSE
+exercise_ball_on_the_wall_calf_raise_tennis_ball_between_ankles,Exercise Ball On The Wall Calf Raise (tennis Ball Between Ankles),legs,calves,pro,other,FALSE
+exercise_ball_on_the_wall_calf_raise_tennis_ball_between_knees,Exercise Ball On The Wall Calf Raise (tennis Ball Between Knees),legs,calves,pro,dumbbell,FALSE
+hack_calf_raise,Hack Calf Raise,legs,calves,pro,machine,FALSE
+lever_calf_press,Lever Calf Press,legs,calves,pro,machine,FALSE
+lever_rotary_calf,Lever Rotary Calf,legs,calves,pro,machine,FALSE
+peroneals_stretch,Peroneals Stretch,legs,calves,pro,other,FALSE
+posterior_tibialis_stretch,Posterior Tibialis Stretch,legs,calves,pro,other,FALSE
+sled_calf_press_on_leg_press,Sled Calf Press On Leg Press,legs,calves,pro,machine,FALSE
+sled_forward_angled_calf_raise,Sled Forward Angled Calf Raise,legs,calves,pro,machine,FALSE
+sled_lying_calf_press,Sled Lying Calf Press,legs,calves,pro,machine,FALSE
+smith_toe_raise,Smith Toe Raise,legs,calves,pro,smith machine,FALSE
+weighted_donkey_calf_raise,Weighted Donkey Calf Raise,legs,calves,pro,other,FALSE
+cable_kneeling_crunch,Cable Kneeling Crunch,legs,abs,easy,cable,TRUE
+cable_seated_crunch,Cable Seated Crunch,legs,abs,easy,cable,TRUE
+crunch_floor,Crunch Floor,legs,abs,easy,body weight,TRUE
+dead_bug,Dead Bug,legs,abs,easy,body weight,TRUE
+3_4_sit_up,3/4 Sit-Up,legs,abs,easy,body weight,TRUE
+alternate_heel_touchers,Alternate Heel Touchers,legs,abs,easy,body weight,TRUE
+band_bicycle_crunch,Band Bicycle Crunch,legs,abs,easy,resistance band,FALSE
+band_kneeling_twisting_crunch,Band Kneeling Twisting Crunch,legs,abs,easy,resistance band,FALSE
+band_standing_crunch,Band Standing Crunch,legs,abs,easy,resistance band,FALSE
+band_standing_twisting_crunch,Band Standing Twisting Crunch,legs,abs,easy,resistance band,FALSE
+cable_reverse_crunch,Cable Reverse Crunch,legs,abs,easy,cable,FALSE
+cable_side_bend_crunch_bosu_ball,Cable Side Bend Crunch (bosu Ball),legs,abs,easy,cable,FALSE
+cable_side_crunch,Cable Side Crunch,legs,abs,easy,cable,FALSE
+cable_standing_crunch,Cable Standing Crunch,legs,abs,easy,cable,FALSE
+cable_standing_crunch_rope,Cable Standing Crunch (Rope),legs,abs,easy,cable,FALSE
+cross_body_crunch,Cross Body Crunch,legs,abs,easy,body weight,FALSE
+crunch_hands_overhead,Crunch (hands Overhead),legs,abs,easy,body weight,FALSE
+frog_crunch,Frog Crunch,legs,abs,easy,body weight,FALSE
+groin_crunch,Groin Crunch,legs,abs,easy,body weight,FALSE
+knee_touch_crunch,Knee Touch Crunch,legs,abs,easy,body weight,FALSE
+l_sit_on_floor,L-sit On Floor,legs,abs,easy,body weight,FALSE
+lever_seated_crunch,Lever Seated Crunch,legs,abs,easy,machine,FALSE
+lever_seated_crunch_var_3760,Lever Seated Crunch (Var 3760),legs,abs,easy,machine,FALSE
+lever_seated_crunch_chest_pad,Lever Seated Crunch (chest Pad),legs,abs,easy,machine,FALSE
+lever_seated_leg_raise_crunch,Lever Seated Leg Raise Crunch,legs,abs,easy,machine,FALSE
+negative_crunch,Negative Crunch,legs,abs,easy,body weight,FALSE
+oblique_crunch,Oblique Crunch,legs,abs,easy,body weight,FALSE
+oblique_crunches_floor,Oblique Crunches Floor,legs,abs,easy,body weight,FALSE
+reverse_crunch,Reverse Crunch,legs,abs,easy,body weight,FALSE
+roller_reverse_crunch,Roller Reverse Crunch,legs,abs,easy,other,FALSE
+seated_side_crunch_wall,Seated Side Crunch (wall),legs,abs,easy,body weight,FALSE
+stability_ball_crunch,Stability Ball Crunch,legs,abs,easy,other,FALSE
+stability_ball_crunch_full_range_hands_behind_head,Stability Ball Crunch (full Range Hands Behind Head),legs,abs,easy,other,FALSE
+stability_ball_straight_arm_crunch,Stability Ball Straight-Arm Crunch,legs,abs,easy,other,FALSE
+suspended_reverse_crunch,Suspended Reverse Crunch,legs,abs,easy,body weight,FALSE
+tuck_crunch,Tuck Crunch,legs,abs,easy,body weight,FALSE
+v_sit_on_floor,V-sit On Floor,legs,abs,easy,body weight,FALSE
+weighted_crunch,Weighted Crunch,legs,abs,easy,other,FALSE
+weighted_overhead_crunch_on_stability_ball,Weighted Overhead Crunch (on Stability Ball),legs,abs,easy,other,FALSE
+assisted_hanging_knee_raise,Assisted Hanging Knee Raise,legs,abs,medium,machine,TRUE
+decline_crunch,Decline Crunch,legs,abs,medium,body weight,TRUE
+decline_sit_up,Decline Sit-Up,legs,abs,medium,body weight,TRUE
+cable_twist,Cable Twist,legs,abs,medium,cable,TRUE
+barbell_seated_twist,Barbell Seated Twist,legs,abs,medium,barbell,FALSE
+assisted_motion_russian_twist,Assisted Motion Russian Twist,legs,abs,medium,other,FALSE
+band_seated_twist,Band Seated Twist,legs,abs,medium,resistance band,FALSE
+bodyweight_incline_side_plank,Bodyweight Incline Side Plank,legs,abs,medium,body weight,FALSE
+cable_russian_twists_on_stability_ball,Cable Russian Twists (on Stability Ball),legs,abs,medium,cable,FALSE
+cable_seated_twist,Cable Seated Twist,legs,abs,medium,cable,FALSE
+cable_twist_up_down,Cable Twist (up-down),legs,abs,medium,cable,FALSE
+crab_twist_toe_touch,Crab Twist Toe Touch,legs,abs,medium,body weight,FALSE
+front_plank_with_twist,Front Plank With Twist,legs,abs,medium,body weight,FALSE
+hanging_straight_twisting_leg_hip_raise,Hanging Straight Twisting Leg Hip Raise,legs,abs,medium,body weight,FALSE
+incline_twisting_sit_up,Incline Twisting Sit-up,legs,abs,medium,body weight,FALSE
+kneeling_plank_tap_shoulder_male,Kneeling Plank Tap Shoulder (male),legs,abs,medium,body weight,FALSE
+lever_kneeling_twist,Lever Kneeling Twist,legs,abs,medium,machine,FALSE
+lunge_with_twist,Lunge With Twist,legs,abs,medium,body weight,FALSE
+power_point_plank,Power Point Plank,legs,abs,medium,body weight,FALSE
+prone_twist_on_stability_ball,Prone Twist On Stability Ball,legs,abs,medium,other,FALSE
+push_up_to_side_plank,Push-up To Side Plank,legs,abs,medium,body weight,FALSE
+reverse_plank_with_leg_lift,Reverse Plank With Leg Lift,legs,abs,medium,body weight,FALSE
+russian_twist,Russian Twist,legs,abs,medium,body weight,FALSE
+seated_leg_raise,Seated Leg Raise,legs,abs,medium,body weight,FALSE
+spine_twist,Spine Twist,legs,abs,medium,body weight,FALSE
+twisted_leg_raise,Twisted Leg Raise,legs,abs,medium,body weight,FALSE
+twisted_leg_raise_female,Twisted Leg Raise (female),legs,abs,medium,body weight,FALSE
+weighted_decline_sit_up,Weighted Decline Sit-up,legs,abs,medium,other,FALSE
+weighted_front_plank,Weighted Front Plank,legs,abs,medium,other,FALSE
+weighted_russian_twist,Weighted Russian Twist,legs,abs,medium,other,FALSE
+weighted_russian_twist_var_2371,Weighted Russian Twist (Var 2371),legs,abs,medium,other,FALSE
+weighted_russian_twist_legs_up,Weighted Russian Twist (legs Up),legs,abs,medium,other,FALSE
+weighted_seated_twist_on_stability_ball,Weighted Seated Twist (on Stability Ball),legs,abs,medium,other,FALSE
+assisted_lying_leg_raise,Assisted Lying Leg Raise,legs,abs,hard,machine,TRUE
+barbell_rollerout,Barbell Rollerout,legs,abs,hard,barbell,TRUE
+barbell_press_sit_up,Barbell Press Sit-Up,legs,abs,hard,barbell,FALSE
+cable_tuck_reverse_crunch,Cable Tuck Reverse Crunch,legs,abs,hard,cable,TRUE
+cable_judo_flip,Cable Judo Flip,legs,abs,hard,cable,TRUE
+arm_slingers_hanging_bent_knee_legs,Arm Slingers Hanging Bent Knee Legs,legs,abs,hard,body weight,FALSE
+arm_slingers_hanging_straight_legs,Arm Slingers Hanging Straight Legs,legs,abs,hard,body weight,FALSE
+band_lying_straight_leg_raise,Band Lying Straight Leg Raise,legs,abs,hard,resistance band,FALSE
+barbell_sitted_alternate_leg_raise,Barbell Sitted Alternate Leg Raise,legs,abs,hard,barbell,FALSE
+barbell_sitted_alternate_leg_raise_female,Barbell Sitted Alternate Leg Raise (female),legs,abs,hard,barbell,FALSE
+captains_chair_straight_leg_raise,Captains Chair Straight Leg Raise,legs,abs,hard,body weight,FALSE
+hanging_leg_hip_raise,Hanging Leg Hip Raise,legs,abs,hard,body weight,FALSE
+hanging_leg_raise,Hanging Leg Raise,legs,abs,hard,body weight,FALSE
+hanging_oblique_knee_raise,Hanging Oblique Knee Raise,legs,abs,hard,body weight,FALSE
+hanging_pike,Hanging Pike,legs,abs,hard,body weight,FALSE
+hanging_straight_leg_hip_raise,Hanging Straight Leg Hip Raise,legs,abs,hard,body weight,FALSE
+hanging_straight_leg_raise,Hanging Straight Leg Raise,legs,abs,hard,body weight,FALSE
+lying_leg_raise_flat_bench,Lying Leg Raise Flat Bench,legs,abs,hard,body weight,FALSE
+vertical_leg_raise_on_parallel_bars,Vertical Leg Raise (on Parallel Bars),legs,abs,hard,body weight,FALSE
+weighted_hanging_leg_hip_raise,Weighted Hanging Leg-hip Raise,legs,abs,hard,other,FALSE
+barbell_standing_ab_rollerout,Barbell Standing Ab Rollerout,legs,abs,pro,barbell,TRUE
+cocoons,Cocoons,legs,abs,pro,body weight,TRUE
+45_degree_side_bend,45-Degree Side Bend,legs,abs,pro,body weight,TRUE
+barbell_standing_twist,Barbell Standing Twist,legs,abs,pro,barbell,FALSE
+air_bike,Air Bike,legs,abs,pro,body weight,FALSE
+arms_overhead_full_sit_up_male,Arms Overhead Full Sit-up (male),legs,abs,pro,body weight,FALSE
+assisted_prone_rectus_femoris_stretch,Assisted Prone Rectus Femoris Stretch,legs,abs,pro,machine,FALSE
+assisted_sit_up,Assisted Sit-up,legs,abs,pro,machine,FALSE
+band_alternating_v_up,Band Alternating V-up,legs,abs,pro,resistance band,FALSE
+band_assisted_wheel_rollerout,Band Assisted Wheel Rollerout,legs,abs,pro,resistance band,FALSE
+band_horizontal_pallof_press,Band Horizontal Pallof Press,legs,abs,pro,resistance band,FALSE
+band_jack_knife_sit_up,Band Jack Knife Sit-up,legs,abs,pro,resistance band,FALSE
+band_push_sit_up,Band Push Sit-up,legs,abs,pro,resistance band,FALSE
+band_v_up,Band V-up,legs,abs,pro,resistance band,FALSE
+band_vertical_pallof_press,Band Vertical Pallof Press,legs,abs,pro,resistance band,FALSE
+barbell_rollerout_from_bench,Barbell Rollerout From Bench,legs,abs,pro,barbell,FALSE
+barbell_side_bend,Barbell Side Bend,legs,abs,pro,barbell,FALSE
+bottoms_up,Bottoms-up,legs,abs,pro,body weight,FALSE
+bridge_mountain_climber_cross_body,Bridge - Mountain Climber (cross Body),legs,abs,pro,body weight,FALSE
+butt_ups,Butt-ups,legs,abs,pro,body weight,FALSE
+cable_side_bend,Cable Side Bend,legs,abs,pro,cable,FALSE
+cable_standing_lift,Cable Standing Lift,legs,abs,pro,cable,FALSE
+dumbbell_side_bend,Dumbbell Side Bend,legs,abs,pro,dumbbell,FALSE
+elbow_to_knee,Elbow-to-knee,legs,abs,pro,body weight,FALSE
+flag,Flag,legs,abs,pro,body weight,FALSE
+flexion_leg_sit_up_bent_knee,Flexion Leg Sit Up (bent Knee),legs,abs,pro,body weight,FALSE
+flexion_leg_sit_up_straight_arm,Flexion Leg Sit Up (straight Arm),legs,abs,pro,body weight,FALSE
+frog_planche,Frog Planche,legs,abs,pro,body weight,FALSE
+front_lever,Front Lever,legs,abs,pro,body weight,FALSE
+full_maltese,Full Maltese,legs,abs,pro,body weight,FALSE
+full_planche,Full Planche,legs,abs,pro,body weight,FALSE
+gorilla_chin,Gorilla Chin,legs,abs,pro,body weight,FALSE
+half_sit_up_male,Half Sit-up (male),legs,abs,pro,body weight,FALSE
+hip_raise_bent_knee,Hip Raise (bent Knee),legs,abs,pro,body weight,FALSE
+inchworm,Inchworm,legs,abs,pro,body weight,FALSE
+inchworm_var_3698,Inchworm (Var 3698),legs,abs,pro,body weight,FALSE
+incline_leg_hip_raise_leg_straight,Incline Leg Hip Raise (leg Straight),legs,abs,pro,body weight,FALSE
+jackknife_sit_up,Jackknife Sit-up,legs,abs,pro,body weight,FALSE
+janda_sit_up,Janda Sit-up,legs,abs,pro,body weight,FALSE
+kettlebell_advanced_windmill,Kettlebell Advanced Windmill,legs,abs,pro,kettlebell,FALSE
+kettlebell_bent_press,Kettlebell Bent Press,legs,abs,pro,kettlebell,FALSE
+kettlebell_double_windmill,Kettlebell Double Windmill,legs,abs,pro,kettlebell,FALSE
+kettlebell_figure_8,Kettlebell Figure 8,legs,abs,pro,kettlebell,FALSE
+kettlebell_windmill,Kettlebell Windmill,legs,abs,pro,kettlebell,FALSE
+landmine_180,Landmine 180,legs,abs,pro,barbell,FALSE
+lean_planche,Lean Planche,legs,abs,pro,body weight,FALSE
+leg_pull_in_flat_bench,Leg Pull In Flat Bench,legs,abs,pro,body weight,FALSE
+lying_elbow_to_knee,Lying Elbow To Knee,legs,abs,pro,body weight,FALSE
+lying_leg_hip_raise,Lying Leg-hip Raise,legs,abs,pro,body weight,FALSE
+one_arm_slam_with_medicine_ball,One Arm Slam (with Medicine Ball),legs,abs,pro,other,FALSE
+otis_up,Otis Up,legs,abs,pro,other,FALSE
+pelvic_tilt,Pelvic Tilt,legs,abs,pro,body weight,FALSE
+posterior_step_to_overhead_reach,Posterior Step To Overhead Reach,legs,abs,pro,body weight,FALSE
+potty_squat,Potty Squat,legs,abs,pro,body weight,FALSE
+prisoner_half_sit_up_male,Prisoner Half Sit-up (male),legs,abs,pro,body weight,FALSE
+pull_in_on_stability_ball,Pull-in (on Stability Ball),legs,abs,pro,other,FALSE
+quarter_sit_up,Quarter Sit-up,legs,abs,pro,body weight,FALSE
+roller_body_saw,Roller Body Saw,legs,abs,pro,other,FALSE
+shoulder_tap,Shoulder Tap,legs,abs,pro,body weight,FALSE
+side_bridge,Side Bridge,legs,abs,pro,body weight,FALSE
+side_hip_on_parallel_bars,Side Hip (on Parallel Bars),legs,abs,pro,body weight,FALSE
+side_to_side_toe_touch_male,Side-to-side Toe Touch (male),legs,abs,pro,body weight,FALSE
+sit_up,Sit-up,legs,abs,pro,body weight,FALSE
+sit_up_with_arms_on_chest,Sit-up With Arms On Chest,legs,abs,pro,body weight,FALSE
+sledge_hammer,Sledge Hammer,legs,abs,pro,other,FALSE
+smith_hip_raise,Smith Hip Raise,legs,abs,pro,smith machine,FALSE
+spell_caster,Spell Caster,legs,abs,pro,dumbbell,FALSE
+standing_wheel_rollerout,Standing Wheel Rollerout,legs,abs,pro,other,FALSE
+straddle_maltese,Straddle Maltese,legs,abs,pro,body weight,FALSE
+straddle_planche,Straddle Planche,legs,abs,pro,body weight,FALSE
+suspended_abdominal_fallout,Suspended Abdominal Fallout,legs,abs,pro,body weight,FALSE
+weighted_side_bend_on_stability_ball,Weighted Side Bend (on Stability Ball),legs,abs,pro,other,FALSE
+wheel_rollout,Wheel Rollout,legs,abs,pro,other,FALSE
+wind_sprints,Wind Sprints,legs,abs,pro,body weight,FALSE

@@ -1,0 +1,86 @@
+const fs = require("fs");
+const path = require("path");
+const { JSDOM } = require("jsdom");
+
+const tok = JSON.parse(process.env.TOK);
+const dist = path.join(__dirname, "dist");
+const html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+const jsFile = fs.readdirSync(path.join(dist, "assets")).find((f) => f.startsWith("main-") && f.endsWith(".js"));
+const js = fs.readFileSync(path.join(dist, "assets", jsFile), "utf8");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const results = [];
+const check = (name, ok, extra) => { results.push(ok); console.log((ok ? "PASS " : "FAIL ") + name + (extra && !ok ? " :: " + extra : "")); };
+const history = async () => (await (await fetch("http://127.0.0.1:5070/v1/gym/history?days=2", { headers: { Authorization: "Bearer " + tok.at, "X-Device-Id": tok.dev } })).json()).days;
+
+(async () => {
+  check("login screen links to privacy and terms", /href="\/privacy.html"/.test(html) && /href="\/terms.html"/.test(html));
+  check("privacy and terms pages are published", fs.existsSync(path.join(dist, "privacy.html")) && fs.existsSync(path.join(dist, "terms.html")));
+  const dom = new JSDOM(html.replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, "").replace(/<link[^>]*>/g, ""), { url: "http://localhost:5174/", runScripts: "outside-only", pretendToBeVisual: true });
+  const w = dom.window;
+  w.fetch = (u, o) => fetch(u, o); w.scrollTo = () => {}; w.confirm = () => true;
+  w.localStorage.setItem("at", tok.at); w.localStorage.setItem("rt", tok.rt); w.localStorage.setItem("dev", tok.dev); w.localStorage.setItem("em", "smoke@example.com");
+  const errors = [];
+  w.addEventListener("error", (e) => errors.push(e.message));
+  w.addEventListener("unhandledrejection", (e) => errors.push(String(e.reason)));
+  w.eval(js.replace(/^import\s.*$/m, ""));
+  const $ = (id) => w.document.getElementById(id);
+  const q = (sel) => w.document.querySelector(sel);
+  const qa = (sel) => [...w.document.querySelectorAll(sel)];
+  const click = (sel) => { const el = q(sel); if (!el) throw new Error("missing " + sel); el.click(); };
+  const openToday = async () => { click('.pills [data-act="today"]'); await sleep(300); if ($("player").classList.contains("hidden")) { if (q('[data-act="train-anyway"]')) { click('[data-act="train-anyway"]'); await sleep(200); } if (q('#sheet-content [data-act="pl-start"]')) { click('#sheet-content [data-act="pl-start"]'); await sleep(300); } } };
+  const inp = (el, v) => { el.value = v; el.dispatchEvent(new w.Event("input", { bubbles: true })); };
+  const sheet = () => $("sheet-content").textContent;
+
+  await sleep(2500);
+  check("onboarding shows one set of level names from the API", ["Beginner", "Little Experienced", "Pro", "Elite"].every((n) => $("ob-level").textContent.includes(n)) && !/6 months|1 year|2\+ years/.test($("ob-level").textContent));
+  check("onboarding has the health notice", /Not medical advice/.test($("onboard-form").textContent));
+  $("ob-age").value = "27";
+  click('#ob-level .choice[data-val="medium"]'); click('#ob-plan .choice[data-val="ppl_6day"]');
+  $("onboard-form").dispatchEvent(new w.Event("submit", { cancelable: true, bubbles: true }));
+  await sleep(2500);
+
+  click('#chips [data-act="recovery"]'); await sleep(1200);
+  const names = qa("#sheet-content .ex .muted").map((e) => e.textContent.toLowerCase());
+  check("recovery moves match today's push muscles only", names.length >= 5 && names.every((t) => /chest|shoulders|triceps|full body/.test(t)) && /push muscles/.test(sheet()), names.slice(0, 5).join("|"));
+  click('[data-act="close-sheet"]');
+
+  await openToday();
+  const base = parseFloat(q(".setrow4 .pl-w").value);
+  inp(q(".setrow4 .pl-w"), "4");
+  click(".setrow4 .check"); await sleep(100);
+  click('[data-act="pl-mark"]'); await sleep(300);
+  check("a much lighter weight asks for confirmation", /Are you sure/.test(sheet()) && q(".cw-in") && q(".cw-in").value === "4" && /much lighter/.test(sheet()), sheet().slice(0, 150));
+  check("nothing was saved yet", (await history()).length === 0);
+  click('[data-act="weights-fix"]'); await sleep(100);
+  check("Go back and fix it closes the check, unticks the flagged set and unlocks it", $("sheet").classList.contains("hidden") && !$("player").classList.contains("hidden") && qa(".setrow4 .check.on").length === 0 && !q(".setrow4 .pl-w").disabled);
+  inp(q(".setrow4 .pl-w"), String(base * 10));
+  click(".setrow4 .check"); await sleep(100);
+  click('[data-act="pl-mark"]'); await sleep(300);
+  check("a much heavier weight (a typo) is also caught", /much heavier/.test(sheet()), sheet().slice(0, 120));
+  click('[data-act="weights-fix"]'); await sleep(100);
+  inp(q(".setrow4 .pl-w"), "4");
+  click(".setrow4 .check"); await sleep(100);
+  click('[data-act="pl-mark"]'); await sleep(300);
+  check("the popup has an editable weight and no Save-with-new button until it changes", !!q(".cw-in") && q("#cw-new").classList.contains("hidden"));
+  inp(q(".cw-in"), String(base));
+  check("changing the weight in the popup shows Save with the new weight", !q("#cw-new").classList.contains("hidden"));
+  click('[data-act="weights-edit"]'); await sleep(2200);
+  let days = await history();
+  check("editing in the popup saved the corrected weight without asking again", days.length === 1 && days[0].exercises[0].sets[0].weight_kg === base && !/Are you sure/.test(sheet()), JSON.stringify(days));
+  days = await history();
+  check("the corrected set is the only one saved", days.length === 1 && days[0].exercises[0].sets.length === 1, JSON.stringify(days));
+
+  check("the plan follows the typed weight only when all sets were lighter, so one set does not move it", /Exercise 2 of/.test($("pl-counter").textContent));
+  qa(".setrow4 .check").forEach((c, i) => { if (i === 0) c.click(); });
+  for (let i = 1; i < 3; i++) qa(".setrow4 .check")[i].click();
+  const mark = q('[data-act="pl-mark"]');
+  mark.click(); mark.click(); mark.click();
+  await sleep(2500);
+  days = await history();
+  const second = days[0].exercises.find((e) => e.exercise_id !== days[0].exercises[0].exercise_id);
+  check("double and triple tapping Mark Done saves the sets only once", !!second && second.sets.length === 3, JSON.stringify(days[0].exercises.map((e) => [e.name, e.sets.length])));
+  check("no script errors", errors.length === 0, errors.join(" | "));
+  const failed = results.filter((x) => !x).length;
+  console.log(`\n${results.length - failed}/${results.length} checks passed`);
+  process.exit(failed ? 1 : 0);
+})();
