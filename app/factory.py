@@ -38,6 +38,8 @@ def create_app() -> Flask:
     )
 
     register_error_handlers(app)
+    from app.platform import metrics as request_metrics
+    request_metrics.init_app(app)
 
     @app.before_request
     def _assign_request_id():

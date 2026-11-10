@@ -4,6 +4,7 @@ import functools
 
 from flask import Blueprint, current_app, g, jsonify, request
 
+from app.admin import server as server_service
 from app.admin import service
 from app.auth.models import User
 from app.gateway.middleware import require_auth
@@ -111,6 +112,13 @@ def reveal(user_id: str):
 def errors():
     with session_scope() as s:
         return jsonify(service.errors(s, _int("days", 14, 1, 90)))
+
+
+@bp.get("/server")
+@require_admin
+def server():
+    with session_scope() as s:
+        return jsonify(server_service.server_view(s, _int("hours", 6, 1, 24)))
 
 
 @bp.get("/health")

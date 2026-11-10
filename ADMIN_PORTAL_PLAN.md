@@ -281,6 +281,10 @@ States for every screen: loading skeleton, empty ("no data yet for this range"),
 
 **Charts.** Chart.js 4 for line, bar and doughnut (about 60 KB, loaded only on the admin page), plain CSS grid for heat maps and retention, inline SVG for sparklines, plain HTML tables with sorting. Colour: one accent, red/amber/green only for health, colour-blind-safe sequential scale for heat maps. Numbers use thousands separators and short forms (1.2k) with exact values on hover.
 
+## Server load screen (added)
+
+A "Server load" screen tells the owner when to make the server bigger. A job (`scripts/collect_server_metrics.py`, every minute) records CPU, memory, swap, disk, load, database connections, requests per minute and the slowest 5% of requests (from counters the app keeps in Redis). The screen shows live gauges, charts for the last 1, 6 or 24 hours, what uses the memory, and a verdict: healthy, busy, or upgrade recommended. Upgrade is recommended when the server is under strain for more than a quarter of the day, or in danger for 10 minutes or more. Each check has a warning and danger level and a plain action (more memory, more CPU cores, a bigger disk). Samples are kept 14 days.
+
 ## 13. Alternatives considered
 
 | Option | Verdict |

@@ -140,7 +140,17 @@ def overview(session: Session, days: int = 30) -> dict:
         },
         "errors": errors(session, days=14)["groups"][:3],
         "health": health(session),
+        "server": _server_state(session),
     }
+
+
+def _server_state(session: Session) -> dict | None:
+    try:
+        from app.admin import server
+        state = server.quick_state(session)
+        return {"state": state} if state else None
+    except Exception:
+        return None
 
 
 def timeseries(session: Session, days: int = 30) -> dict:

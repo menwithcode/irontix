@@ -34,7 +34,7 @@ async function open(tok) {
   await sleep(2500);
   const { $, qa, click, w, errors } = a;
   check("an admin sees the portal", !$("shell").classList.contains("hidden") && $("signin").classList.contains("hidden"));
-  check("the sidebar has the 12 screens", qa(".nav-item").length === 12, String(qa(".nav-item").length));
+  check("the sidebar has the 13 screens", qa(".nav-item").length === 13, String(qa(".nav-item").length));
   check("Overview shows 10 KPI cards", qa("#view .kpi").length === 10, String(qa("#view .kpi").length));
   check("Overview draws charts", qa("#view svg.chart").length >= 2);
   check("Overview shows the newest-errors card and system health", /Newest errors/.test($("view").textContent) && /System health/.test($("view").textContent));
@@ -46,8 +46,8 @@ async function open(tok) {
   check("Compare adds a dashed previous-period line", /Previous period/.test($("view").textContent));
   $("cmp").click(); await sleep(800);
 
-  for (const id of ["growth", "levels", "weekly", "invites", "people", "reliability", "engagement", "time", "features", "funnels", "coach"]) {
-    click(`.nav-item[data-page="${id}"]`); await sleep(1300);
+  for (const id of ["growth", "server", "levels", "weekly", "invites", "people", "reliability", "engagement", "time", "features", "funnels", "coach"]) {
+    click(`.nav-item[data-page="${id}"]`); await sleep(id === "server" ? 4500 : 1300);
     const failed = !!$("view").querySelector(".errbox");
     check(`screen "${id}" loads without an error box`, !failed && $("view").textContent.length > 40, $("view").textContent.slice(0, 120));
   }
@@ -59,6 +59,12 @@ async function open(tok) {
   check("Growth splits the average by how people joined", /By how they joined|Not enough training history/.test($("view").textContent));
   click('.nav-item[data-page="features"]'); await sleep(900);
   check("Features mentions GPS is not built yet", /GPS/.test($("view").textContent));
+  click('.nav-item[data-page="server"]'); await sleep(4500);
+  check("Server load shows a verdict", /Healthy|Getting busy|Upgrade recommended/.test($("view").textContent), $("view").textContent.slice(0, 120));
+  check("Server load shows CPU, memory, swap, disk and database gauges", ["CPU", "Memory", "Swap", "Disk", "Database connections"].every((n) => $("view").textContent.includes(n)));
+  check("Server load tells you when to make the server bigger", /When to make the server bigger/.test($("view").textContent));
+  click('#srange [data-shours="24"]'); await sleep(4500);
+  check("the range buttons switch to 24 hours", /24 hours/.test($("view").textContent) && !$("view").querySelector(".errbox"));
   click('.nav-item[data-page="people"]'); await sleep(1300);
   const first = qa("[data-email]")[0];
   check("People lists masked emails", !!first && /\*\*\*@/.test(first.textContent), first && first.textContent);

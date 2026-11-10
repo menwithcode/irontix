@@ -296,3 +296,19 @@ The admin page (`frontend/admin.html`) is built with the same project. It is a s
 6. Put a second lock in front: Cloudflare Zero Trust, Access, Applications, add a self-hosted application for `admin.yourdomain.com` with a policy that allows only your email. It is free for up to 50 people.
 7. Check: signed in with an allowed account the portal opens; with any other Google account it says "not authorised"; every Reveal click appears in the `admin_audit` table.
 
+## Phase 16. Server load history
+
+The admin portal has a Server load screen. It shows the live numbers on its own, but it needs one small job to record a sample every minute so it can draw history and judge whether the server is under strain.
+
+On the VM run `crontab -e` and add:
+```
+* * * * * cd /opt/gymapp && set -a && . /etc/gymapp.env && set +a && .venv/bin/python scripts/collect_server_metrics.py >> /var/log/gymapp_metrics.log 2>&1
+```
+It also deletes samples older than 14 days. After a few minutes the Server load screen shows "Recording every minute". Its verdict says "Upgrade recommended" when the server is busy for more than a quarter of the day, or in danger for 10 minutes or more.
+
+If the server has only 1 GB of memory, add a 2 GB swap file first so the system does not kill programs when memory is short:
+```
+sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+```
+

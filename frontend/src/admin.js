@@ -49,6 +49,7 @@ async function api(method, path, body, retried) {
 const get = (p) => api("GET", p);
 
 const ICONS = {
+  server: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
   grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
   trend: "M3 17l6-6 4 4 8-8M15 7h6v6",
   layers: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5",
@@ -74,12 +75,13 @@ const PAGES = [
   { id: "funnels", title: "Funnels", icon: "funnel" },
   { id: "coach", title: "Coach interest", icon: "users" },
   { id: "reliability", title: "Reliability", icon: "shield" },
+  { id: "server", title: "Server load", icon: "server" },
   { id: "weekly", title: "Weekly engine", icon: "cal" },
   { id: "invites", title: "Invite links", icon: "link" },
   { id: "people", title: "People", icon: "person" },
 ];
 
-const S = { days: 30, cmp: false, page: "overview", usersQ: "", usersLevel: "", usersPlan: "", usersSource: "", usersPage: 1, token: 0 };
+const S = { days: 30, cmp: false, page: "overview", serverHours: 6, usersQ: "", usersLevel: "", usersPlan: "", usersSource: "", usersPage: 1, token: 0 };
 
 function niceMax(v) {
   if (v <= 4) return 4;
@@ -235,7 +237,7 @@ async function pageOverview() {
       ${card("Sign-ups vs deletions per day", barChart({ labels: su.map((p) => dLabel(p.date)), series: [{ name: "Sign-ups", color: BLUE, values: su.map((p) => p.value) }, { name: "Deletions", color: RED, values: de.map((p) => p.value) }] }), legend([[BLUE, "Sign-ups"], [RED, "Deletions"]]))}
     </div>
     <div class="grid g2">
-      ${card("System health", `<div class="row" style="flex-wrap:wrap;gap:8px">${pill("Database " + h.database, h.database === "ok")}${pill(num(h.exercises_loaded) + " exercises loaded", h.exercises_loaded > 0)}${pill(num(h.errors_last_hour) + " errors in the last hour", h.errors_last_hour === 0, h.errors_last_hour < 5)}</div><p class="muted small" style="margin:14px 0 0">Health for each feature starts when request tracking ships.</p>`)}
+      ${card("System health", `<div class="row" style="flex-wrap:wrap;gap:8px">${pill("Database " + h.database, h.database === "ok")}${pill(num(h.exercises_loaded) + " exercises loaded", h.exercises_loaded > 0)}${pill(num(h.errors_last_hour) + " errors in the last hour", h.errors_last_hour === 0, h.errors_last_hour < 5)}${d.server ? pill("Server " + ({ healthy: "healthy", busy: "busy", upgrade: "needs a bigger size" }[d.server.state]), d.server.state === "healthy", d.server.state === "busy") : ""}</div><p class="muted small" style="margin:14px 0 0">Health for each feature starts when request tracking ships.</p>`)}
       ${card("Newest errors", errorsTable(d.errors))}
     </div>
     <p class="muted small">"Active" means the person logged at least one set that day. People who joined from an invite link are counted as users everywhere, and "Invited by link" shows how many. Time in app and screen use start when tracking ships.</p>`;
@@ -368,6 +370,49 @@ async function pagePeople() {
     <div class="pager"><span class="muted small">${num(d.total)} people · page ${d.page} of ${pages}</span><button class="btn secondary tiny" id="uprev" ${d.page <= 1 ? "disabled" : ""}>Previous</button><button class="btn secondary tiny" id="unext" ${d.page >= pages ? "disabled" : ""}>Next</button></div></div>`;
 }
 
+const LEVEL_CLASS = ["ok", "warn", "bad"];
+const LEVEL_COLOR_BAR = [GREEN, AMBER, RED];
+const STATE = { healthy: ["Healthy", "ok", "The server has plenty of room."], busy: ["Getting busy", "warn", "The server is working hard. Keep an eye on it."], upgrade: ["Upgrade recommended", "bad", "The server is under strain. Increase its size."] };
+
+function gauge(label, value, f, extra) {
+  const level = f ? f.level : 0;
+  const shown = value === null || value === undefined ? "\u2014" : value;
+  const pct = Math.max(0, Math.min(100, Number(value) || 0));
+  return `<div class="card kpi"><div class="l">${esc(label)}</div><div class="v">${shown}<small>${value === null || value === undefined ? "" : "%"}</small></div>
+    <div class="bar" style="margin-top:10px"><i style="width:${pct}%;background:${LEVEL_COLOR_BAR[level]}"></i></div><div class="muted small" style="margin-top:8px">${esc(extra || "")}</div></div>`;
+}
+
+async function pageServer() {
+  const d = await get(`/v1/admin/server?hours=${S.serverHours}`);
+  const n = d.now, v = d.verdict, st = STATE[v.state];
+  const f = Object.fromEntries(d.findings.map((x) => [x.key, x]));
+  const labels = d.series.map((p) => new Date(p.ts).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }));
+  const col = (k) => d.series.map((p) => p[k] || 0);
+  const seg = [1, 6, 24].map((h) => `<button data-shours="${h}" class="${h === d.hours ? "on" : ""}">${h === 24 ? "24 hours" : h + (h === 1 ? " hour" : " hours")}</button>`).join("");
+  const chart = (title, series, extra = "") => card(title, d.series.length > 1 ? lineChart({ labels, series, height: 200 }) : empty("Not enough history yet", "Samples are recorded once a minute. A chart appears after a few minutes."), extra);
+  return `<div class="card"><div class="banner"><span class="chip ${st[1]}" style="font-size:13px">${st[0]}</span><span class="muted">${st[2]}</span><span class="grow"></span><div class="seg" id="srange">${seg}</div></div>
+      ${v.reasons.length ? `<div class="reasons" style="flex-direction:column;gap:6px">${v.reasons.map((r) => `<span>\u2022 ${esc(r)}</span>`).join("")}</div>` : ""}
+      ${v.advice.length ? `<div class="notice" style="margin-top:12px"><b style="color:var(--text)">What to do:</b> ${v.advice.map(esc).join(" ")}</div>` : ""}
+      <div class="muted small" style="margin-top:10px">${d.collector.recording ? `Recording every minute. ${num(d.collector.samples_24h)} samples in the last 24 hours.` : "History is not being recorded. Run scripts/collect_server_metrics.py every minute (see DEPLOY_FREE.md). Until then this page records a sample each time it is opened."}</div></div>
+    <div class="grid g5" style="margin-top:14px">
+      ${gauge("CPU", n.cpu_pct, f.cpu_pct, `${n.cpus} cores, load ${n.load5} (5 min)`)}
+      ${gauge("Memory", n.mem_pct, f.mem_pct, `${num(n.mem_used_mb)} of ${num(n.mem_total_mb)} MB used`)}
+      ${gauge("Swap", n.swap_pct, f.swap_pct, n.swap_total_mb ? `${num(n.swap_total_mb)} MB swap file` : "No swap file")}
+      ${gauge("Disk", n.disk_pct, f.disk_pct, `${n.disk_used_gb} of ${n.disk_total_gb} GB used`)}
+      ${gauge("Database connections", n.db_max ? Math.round((n.db_conns / n.db_max) * 100) : null, f.db_pct, n.db_max ? `${n.db_conns} of ${n.db_max} in use` : "Not available")}
+    </div>
+    <div class="grid g2">
+      ${chart("CPU and memory", [{ name: "CPU %", color: BLUE, values: col("cpu_pct") }, { name: "Memory %", color: VIOLET, values: col("mem_pct") }], legend([[BLUE, "CPU"], [VIOLET, "Memory"]]))}
+      ${chart("Requests per minute", [{ name: "Requests", color: GREEN, values: col("req_per_min") }])}
+    </div>
+    <div class="grid g2">
+      ${chart("Slowest 5% of requests (ms)", [{ name: "p95 ms", color: AMBER, values: col("p95_ms") }])}
+      ${card("What is using the memory", n.top_processes.length ? `<div class="table-wrap"><table><thead><tr><th>Program</th><th class="num">Processes</th><th class="num">Memory</th></tr></thead><tbody>${n.top_processes.map((p) => `<tr><td>${esc(p.name)}</td><td class="num">${num(p.processes)}</td><td class="num">${num(p.memory_mb)} MB</td></tr>`).join("")}</tbody></table></div>` : empty("No data", "Process list is not available."))}
+    </div>
+    ${card("When to make the server bigger", `<div class="table-wrap"><table><thead><tr><th>Sign</th><th class="num">Warning at</th><th class="num">Danger at</th><th class="num">Now</th><th>Then</th></tr></thead><tbody>${d.findings.map((x) => `<tr><td>${esc(x.label)}</td><td class="num">${x.amber_at}${esc(x.unit)}</td><td class="num">${x.red_at}${esc(x.unit)}</td><td class="num"><span class="chip ${LEVEL_CLASS[x.level]}">${x.value}${esc(x.unit)}</span></td><td class="muted small">${esc(x.advice || "No action needed")}</td></tr>`).join("")}</tbody></table></div>
+      <p class="muted small" style="margin:12px 0 0">Busy for more than a quarter of the day, or in danger for 10 minutes or more, means it is time to upgrade. Highest in the last 24 hours: CPU ${d.peaks_24h.cpu_pct}%, memory ${d.peaks_24h.mem_pct}%, ${num(d.peaks_24h.req_per_min)} requests in one minute.</p>`)}`;
+}
+
 async function pageReliability() {
   const [h, e] = await Promise.all([get("/v1/admin/health"), get("/v1/admin/errors?days=14")]);
   const status = { green: ["Healthy", "ok"], amber: ["Check", "warn"], red: ["Problem", "bad"] }[h.status];
@@ -390,7 +435,7 @@ const SOON = {
 };
 const pageSoon = (id) => async () => card(SOON[id][0], empty("Collecting data soon", SOON[id][1]));
 
-const LOADERS = { overview: pageOverview, growth: pageGrowth, levels: pageLevels, weekly: pageWeekly, invites: pageInvites, people: pagePeople, reliability: pageReliability, engagement: pageSoon("engagement"), time: pageSoon("time"), features: pageSoon("features"), funnels: pageSoon("funnels"), coach: pageSoon("coach") };
+const LOADERS = { overview: pageOverview, growth: pageGrowth, levels: pageLevels, weekly: pageWeekly, invites: pageInvites, people: pagePeople, reliability: pageReliability, server: pageServer, engagement: pageSoon("engagement"), time: pageSoon("time"), features: pageSoon("features"), funnels: pageSoon("funnels"), coach: pageSoon("coach") };
 
 function istTime() { return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }).format(new Date()) + " IST"; }
 
@@ -474,6 +519,7 @@ document.addEventListener("click", async (ev) => {
   if (t.id === "retry" || t.id === "refresh") return render();
   if (t.id === "avatar") { if (confirm("Sign out of the admin portal?")) { clearTokens(); showSignin(""); } return; }
   if (t.id === "menu-btn") { $("side").classList.toggle("open"); $("scrim").classList.toggle("open"); return; }
+  if (t.dataset.shours) { S.serverHours = parseInt(t.dataset.shours, 10); return render(); }
   if (t.dataset.days) { S.days = parseInt(t.dataset.days, 10); document.querySelectorAll("#range button").forEach((b) => b.classList.toggle("on", b === t)); return render(); }
   if (t.id === "usearch") { S.usersQ = $("uq").value.trim(); S.usersLevel = $("ul").value; S.usersPlan = $("up").value; S.usersSource = $("us").value; S.usersPage = 1; return render(); }
   if (t.id === "uprev") { S.usersPage = Math.max(1, S.usersPage - 1); return render(); }

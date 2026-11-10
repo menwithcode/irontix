@@ -64,3 +64,23 @@ def make_user(client):
         return {"headers": auth_headers, "user_id": body["user_id"]}
 
     return _make
+
+
+@pytest.fixture
+def admin(app, client, make_user):
+    import dataclasses
+
+    from sqlalchemy import func
+
+    from app.auth.models import User
+    from app.platform.db import session_scope
+
+    user = make_user()
+    with session_scope() as s:
+        row = s.get(User, user["user_id"])
+        email = row.email
+        row.email_verified_at = row.email_verified_at or func.now()
+    cfg = app.config["APP_CONFIG"]
+    app.config["APP_CONFIG"] = dataclasses.replace(cfg, admin_emails=[email.lower()])
+    yield user | {"email": email}
+    app.config["APP_CONFIG"] = cfg

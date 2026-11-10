@@ -11,20 +11,7 @@ from app.admin.service import mask_email, summarise_growth
 from app.auth.models import User
 from app.platform.db import session_scope
 
-ROUTES = ("/me", "/overview", "/timeseries", "/progress", "/levels", "/weekly-engine", "/invites", "/users", "/errors", "/health")
-
-
-@pytest.fixture
-def admin(app, client, make_user):
-    user = make_user()
-    with session_scope() as s:
-        row = s.get(User, user["user_id"])
-        email = row.email
-        row.email_verified_at = row.email_verified_at or func.now()
-    cfg = app.config["APP_CONFIG"]
-    app.config["APP_CONFIG"] = dataclasses.replace(cfg, admin_emails=[email.lower()])
-    yield user | {"email": email}
-    app.config["APP_CONFIG"] = cfg
+ROUTES = ("/me", "/overview", "/timeseries", "/progress", "/server", "/levels", "/weekly-engine", "/invites", "/users", "/errors", "/health")
 
 
 def test_mask_email():

@@ -98,5 +98,6 @@ Read-only. Every route needs a bearer token whose account is active, has a verif
 | `GET /v1/admin/users?q=&level=&plan=&source=&page=` | Masked people list (`source` is `self` or `invited`; invited people show as "Invited by link") with joined date, level, plan, last trained day and days trained. |
 | `GET /v1/admin/users/{id}/reveal` | The full email of one person. Always written to the audit log. |
 | `GET /v1/admin/errors?days=14` | Errors grouped by type, message and endpoint with counts, people hit, first and last seen. |
+| `GET /v1/admin/server?hours=6` | Server load: live CPU, memory, swap, disk, load and database connections, what is using the memory, the last 1, 6 or 24 hours of one-minute samples (CPU, memory, requests per minute, slowest 5% of requests), the highest values in 24 hours, each check with its warning and danger level, and a verdict (`healthy`, `busy` or `upgrade`) with plain advice. If nothing is recording history, the call stores one sample itself. |
 | `GET /v1/admin/health` | Database, exercises loaded, errors in the last hour, and an overall status. |
 
