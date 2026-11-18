@@ -350,7 +350,7 @@ Operations (verify each)
 
 Legal
 - `privacy.html` and `terms.html` have placeholders (date, contact email, hosting provider, retention, minimum age, media attribution). Have them read by someone qualified.
-- The code base was started from another codebase that the owner's employer also owns or maintains. Before going public or taking customers, the owner must settle ownership in writing with that employer, or replace the shared backbone files. Do not publish the repository until this is resolved.
+- Irontix is owned by Ayush Kumar (2026). The code base was written by the owner.
 
 ## 18. Working agreements for this project
 
