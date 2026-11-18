@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import secrets
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from sqlalchemy import delete, or_, select
 from sqlalchemy.exc import IntegrityError
@@ -111,8 +111,14 @@ def handle_theft(session: Session, cfg: Config, user_id: str, reason: str) -> No
         )
 
 
-def logout(session: Session, claims: dict, raw_refresh: str | None) -> None:
+def logout(session: Session, claims: dict, raw_refresh: str | None, device_id: str | None = None) -> None:
     tk.denylist_access_token(claims)
+    if not raw_refresh and device_id:
+        # No refresh token was sent: end every refresh token of this device, so a sign-out that forgot (or failed to
+        # send) the token still cannot be used again. Other devices are untouched.
+        for row in session.scalars(select(RefreshToken).where(
+                RefreshToken.user_id == claims["sub"], RefreshToken.device_id == device_id, RefreshToken.revoked_at.is_(None))):
+            row.revoked_at = tk.now_utc()
     if raw_refresh:
         row = session.scalar(
             select(RefreshToken).where(
@@ -121,6 +127,15 @@ def logout(session: Session, claims: dict, raw_refresh: str | None) -> None:
         )
         if row is not None and row.user_id == claims["sub"] and row.revoked_at is None:
             row.revoked_at = tk.now_utc()
+
+
+def logout_all(session: Session, cfg: Config, claims: dict) -> int:
+    """Sign out on every device: all refresh tokens end, and every access token issued up to now is refused. The
+    'valid after' time is the next whole second, so a token issued in this same second is refused too."""
+    tk.denylist_access_token(claims)
+    n = tk.revoke_all_refresh_tokens(session, claims["sub"])
+    tk.set_tokens_valid_after(claims["sub"], cfg, tk.now_utc() + timedelta(seconds=1))
+    return n
 
 
 def _purge_user_data(session: Session, user_id: str) -> None:

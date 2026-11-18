@@ -37,7 +37,7 @@ class ManagedRelationship(Base):
 
     __table_args__ = (
         CheckConstraint("relation_type IN ('coach','parent','friend','other')", name="rel_type_known"),
-        CheckConstraint("status IN ('pending','active','revoked')", name="rel_status_known"),
+        CheckConstraint("status IN ('pending','active','paused','revoked')", name="rel_status_known"),
         CheckConstraint("pending_level IS NULL OR pending_level IN ('easy','medium','hard','pro')",
                         name="rel_pending_level_known"),
         CheckConstraint("pending_plan_code IS NULL OR pending_plan_code IN ('ppl_3day','ppl_6day')",

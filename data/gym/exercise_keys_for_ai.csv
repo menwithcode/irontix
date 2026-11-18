@@ -1,14 +1,14 @@
 exercise_key,name,category,muscle_group,level,equipment,is_curated
 lever_chest_press,Lever Chest Press,push,chest,easy,machine,TRUE
-cable_standing_fly,Cable Standing Fly,push,chest,easy,cable,TRUE
+cable_standing_fly,Cable Standing Fly (version 2),push,chest,easy,cable,TRUE
 cable_incline_fly,Cable Incline Fly,push,chest,easy,cable,TRUE
 cable_bench_press,Cable Bench Press,push,chest,easy,cable,TRUE
-cable_decline_fly,Cable Decline Fly,push,chest,easy,cable,TRUE
+cable_decline_fly,Cable Decline Fly (version 1),push,chest,easy,cable,TRUE
 assisted_chest_dip_kneeling,Assisted Chest Dip (Kneeling),push,chest,easy,machine,TRUE
 assisted_seated_pectoralis_major_stretch_with_stability_ball,Assisted Seated Pectoralis Major Stretch With Stability Ball,push,chest,easy,machine,FALSE
 assisted_wide_grip_chest_dip_kneeling,Assisted Wide-grip Chest Dip (kneeling),push,chest,easy,machine,FALSE
 behind_head_chest_stretch,Behind Head Chest Stretch,push,chest,easy,machine,FALSE
-cable_decline_fly_id_0158,Cable Decline Fly (ID 0158),push,chest,easy,cable,FALSE
+cable_decline_fly_id_0158,Cable Decline Fly (version 2),push,chest,easy,cable,FALSE
 cable_decline_one_arm_press,Cable Decline One Arm Press,push,chest,easy,cable,FALSE
 cable_decline_press,Cable Decline Press,push,chest,easy,cable,FALSE
 cable_low_fly,Cable Low Fly,push,chest,easy,cable,FALSE
@@ -20,7 +20,7 @@ cable_one_arm_lateral_bent_over,Cable One Arm Lateral Bent-over,push,chest,easy,
 cable_one_arm_press_on_exercise_ball,Cable One Arm Press On Exercise Ball,push,chest,easy,cable,FALSE
 cable_press_on_exercise_ball,Cable Press On Exercise Ball,push,chest,easy,cable,FALSE
 cable_seated_chest_press,Cable Seated Chest Press,push,chest,easy,cable,FALSE
-cable_standing_fly_id_0227,Cable Standing Fly (ID 0227),push,chest,easy,cable,FALSE
+cable_standing_fly_id_0227,Cable Standing Fly (version 1),push,chest,easy,cable,FALSE
 cable_standing_up_straight_crossovers,Cable Standing Up Straight Crossovers,push,chest,easy,cable,FALSE
 cable_upper_chest_crossovers,Cable Upper Chest Crossovers,push,chest,easy,cable,FALSE
 lever_chest_press_vertical,Lever Chest Press (Vertical),push,chest,easy,machine,FALSE
@@ -32,7 +32,7 @@ barbell_bench_press,Barbell Bench Press,push,chest,medium,barbell,TRUE
 dumbbell_incline_bench_press,Dumbbell Incline Bench Press,push,chest,medium,dumbbell,TRUE
 dumbbell_bench_press,Dumbbell Bench Press,push,chest,medium,dumbbell,TRUE
 push_up,Push-Up,push,chest,medium,body weight,TRUE
-dumbbell_decline_bench_press,Dumbbell Decline Bench Press,push,chest,medium,dumbbell,TRUE
+dumbbell_decline_bench_press,Dumbbell Decline Bench Press (version 2),push,chest,medium,dumbbell,TRUE
 barbell_reverse_grip_incline_bench_press,Barbell Reverse Grip Incline Bench Press,push,chest,medium,barbell,FALSE
 barbell_wide_bench_press,Barbell Wide Bench Press,push,chest,medium,barbell,FALSE
 barbell_wide_reverse_grip_bench_press,Barbell Wide Reverse Grip Bench Press,push,chest,medium,barbell,FALSE
@@ -50,7 +50,7 @@ chest_dip_on_straight_bar,Chest Dip On Straight Bar,push,chest,hard,body weight,
 chest_tap_push_up_male,Chest Tap Push-up (male),push,chest,hard,body weight,FALSE
 clock_push_up,Clock Push-up,push,chest,hard,body weight,FALSE
 decline_push_up,Decline Push-up,push,chest,hard,body weight,FALSE
-dumbbell_decline_bench_press_id_0301,Dumbbell Decline Bench Press (ID 0301),push,chest,hard,dumbbell,FALSE
+dumbbell_decline_bench_press_id_0301,Dumbbell Decline Bench Press (version 1),push,chest,hard,dumbbell,FALSE
 dumbbell_decline_hammer_press,Dumbbell Decline Hammer Press,push,chest,hard,dumbbell,FALSE
 dumbbell_decline_one_arm_fly,Dumbbell Decline One Arm Fly,push,chest,hard,dumbbell,FALSE
 dumbbell_decline_twist_fly,Dumbbell Decline Twist Fly,push,chest,hard,dumbbell,FALSE
@@ -154,11 +154,11 @@ smith_wide_grip_bench_press,Smith Wide Grip Bench Press,push,chest,pro,smith mac
 weighted_drop_push_up,Weighted Drop Push Up,push,chest,pro,other,FALSE
 weighted_svend_press,Weighted Svend Press,push,chest,pro,other,FALSE
 wide_hand_push_up,Wide Hand Push Up,push,chest,pro,body weight,FALSE
-dumbbell_seated_shoulder_press,Dumbbell Seated Shoulder Press,push,shoulders,easy,dumbbell,TRUE
+dumbbell_seated_shoulder_press,Dumbbell Seated Shoulder Press (version 1),push,shoulders,easy,dumbbell,TRUE
 cable_lateral_raise,Cable Lateral Raise,push,shoulders,easy,cable,TRUE
 cable_front_raise,Cable Front Raise,push,shoulders,easy,cable,TRUE
 cable_one_arm_lateral_raise,Cable One Arm Lateral Raise,push,shoulders,easy,cable,TRUE
-dumbbell_front_raise,Dumbbell Front Raise,push,shoulders,easy,dumbbell,FALSE
+dumbbell_front_raise,Dumbbell Front Raise (version 2),push,shoulders,easy,dumbbell,FALSE
 cable_forward_raise,Cable Forward Raise,push,shoulders,easy,cable,FALSE
 cable_front_shoulder_raise,Cable Front Shoulder Raise,push,shoulders,easy,cable,FALSE
 lever_lateral_raise,Lever Lateral Raise,push,shoulders,easy,machine,FALSE
@@ -169,7 +169,7 @@ dumbbell_alternate_side_press,Dumbbell Alternate Side Press,push,shoulders,mediu
 dumbbell_arnold_press_var_2137,Dumbbell Arnold Press (Var 2137),push,shoulders,medium,dumbbell,FALSE
 dumbbell_cuban_press,Dumbbell Cuban Press,push,shoulders,medium,dumbbell,FALSE
 dumbbell_cuban_press_var_2136,Dumbbell Cuban Press (Var 2136),push,shoulders,medium,dumbbell,FALSE
-dumbbell_front_raise_id_0309,Dumbbell Front Raise (ID 0309),push,shoulders,medium,dumbbell,FALSE
+dumbbell_front_raise_id_0309,Dumbbell Front Raise (version 1),push,shoulders,medium,dumbbell,FALSE
 dumbbell_front_raise_var_0310,Dumbbell Front Raise (Var 0310),push,shoulders,medium,dumbbell,FALSE
 dumbbell_full_can_lateral_raise,Dumbbell Full Can Lateral Raise,push,shoulders,medium,dumbbell,FALSE
 dumbbell_incline_one_arm_lateral_raise,Dumbbell Incline One Arm Lateral Raise,push,shoulders,medium,dumbbell,FALSE
@@ -191,7 +191,7 @@ dumbbell_seated_bent_arm_lateral_raise,Dumbbell Seated Bent Arm Lateral Raise,pu
 dumbbell_seated_front_raise,Dumbbell Seated Front Raise,push,shoulders,medium,dumbbell,FALSE
 dumbbell_seated_lateral_raise,Dumbbell Seated Lateral Raise,push,shoulders,medium,dumbbell,FALSE
 dumbbell_seated_lateral_raise_var_0396,Dumbbell Seated Lateral Raise (Var 0396),push,shoulders,medium,dumbbell,FALSE
-dumbbell_seated_shoulder_press_id_0405,Dumbbell Seated Shoulder Press (ID 0405),push,shoulders,medium,dumbbell,FALSE
+dumbbell_seated_shoulder_press_id_0405,Dumbbell Seated Shoulder Press (version 2),push,shoulders,medium,dumbbell,FALSE
 dumbbell_seated_shoulder_press_parallel_grip,Dumbbell Seated Shoulder Press (parallel Grip),push,shoulders,medium,dumbbell,FALSE
 dumbbell_side_lying_one_hand_raise,Dumbbell Side Lying One Hand Raise,push,shoulders,medium,dumbbell,FALSE
 dumbbell_single_arm_overhead_carry,Dumbbell Single Arm Overhead Carry,push,shoulders,medium,dumbbell,FALSE
@@ -411,7 +411,7 @@ lever_alternating_narrow_grip_seated_row,Lever Alternating Narrow Grip Seated Ro
 lever_narrow_grip_seated_row,Lever Narrow Grip Seated Row,pull,back,easy,machine,FALSE
 lever_seated_row,Lever Seated Row,pull,back,easy,machine,FALSE
 barbell_bent_over_row,Barbell Bent Over Row,pull,back,medium,barbell,TRUE
-dumbbell_bent_over_row,Dumbbell Bent Over Row,pull,back,medium,dumbbell,TRUE
+dumbbell_bent_over_row,Dumbbell Bent Over Row (version 1),pull,back,medium,dumbbell,TRUE
 barbell_reverse_grip_bent_over_row,Barbell Reverse Grip Bent Over Row,pull,back,medium,barbell,TRUE
 barbell_shrug,Barbell Shrug,pull,back,medium,barbell,TRUE
 barbell_rear_delt_raise,Barbell Rear Delt Raise,pull,back,medium,barbell,TRUE
@@ -438,7 +438,7 @@ cable_supine_reverse_fly,Cable Supine Reverse Fly,pull,back,medium,cable,FALSE
 cable_thibaudeau_kayak_row,Cable Thibaudeau Kayak Row,pull,back,medium,cable,FALSE
 cable_upper_row,Cable Upper Row,pull,back,medium,cable,FALSE
 dumbbell_around_pullover,Dumbbell Around Pullover,pull,back,medium,dumbbell,FALSE
-dumbbell_bent_over_row_id_0293,Dumbbell Bent Over Row (ID 0293),pull,back,medium,dumbbell,FALSE
+dumbbell_bent_over_row_id_0293,Dumbbell Bent Over Row (version 2),pull,back,medium,dumbbell,FALSE
 dumbbell_incline_rear_lateral_raise,Dumbbell Incline Rear Lateral Raise,pull,back,medium,dumbbell,FALSE
 dumbbell_incline_row,Dumbbell Incline Row,pull,back,medium,dumbbell,FALSE
 dumbbell_lying_on_floor_rear_delt_raise,Dumbbell Lying On Floor Rear Delt Raise,pull,back,medium,dumbbell,FALSE
@@ -671,7 +671,7 @@ dumbbell_biceps_curl_v_sit_on_bosu_ball,Dumbbell Biceps Curl V Sit On Bosu Ball,
 dumbbell_cross_body_hammer_curl,Dumbbell Cross Body Hammer Curl,pull,biceps,easy,dumbbell,FALSE
 dumbbell_cross_body_hammer_curl_var_1657,Dumbbell Cross Body Hammer Curl (Var 1657),pull,biceps,easy,dumbbell,FALSE
 dumbbell_finger_curls,Dumbbell Finger Curls,pull,biceps,easy,dumbbell,FALSE
-dumbbell_hammer_curl_id_0312,Dumbbell Hammer Curl (ID 0312),pull,biceps,easy,dumbbell,FALSE
+dumbbell_hammer_curl_id_0312,Dumbbell Hammer Curl (version 1),pull,biceps,easy,dumbbell,FALSE
 dumbbell_hammer_curls_with_arm_blaster,Dumbbell Hammer Curls (with Arm Blaster),pull,biceps,easy,dumbbell,FALSE
 dumbbell_high_curl,Dumbbell High Curl,pull,biceps,easy,dumbbell,FALSE
 dumbbell_incline_curl,Dumbbell Incline Curl,pull,biceps,easy,dumbbell,FALSE
@@ -715,7 +715,7 @@ lever_preacher_curl_var_1614,Lever Preacher Curl (Var 1614),pull,biceps,easy,mac
 lever_reverse_grip_preacher_curl,Lever Reverse Grip Preacher Curl,pull,biceps,easy,machine,FALSE
 barbell_curl,Barbell Curl,pull,biceps,medium,barbell,TRUE
 dumbbell_incline_biceps_curl,Dumbbell Incline Biceps Curl,pull,biceps,medium,dumbbell,TRUE
-dumbbell_hammer_curl,Dumbbell Hammer Curl,pull,biceps,medium,dumbbell,TRUE
+dumbbell_hammer_curl,Dumbbell Hammer Curl (version 2),pull,biceps,medium,dumbbell,TRUE
 barbell_preacher_curl,Barbell Preacher Curl,pull,biceps,medium,barbell,TRUE
 dumbbell_alternate_biceps_curl,Dumbbell Alternate Biceps Curl,pull,biceps,medium,dumbbell,TRUE
 band_concentration_curl,Band Concentration Curl,pull,biceps,medium,resistance band,FALSE
@@ -800,16 +800,16 @@ dumbbell_seated_palms_up_wrist_curl,Dumbbell Seated Palms Up Wrist Curl,pull,for
 smith_seated_wrist_curl,Smith Seated Wrist Curl,pull,forearms,easy,smith machine,FALSE
 smith_standing_back_wrist_curl,Smith Standing Back Wrist Curl,pull,forearms,easy,smith machine,FALSE
 barbell_reverse_wrist_curl_over_bench,Barbell Reverse Wrist Curl (Over Bench),pull,forearms,medium,barbell,TRUE
-dumbbell_reverse_wrist_curl,Dumbbell Reverse Wrist Curl,pull,forearms,medium,dumbbell,FALSE
+dumbbell_reverse_wrist_curl,Dumbbell Reverse Wrist Curl (version 2),pull,forearms,medium,dumbbell,FALSE
 barbell_reverse_wrist_curl_seated,Barbell Reverse Wrist Curl (Seated),pull,forearms,medium,barbell,TRUE
 band_reverse_wrist_curl,Band Reverse Wrist Curl,pull,forearms,medium,resistance band,FALSE
-cable_reverse_wrist_curl_id_0210,Cable Reverse Wrist Curl (ID 0210),pull,forearms,medium,cable,FALSE
+cable_reverse_wrist_curl_id_0210,Cable Reverse Wrist Curl (version 1),pull,forearms,medium,cable,FALSE
 dumbbell_one_arm_reverse_wrist_curl,Dumbbell One Arm Reverse Wrist Curl,pull,forearms,medium,dumbbell,FALSE
 dumbbell_over_bench_one_arm_reverse_wrist_curl,Dumbbell Over Bench One Arm Reverse Wrist Curl,pull,forearms,medium,dumbbell,FALSE
 dumbbell_over_bench_reverse_wrist_curl,Dumbbell Over Bench Reverse Wrist Curl,pull,forearms,medium,dumbbell,FALSE
-dumbbell_reverse_wrist_curl_id_0385,Dumbbell Reverse Wrist Curl (ID 0385),pull,forearms,medium,dumbbell,FALSE
+dumbbell_reverse_wrist_curl_id_0385,Dumbbell Reverse Wrist Curl (version 1),pull,forearms,medium,dumbbell,FALSE
 cable_wrist_curl,Cable Wrist Curl,pull,forearms,hard,cable,TRUE
-cable_reverse_wrist_curl,Cable Reverse Wrist Curl,pull,forearms,hard,cable,FALSE
+cable_reverse_wrist_curl,Cable Reverse Wrist Curl (version 2),pull,forearms,hard,cable,FALSE
 barbell_standing_reverse_grip_curl,Barbell Standing Reverse Grip Curl,pull,forearms,hard,barbell,TRUE
 barbell_standing_back_wrist_curl,Barbell Standing Back Wrist Curl,pull,forearms,pro,barbell,FALSE
 cable_standing_back_wrist_curl,Cable Standing Back Wrist Curl,pull,forearms,pro,cable,FALSE
@@ -839,12 +839,12 @@ sled_45_degrees_leg_press_back_pov,Sled 45 Degrees Leg Press (back Pov),legs,qua
 sled_45_degrees_leg_press_side_pov,Sled 45 Degrees Leg Press (side Pov),legs,quads,easy,machine,FALSE
 sled_45_degrees_one_leg_press,Sled 45 Degrees One Leg Press,legs,quads,easy,machine,FALSE
 sled_closer_hack_squat,Sled Closer Hack Squat,legs,quads,easy,machine,FALSE
-sled_hack_squat_id_0743,Sled Hack Squat (ID 0743),legs,quads,easy,machine,FALSE
+sled_hack_squat_id_0743,Sled Hack Squat (version 1),legs,quads,easy,machine,FALSE
 barbell_full_squat,Barbell Full Squat,legs,quads,medium,barbell,TRUE
 barbell_wide_squat,Barbell Wide Squat,legs,quads,medium,barbell,TRUE
 barbell_narrow_stance_squat,Barbell Narrow Stance Squat,legs,quads,medium,barbell,FALSE
 barbell_bench_front_squat,Barbell Bench Front Squat,legs,quads,medium,barbell,TRUE
-sled_hack_squat,Sled Hack Squat,legs,quads,medium,machine,TRUE
+sled_hack_squat,Sled Hack Squat (version 2),legs,quads,medium,machine,TRUE
 dumbbell_plyo_squat,Dumbbell Plyo Squat,legs,quads,medium,dumbbell,FALSE
 dumbbell_single_leg_squat,Dumbbell Single Leg Squat,legs,quads,medium,dumbbell,FALSE
 dumbbell_squat,Dumbbell Squat,legs,quads,medium,dumbbell,FALSE
@@ -924,10 +924,10 @@ assisted_prone_hamstring,Assisted Prone Hamstring,legs,hamstrings,easy,machine,F
 cable_assisted_inverse_leg_curl,Cable Assisted Inverse Leg Curl,legs,hamstrings,easy,cable,FALSE
 lever_lying_two_one_leg_curl,Lever Lying Two-one Leg Curl,legs,hamstrings,easy,machine,FALSE
 barbell_romanian_deadlift,Barbell Romanian Deadlift,legs,hamstrings,medium,barbell,TRUE
-dumbbell_romanian_deadlift,Dumbbell Romanian Deadlift,legs,hamstrings,medium,dumbbell,FALSE
+dumbbell_romanian_deadlift,Dumbbell Romanian Deadlift (version 1),legs,hamstrings,medium,dumbbell,FALSE
 barbell_good_morning,Barbell Good Morning,legs,hamstrings,medium,barbell,TRUE
 lever_kneeling_leg_curl,Lever Kneeling Leg Curl,legs,hamstrings,medium,machine,TRUE
-dumbbell_romanian_deadlift_id_1459,Dumbbell Romanian Deadlift (ID 1459),legs,hamstrings,medium,dumbbell,FALSE
+dumbbell_romanian_deadlift_id_1459,Dumbbell Romanian Deadlift (version 2),legs,hamstrings,medium,dumbbell,FALSE
 lever_seated_good_morning,Lever Seated Good Morning,legs,hamstrings,medium,machine,FALSE
 smith_bent_knee_good_morning,Smith Bent Knee Good Morning,legs,hamstrings,medium,smith machine,FALSE
 barbell_straight_leg_deadlift,Barbell Straight Leg Deadlift,legs,hamstrings,hard,barbell,TRUE
@@ -960,7 +960,7 @@ bench_hip_extension,Bench Hip Extension,legs,glutes,easy,body weight,TRUE
 cable_standing_hip_extension,Cable Standing Hip Extension,legs,glutes,easy,cable,TRUE
 cable_hip_adduction,Cable Hip Adduction,legs,glutes,easy,cable,TRUE
 barbell_step_up,Barbell Step-Up,legs,glutes,easy,barbell,FALSE
-dumbbell_step_up,Dumbbell Step-Up,legs,glutes,easy,dumbbell,FALSE
+dumbbell_step_up,Dumbbell Step-Up (version 1),legs,glutes,easy,dumbbell,FALSE
 assisted_lying_glutes_stretch,Assisted Lying Glutes Stretch,legs,glutes,easy,machine,FALSE
 assisted_lying_gluteus_and_piriformis_stretch,Assisted Lying Gluteus And Piriformis Stretch,legs,glutes,easy,machine,FALSE
 assisted_side_lying_adductor_stretch,Assisted Side Lying Adductor Stretch,legs,glutes,easy,machine,FALSE
@@ -984,13 +984,13 @@ sled_45_degrees_leg_wide_press,Sled 45 Degrees Leg Wide Press,legs,glutes,easy,m
 barbell_hip_thrust_floor,Barbell Hip Thrust (Bench),legs,glutes,medium,barbell,TRUE
 barbell_lunge,Barbell Lunge,legs,glutes,medium,barbell,TRUE
 barbell_rear_lunge,Barbell Rear Lunge,legs,glutes,medium,barbell,TRUE
-dumbbell_lunge,Dumbbell Lunge,legs,glutes,medium,dumbbell,FALSE
+dumbbell_lunge,Dumbbell Lunge (version 2),legs,glutes,medium,dumbbell,FALSE
 band_step_up,Band Step-up,legs,glutes,medium,resistance band,FALSE
 barbell_lateral_lunge,Barbell Lateral Lunge,legs,glutes,medium,barbell,FALSE
 dumbbell_contralateral_forward_lunge,Dumbbell Contralateral Forward Lunge,legs,glutes,medium,dumbbell,FALSE
-dumbbell_lunge_id_0336,Dumbbell Lunge (ID 0336),legs,glutes,medium,dumbbell,FALSE
+dumbbell_lunge_id_0336,Dumbbell Lunge (version 1),legs,glutes,medium,dumbbell,FALSE
 dumbbell_rear_lunge,Dumbbell Rear Lunge,legs,glutes,medium,dumbbell,FALSE
-dumbbell_step_up_id_0431,Dumbbell Step-up (ID 0431),legs,glutes,medium,dumbbell,FALSE
+dumbbell_step_up_id_0431,Dumbbell Step-up (version 2),legs,glutes,medium,dumbbell,FALSE
 forward_lunge_male,Forward Lunge (male),legs,glutes,medium,body weight,FALSE
 kettlebell_lunge_pass_through,Kettlebell Lunge Pass Through,legs,glutes,medium,kettlebell,FALSE
 lunge_with_jump,Lunge With Jump,legs,glutes,medium,body weight,FALSE

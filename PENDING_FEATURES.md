@@ -18,7 +18,7 @@ A read-only dashboard, visible only to allow-listed admin emails (an `ADMIN_EMAI
 
 - Run the Gemini check on every exercise (name, steps, GIF, muscle, equipment) and merge the corrections.
 - Move about 60 stretches, poses and circles out of the strength list.
-- Remove leftover tags like "(ID 0158)", "(male)" and "(female)" from names and make casing consistent.
+- Remove leftover tags like "(male)" and "(female)" from names and make casing consistent. (The "(ID nnnn)" tags are gone: the 13 pairs of same-name exercises are now "(version 1)" and "(version 2)".)
 - Fix the 115 exercises marked "other" where the equipment is clear from the GIF.
 - Confirm the exercise-media licence and add attribution before a public launch.
 
@@ -31,11 +31,16 @@ A read-only dashboard, visible only to allow-listed admin emails (an `ADMIN_EMAI
 - **Goal-based training:** bring back a goal question (build muscle, get stronger, lose fat, general fitness) and use it for rest times, core work for fat loss, strength emphasis, goal-aware messages and coach context. It needs a new migration that adds `goal` to `GymProfile`.
 - **Rebuild plan on level change:** today the lifter chooses between rebuilding and keeping their plan. A "suggest harder exercises" flow could replace it.
 - **Elite ceilings:** Elite is the top level, so it has no weight ceilings by design.
+- **Per-set weekly update (design agreed in principle, not built):** each of the 3 sets is recalculated separately from what the person did (averaged over the week's sessions, not the best session), reps stay in 8 to 13, weight moves by the exercise's own step, level weight ceilings apply and Elite has none. Before coding it: validate the strength formula against real cases (for example 4 reps at 40 kg), decide the weekly gain from the dataset's weight step (a `weight_step_kg` column does not exist yet), and settle the bodyweight and assisted-exercise rule.
+- **Bodyweight and assisted exercises need their own progression maths (not built):** they depend mostly on reps (a Pro may do 30 to 40 push-ups, 10 to 12 pull-ups) and the weight is either 0 kg added (522 exercises) or help from a counterweight where less is harder (28 assisted machines), so the kilogram-based strength maths in the per-set design does not apply. Until then they keep using the current weekly check.
+- **Separate PR option:** a place to record a personal record directly, so one-off heavy attempts are not logged as normal working sets.
+- **Drop sets and supersets:** reduce the weight inside one set and keep going (drop set), or two exercises back to back (superset). Not supported yet, so a drop set cannot be logged as one set.
 
 ## Coach
 
 - Replace the "coming soon" coach chat with the real coach (add, undo, analyse and suggest sets), or relabel the box until it exists.
-- Voice logging and GPS behind developer feature flags, off by default.
+- Voice logging behind a developer feature flag, off by default.
+- GPS follow-ups: maps with street tiles, a GPX download, heart rate and a native app for guaranteed background tracking (the web version is best effort).
 
 ## Settings and wording
 

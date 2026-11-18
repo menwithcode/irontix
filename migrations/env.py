@@ -10,6 +10,7 @@ from alembic import context
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.platform.db import Base
+import app.activity.models
 import app.admin.models
 import app.auth.models
 import app.gym.models

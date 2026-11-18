@@ -71,7 +71,8 @@ def _deletions(session: Session) -> dict[date, int]:
 
 def _engaged_pairs(session: Session, since: date) -> dict[date, set[str]]:
     out: dict[date, set[str]] = defaultdict(set)
-    for d, uid in session.execute(text("select distinct logged_on, user_id::text from gym_set_logs where logged_on >= :s"), {"s": since}):
+    for d, uid in session.execute(text("select logged_on, user_id::text from gym_set_logs where logged_on >= :s "
+                                       "union select logged_on, user_id::text from gps_activities where logged_on >= :s"), {"s": since}):
         out[d].add(uid)
     return out
 

@@ -65,6 +65,8 @@ class Config:
     rl_user_per_minute: int
     rl_device_per_hour: int
     rl_ip_per_hour: int
+    rl_preauth_global_per_minute: int
+    trusted_proxy_count: int
 
     timezone: str = "Asia/Kolkata"
 
@@ -92,6 +94,7 @@ class Config:
     alert_dedup_seconds: int = 900
     alert_max_per_hour: int = 20
     app_version: str = ""
+    gps_enabled: bool = False
 
     @property
     def is_production(self) -> bool:
@@ -115,6 +118,7 @@ def load_config() -> Config:
         secret_key = _require("SECRET_KEY")
         if len(secret_key) < 32:
             raise ConfigError("SECRET_KEY must be at least 32 characters in production")
+        _refuse_placeholder("SECRET_KEY", secret_key)
         database_url = _require("DATABASE_URL")
         if database_url.startswith("sqlite"):
             raise ConfigError("SQLite is not permitted in production")
@@ -124,6 +128,7 @@ def load_config() -> Config:
         jwt_secret = _require("JWT_KEY_CURRENT")
         if len(jwt_secret) < 32:
             raise ConfigError("JWT_KEY_CURRENT must be at least 32 characters in production")
+        _refuse_placeholder("JWT_KEY_CURRENT", jwt_secret)
         openrouter_api_key = _optional("OPENROUTER_API_KEY", "")
     else:
         secret_key = _optional("SECRET_KEY", "dev-only-secret-do-not-use-in-production")
@@ -191,6 +196,10 @@ def load_config() -> Config:
         rl_user_per_minute=_int("RL_USER_PER_MINUTE", 120),
         rl_device_per_hour=_int("RL_DEVICE_PER_HOUR", 60),
         rl_ip_per_hour=_int("RL_IP_PER_HOUR", 200),
+        rl_preauth_global_per_minute=_int("RL_PREAUTH_GLOBAL_PER_MINUTE", 1200),
+        # How many reverse proxies sit in front of the API and append to X-Forwarded-For (the address they saw is the
+        # Nth entry from the right). 0 = ignore the header: the API is reached directly. Production assumes one proxy.
+        trusted_proxy_count=_int("TRUSTED_PROXY_COUNT", 1 if is_prod else 0),
         cors_origins=_cors_origins(is_prod),
         admin_emails=[e.strip().lower() for e in _optional("ADMIN_EMAILS", "").split(",") if e.strip()],
         service_role=service_role,
@@ -211,10 +220,25 @@ def load_config() -> Config:
         alert_dedup_seconds=_int("ALERT_DEDUP_SECONDS", 900),
         alert_max_per_hour=_int("ALERT_MAX_PER_HOUR", 20),
         app_version=_optional("RENDER_GIT_COMMIT", "")[:7],
+        gps_enabled=_optional("GPS_ENABLED", "false").lower() == "true",
     )
+
+
+PLACEHOLDER_MARKERS = ("change-me", "not-for-production", "dev-only", "dev-jwt", "do-not-use", "paste_", "your_", "example")
+
+
+def _refuse_placeholder(name: str, value: str) -> None:
+    """The example env file and the development defaults are public. A server that boots with one of them would sign
+    logins with a key anyone can read, so production refuses them."""
+    low = value.lower()
+    if any(m in low for m in PLACEHOLDER_MARKERS):
+        raise ConfigError(f"{name} looks like a placeholder from the example file. Generate a real random value for production.")
 
 
 def _cors_origins(is_prod: bool) -> list[str]:
     default = "" if is_prod else "http://localhost:5173,http://127.0.0.1:5173"
     raw = os.environ.get("CORS_ORIGINS", default)
-    return [o.strip() for o in raw.split(",") if o.strip()]
+    origins = [o.strip() for o in raw.split(",") if o.strip()]
+    if is_prod and "*" in origins:
+        raise ConfigError("CORS_ORIGINS=* is not allowed in production. List the web app's address, for example https://irontix.com")
+    return origins

@@ -11,11 +11,13 @@ from app.platform.errors import Forbidden, RateLimited, Unauthorized
 
 
 def _client_ip() -> str:
-    fwd = request.headers.get("X-Forwarded-For", "")
-    if fwd:
-        parts = [p.strip() for p in fwd.split(",") if p.strip()]
-        if parts:
-            return parts[-1]
+    """The caller's address. X-Forwarded-For is only believed for the number of proxies we run (TRUSTED_PROXY_COUNT):
+    the entries those proxies appended are on the right, anything further left was written by the caller."""
+    n = current_app.config["APP_CONFIG"].trusted_proxy_count
+    if n > 0:
+        parts = [p.strip() for p in request.headers.get("X-Forwarded-For", "").split(",") if p.strip()]
+        if len(parts) >= n:
+            return parts[-n]
     return request.remote_addr or "unknown"
 
 
@@ -44,6 +46,9 @@ def _incr_window(key: str, limit: int, window_seconds: int) -> None:
 
 def enforce_preauth_rate_limits() -> None:
     cfg = current_app.config["APP_CONFIG"]
+    # A cap that does not depend on any header the caller can change: rotating the device id and the forwarded address
+    # cannot get past it.
+    _incr_window("rl:preauth:global", cfg.rl_preauth_global_per_minute, 60)
     _incr_window(rc.key_rl_device(_device_id()), cfg.rl_device_per_hour, 3600)
     _incr_window(rc.key_rl_ip(_client_ip()), cfg.rl_ip_per_hour, 3600)
 
@@ -57,6 +62,17 @@ def enforce_public_read_rate_limits() -> None:
 def enforce_user_rate_limit(user_id: str) -> None:
     cfg = current_app.config["APP_CONFIG"]
     _incr_window(rc.key_rl_user(user_id), cfg.rl_user_per_minute, 60)
+
+
+def _refuse_if_service_paused(user_id: str) -> None:
+    """A managed person whose manager pressed "Pause service" gets 403 service_paused on every request until it is started again."""
+    from app.platform.db import session_scope
+    from app.platform.errors import ServicePaused
+    from app.relationships.service import is_service_paused
+
+    with session_scope() as session:
+        if is_service_paused(session, user_id):
+            raise ServicePaused()
 
 
 def require_auth(fn: Callable) -> Callable:
@@ -74,6 +90,8 @@ def require_auth(fn: Callable) -> Callable:
         g.user_id = claims["sub"]
         g.access_claims = claims
         g.device_id = _device_id()
+        if not request.path.startswith("/v1/auth/"):          # sign-out and refresh stay possible while paused
+            _refuse_if_service_paused(g.user_id)
 
         enforce_user_rate_limit(g.user_id)
         return fn(*args, **kwargs)

@@ -79,8 +79,17 @@ def logout():
     if raw_refresh is not None and not isinstance(raw_refresh, str):
         raise ValidationError("refresh_token must be a string.")
     with session_scope() as session:
-        service.logout(session, g.access_claims, raw_refresh)
+        service.logout(session, g.access_claims, raw_refresh, _device_id())
     return jsonify({"status": "signed_out"})
+
+
+@bp.post("/logout-all")
+@require_auth
+def logout_all():
+    cfg = current_app.config["APP_CONFIG"]
+    with session_scope() as session:
+        n = service.logout_all(session, cfg, g.access_claims)
+    return jsonify({"status": "signed_out_everywhere", "sessions_ended": n})
 
 
 account_bp = Blueprint("account", __name__, url_prefix="/v1")

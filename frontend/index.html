@@ -12,10 +12,11 @@
 <div id="app">
   <section id="v-auth" class="view">
     <div class="auth-card">
-      <div class="logo">G</div>
-      <h1>Gym App</h1>
-      <p class="muted">Push, pull and legs plans that grow with you. Continue with Google to sign in or create your account.</p>
+      <div class="logo">I</div>
+      <h1 class="brand">IRONTIX</h1>
+      <p class="tagline">Need a coach? Get guided workouts and fresh targets every week.</p>
       <div id="g-btn" class="g-btn"></div>
+      <p class="muted small">Free to start. Continue with Google to sign in or create your account.</p>
       <p id="g-unavailable" class="muted small hidden">Google sign-in is not available right now. Please try again later.</p>
       <p id="auth-err" class="error hidden"></p>
       <p class="muted small"><a href="/privacy.html" style="color:inherit">Privacy</a> &middot; <a href="/terms.html" style="color:inherit">Terms and health notice</a></p>
@@ -38,6 +39,7 @@
         <button data-act="today">What to do today</button>
         <button data-act="panel" data-name="library">Library</button>
       </nav>
+      <button class="icon-btn hidden" id="h-gps" data-act="gps-open" aria-label="Run, walk or cycle">&#127939;<span id="h-gps-dot" class="gps-dot hidden"></span></button>
       <button class="icon-btn" data-act="panel" data-name="people" aria-label="Manage plans">&#128101;</button>
       <button class="icon-btn avatar" id="h-avatar" data-act="panel" data-name="settings" aria-label="Settings">?</button>
     </header>
@@ -53,15 +55,28 @@
   </section>
 </div>
 
+<div id="gps" class="player hidden" role="dialog" aria-modal="true" aria-label="Activity">
+  <div class="pl-top">
+    <div><div id="gps-title" class="gps-title"></div><div id="gps-signal" class="small"></div></div>
+  </div>
+  <div id="gps-body" class="pl-body"></div>
+  <div id="gps-foot" class="pl-foot"></div>
+</div>
+
 <div id="player" class="player hidden" role="dialog" aria-modal="true" aria-label="Workout">
   <div class="pl-progress"><div id="pl-bar"></div></div>
   <div class="pl-top">
     <div><div id="pl-counter" class="small muted"></div><div class="pl-clock">&#9201; <span id="pl-clock">0:00</span></div></div>
     <div class="row">
-      <button class="icon-btn" data-act="pl-swap" aria-label="Swap exercise">&#8644;</button>
       <button class="icon-btn" id="pl-pause" data-act="pl-pause" aria-label="Pause">&#10074;&#10074;</button>
       <button class="icon-btn" data-act="pl-close" aria-label="End workout">&times;</button>
     </div>
+  </div>
+  <div class="pl-tools">
+    <button class="btn secondary small" data-act="pl-swap">Swap exercise</button>
+    <button class="btn secondary small" data-act="pl-add">+ Add exercise</button>
+    <button class="btn secondary small" id="pl-lock" data-act="lock-toggle">Keep fixed</button>
+    <button class="btn danger small" data-act="remove-ex">Remove</button>
   </div>
   <div id="pl-body" class="pl-body"></div>
   <div id="pl-rest" class="pl-rest hidden"></div>
@@ -75,6 +90,37 @@
     <div id="sheet-content"></div>
   </div>
 </div>
+
+<div id="tour-modal" class="tour-modal hidden" role="dialog" aria-modal="true" aria-label="Feature Tour">
+  <div class="tour-backdrop" data-act="tour-close"></div>
+  <div class="tour-container">
+    <div class="tour-top">
+      <div class="tour-progress" id="tour-pills"></div>
+      <div class="tour-top-meta">
+        <span class="tour-badge" id="tour-badge">Step 1 of 5</span>
+        <button class="tour-skip" data-act="tour-close" aria-label="Skip tour">Skip</button>
+      </div>
+    </div>
+    <div id="tour-body" class="tour-body"></div>
+    <div class="tour-foot">
+      <button class="btn secondary small tour-back hidden" id="tour-prev" data-act="tour-prev">&lsaquo; Back</button>
+      <button class="btn tour-next" id="tour-next" data-act="tour-next">Next &rsaquo;</button>
+    </div>
+  </div>
+</div>
+
+<div id="levelgate" class="levelgate hidden" role="dialog" aria-modal="true" aria-labelledby="lg-title">
+  <div class="levelgate-body" id="levelgate-body"></div>
+</div>
+
+<div id="paused" class="levelgate dialog hidden" role="alertdialog" aria-modal="true">
+  <div class="levelgate-body" id="paused-body"></div>
+</div>
+
+<div id="dialog" class="levelgate dialog hidden" role="alertdialog" aria-modal="true">
+  <div class="levelgate-body" id="dialog-body"></div>
+</div>
+
 <div id="toast" class="toast hidden"></div>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>

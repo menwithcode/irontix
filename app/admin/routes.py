@@ -4,6 +4,7 @@ import functools
 
 from flask import Blueprint, current_app, g, jsonify, request
 
+from app.activity import service as activity_service
 from app.admin import server as server_service
 from app.admin import service
 from app.auth.models import User
@@ -96,7 +97,7 @@ def users():
                                      page=_int("page", 1, 1, 10000)))
 
 
-@bp.get("/users/<user_id>/reveal")
+@bp.get("/users/<uid:user_id>/reveal")
 @require_admin
 def reveal(user_id: str):
     with session_scope() as s:
@@ -119,6 +120,14 @@ def errors():
 def server():
     with session_scope() as s:
         return jsonify(server_service.server_view(s, _int("hours", 6, 1, 24)))
+
+
+@bp.get("/gps")
+@require_admin
+def gps():
+    """GPS usage as counts only. Routes and places are never shown here."""
+    with session_scope() as s:
+        return jsonify(activity_service.usage(s, _int("days", 30, 7, 90)))
 
 
 @bp.get("/health")

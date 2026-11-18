@@ -137,7 +137,7 @@ const { boot, check, finish, sleep, login, API } = require("./lib.cjs");
   check("D7.6", "swap resets weight and target to the new exercise's start values (typed 99 kg is gone)", rows()[0].querySelector(".pl-w").value !== "99" && (altPicked.start_weight_kg === null || Number(rows()[0].querySelector(".pl-w").value) === e3.working_weight_kg), `box=${rows()[0].querySelector(".pl-w").value} plan weight=${e3.working_weight_kg} start=${altPicked.start_weight_kg}`);
   // ---- keep fixed
   t.click('[data-act="lock-toggle"]'); await sleep(800);
-  check("D8.1", "Keep this exercise fixed toggles to Fixed", /Fixed/.test(body()));
+  check("D8.1", "Keep fixed toggles to Fixed", /Fixed/.test(t.q(".pl-tools").textContent));
   // ---- close with unsaved ticks asks confirm
   rows()[0].querySelector(".check").click();
   confirmAnswer = false; confirmCalls = 0;

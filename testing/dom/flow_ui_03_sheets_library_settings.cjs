@@ -44,7 +44,7 @@ const { boot, check, finish, sleep, login, API } = require("./lib.cjs");
   t.$("lib-level").value = "easy"; t.$("lib-level").dispatchEvent(new t.w.Event("change", { bubbles: true })); await sleep(1500);
   check("F4.2", "level filter 'Beginner' on top of chest narrows further and cards say Beginner", parseInt(libTotal(), 10) <= nChest && libCards().every((c) => /Beginner/.test(c.textContent)), libTotal());
   t.$("lib-cur").value = "true"; t.$("lib-cur").dispatchEvent(new t.w.Event("change", { bubbles: true })); await sleep(1500);
-  check("F4.3", "Staples only filter works", parseInt(libTotal(), 10) <= nChest, libTotal());
+  check("F4.3", "Recommended-only filter works", parseInt(libTotal(), 10) <= nChest, libTotal());
   t.$("lib-muscle").value = ""; t.$("lib-muscle").dispatchEvent(new t.w.Event("change", { bubbles: true }));
   t.$("lib-level").value = ""; t.$("lib-level").dispatchEvent(new t.w.Event("change", { bubbles: true }));
   t.$("lib-cur").value = ""; t.$("lib-cur").dispatchEvent(new t.w.Event("change", { bubbles: true })); await sleep(1800);

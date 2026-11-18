@@ -426,16 +426,29 @@ async function pageReliability() {
     <div class="card" style="margin-top:14px">${empty("Feature health, speed and checks", "Per-feature health, slow requests and the 5-minute checks start when request tracking ships.")}</div>`;
 }
 
+async function pageFeatures() {
+  let d;
+  try { d = await get("/v1/admin/gps?days=30"); } catch (e) { return card("GPS: runs, walks and cycles", empty("Not available", "The GPS feature is switched off on the server (GPS_ENABLED), or could not be read.")); }
+  const labels = d.series.map((p) => dLabel(p.date));
+  const kinds = ["run", "walk", "cycle"];
+  return `<div class="grid g5">
+      ${kpi({ label: "Activities, 30 days", value: d.activities, spark: d.series.map((p) => p.activities) })}
+      ${kpi({ label: "People who recorded one", value: d.people, spark: d.series.map((p) => p.people) })}
+      ${kinds.map((k) => kpi({ label: `${k[0].toUpperCase() + k.slice(1)}s (avg ${(d.by_kind[k].avg_distance_m / 1000).toFixed(1)} km)`, value: d.by_kind[k].count, spark: [] })).join("")}
+    </div>
+    ${card("GPS activities per day", d.series.length > 1 ? lineChart({ labels, series: [{ name: "Activities", color: GREEN, values: d.series.map((p) => p.activities) }, { name: "People", color: BLUE, values: d.series.map((p) => p.people) }], height: 220 }) : empty("No data yet", "Activities show up here once people record them."))}
+    <div class="card" style="margin-top:14px">${empty("Other features", "Usage of the other features (workout player, swap, add exercise, water and more) needs the usage-event tracker, which has not shipped yet. GPS comes straight from the saved activities, so it is real. Routes and places are never shown here.")}</div>`;
+}
+
 const SOON = {
   engagement: ["Engagement", "Daily, weekly and monthly users, stickiness, retention and the time-of-day heat map. The first numbers (active users from sets logged) are on Overview. Full engagement needs the session tracker."],
   time: ["Time in app", "Total hours, average per person and per session, and a session length chart. This needs the session heartbeat, which has not shipped yet."],
-  features: ["Features", "How many people use each feature each day, with a date and users table per feature, including GPS once that feature exists (it is not built yet, so today it would be zero). This needs the usage-event tracker."],
   funnels: ["Funnels", "Onboarding and first-week funnels with drop-off. This needs the usage-event tracker."],
   coach: ["Coach interest", "How many people open the coming-soon coach chat and how many try to use it. This needs the usage-event tracker."],
 };
 const pageSoon = (id) => async () => card(SOON[id][0], empty("Collecting data soon", SOON[id][1]));
 
-const LOADERS = { overview: pageOverview, growth: pageGrowth, levels: pageLevels, weekly: pageWeekly, invites: pageInvites, people: pagePeople, reliability: pageReliability, server: pageServer, engagement: pageSoon("engagement"), time: pageSoon("time"), features: pageSoon("features"), funnels: pageSoon("funnels"), coach: pageSoon("coach") };
+const LOADERS = { overview: pageOverview, growth: pageGrowth, levels: pageLevels, weekly: pageWeekly, invites: pageInvites, people: pagePeople, reliability: pageReliability, server: pageServer, engagement: pageSoon("engagement"), time: pageSoon("time"), features: pageFeatures, funnels: pageSoon("funnels"), coach: pageSoon("coach") };
 
 function istTime() { return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }).format(new Date()) + " IST"; }
 

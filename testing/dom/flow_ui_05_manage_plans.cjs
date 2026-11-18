@@ -40,7 +40,7 @@ const { boot, check, finish, sleep, login, API } = require("./lib.cjs");
   check("H2.3", "Copy link toasts 'Link copied.'", /Link copied/.test(t.$("toast").textContent), t.$("toast").textContent);
   t.click('[data-act="back"]'); await sleep(900);
   const card = t.qa("#people .card")[0];
-  check("H2.4", "people list shows the name as literal text (XSS safe) with relation and 'pending', Copy link and Revoke", t.qa("#people img, #people script").length === 0 && t.w.__n === undefined && t.w.__n2 === undefined && t.$("people").textContent.includes("&lt;img src=x onerror=window.__n=1&gt;") && /pending/.test(t.$("people").textContent) && !!t.q('[data-act="copy-invite"]'), t.$("people").textContent.slice(0, 140));
+  check("H2.4", "people list shows the name as literal text (XSS safe) with relation and 'pending', Copy link and Delete service", t.qa("#people img, #people script").length === 0 && t.w.__n === undefined && t.w.__n2 === undefined && t.$("people").textContent.includes("&lt;img src=x onerror=window.__n=1&gt;") && /pending/.test(t.$("people").textContent) && !!t.q('[data-act="copy-invite"]'), t.$("people").textContent.slice(0, 140));
   t.click('[data-act="copy-invite"]'); await sleep(200);
   check("H2.5", "list 'Copy link' also works", /Link copied/.test(t.$("toast").textContent));
   // open link in fresh browser profile (with a leftover email in storage, as when the manager shares a browser)
@@ -70,13 +70,15 @@ const { boot, check, finish, sleep, login, API } = require("./lib.cjs");
   check("H3.8", "same browser: avatar/email shown for the managed person is not the manager's", !/m1/.test(same.$("h-avatar").textContent === "E" ? "m1" : ""), "avatar letter=" + same.$("h-avatar").textContent + " (manager email's initial)");
   // manager view
   t.click('[data-name="people"]'); t.click('.icon-btn[data-name="people"]'); await sleep(1000);
-  check("H4.1", "active person shows View and Revoke", !!t.q('[data-act="view-person"]') && /active/.test(t.$("people").textContent), t.$("people").textContent.slice(0, 100));
+  check("H4.1", "active person shows View, Pause service and Delete service", !!t.q('[data-act="view-person"]') && /active/.test(t.$("people").textContent), t.$("people").textContent.slice(0, 100));
   t.click('[data-act="view-person"]'); await sleep(1200);
   check("H4.2", "view person: streak, today status and 'Last 30 days' (name escaped), Back works", /Streak:/.test(t.sheet()) && /Last 30 days/.test(t.sheet()) && t.qa("#sheet-content img, #sheet-content script").length === 0 && t.w.__n === undefined, t.sheet().slice(0, 160));
   t.click('[data-act="back"]'); await sleep(900);
   // revoke
-  confirms = 0; t.click('[data-act="revoke"]'); await sleep(1200);
-  check("H5.1", "Revoke asks for confirmation then shows 'revoked'", confirms === 1 && /revoked/.test(t.$("people").textContent), t.$("people").textContent.slice(0, 100));
+  t.click('[data-act="revoke"]'); await sleep(300);
+  const asked = /Delete service\?/.test(t.$("dialog-body").textContent);        // the app's own confirmation box (not the browser's)
+  t.click('[data-act="dlg-ok"]'); await sleep(1200);
+  check("H5.1", "Delete service asks for confirmation then shows 'revoked'", asked && /revoked/.test(t.$("people").textContent), t.$("people").textContent.slice(0, 100));
   const dead = await boot({ url: "http://localhost:5174/?invite=" + token, dev: "e2e-ui-managed-3" }); await sleep(2500);
   check("H5.2", "a revoked link stops working and tells the user in plain words", !dead.$("v-auth").classList.contains("hidden") && dead.$("auth-err").textContent.length > 0, dead.$("auth-err").textContent);
   check("H5.3", "UX: the message for a revoked link tells the person what to do next ('ask the person who invited you')", /ask|invited|new link/i.test(dead.$("auth-err").textContent), dead.$("auth-err").textContent);
@@ -85,7 +87,7 @@ const { boot, check, finish, sleep, login, API } = require("./lib.cjs");
   // revoked-managed session mid-use
   const ses = await fresh.api("GET", "/v1/gym/profile", undefined, mtok);
   check("H5.5", "after revoke the managed person's old session is cut (API 401/403)", ses.status === 401 || ses.status === 403, "profile status=" + ses.status);
-  t.click('[data-act="revoke"]'); await sleep(1000);
+  t.click('[data-act="revoke"]'); await sleep(300); t.click('[data-act="dlg-ok"]'); await sleep(1000);
   check("H5.6", "second tap (Remove) deletes the entry from the list", !/revoked/.test(t.$("people").textContent), t.$("people").textContent.slice(0, 80));
   check("Z.1", "no script errors", t.errors.length + fresh.errors.length + same.errors.length === 0, t.errors.concat(fresh.errors, same.errors).join("|"));
   finish();

@@ -35,7 +35,7 @@ async function boot(opts = {}) {
   if (opts.pre) opts.pre(w);
   w.addEventListener("error", (e) => errors.push(e.message));
   w.addEventListener("unhandledrejection", (e) => errors.push(String(e.reason)));
-  w.eval(js.replace(/^import\s.*$/m, ""));
+  w.eval(js.replace(/^import\s.*$/m, "").replace(/export\{[^}]*\};?\s*$/, ""));
   const $ = (id) => w.document.getElementById(id);
   const q = (sel) => w.document.querySelector(sel);
   const qa = (sel) => [...w.document.querySelectorAll(sel)];

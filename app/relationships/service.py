@@ -7,7 +7,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.platform.config import Config
-from app.platform.errors import Conflict, Forbidden, NotFound, ValidationError
+from app.platform.errors import Conflict, Forbidden, NotFound, ServicePaused, ValidationError
 from app.relationships.models import ManagedRelationship
 
 RELATION_TYPES = {"coach", "parent", "friend", "other"}
@@ -20,7 +20,7 @@ def managed_display_name(session: Session, user_id: str) -> str | None:
     return session.scalar(
         select(ManagedRelationship.name).where(
             ManagedRelationship.managed_user_id == user_id,
-            ManagedRelationship.status == "active",
+            ManagedRelationship.status.in_(("active", "paused")),
         ).limit(1)
     )
 
@@ -29,12 +29,36 @@ def is_managed_account(session: Session, user_id: str) -> bool:
     return session.scalar(
         select(ManagedRelationship.id).where(
             ManagedRelationship.managed_user_id == user_id,
-            ManagedRelationship.status == "active",
+            ManagedRelationship.status.in_(("active", "paused")),
         ).limit(1)
     ) is not None
 
 
-def create_invite(session: Session, manager_user_id: str, relation_type: str, name: str) -> dict:
+def is_service_paused(session: Session, user_id: str) -> bool:
+    return session.scalar(
+        select(ManagedRelationship.id).where(
+            ManagedRelationship.managed_user_id == user_id,
+            ManagedRelationship.status == "paused",
+        ).limit(1)
+    ) is not None
+
+
+def _check_profile(age, level, plan_code) -> None:
+    from app.gym.models import LEVELS, PLAN_CODES
+
+    if isinstance(age, bool) or not isinstance(age, int) or not 1 <= age <= 120:
+        raise ValidationError("Age must be a whole number between 1 and 120.")
+    if level not in LEVELS:
+        raise ValidationError(f"level must be one of {', '.join(LEVELS)}.")
+    if plan_code not in PLAN_CODES:
+        raise ValidationError(f"plan_code must be one of {', '.join(PLAN_CODES)}.")
+
+
+def create_invite(session: Session, manager_user_id: str, relation_type: str, name: str, profile: dict | None = None) -> dict:
+    """Creates the pending person. With `profile` ({age, level, plan_code}) the person and the plan choices are saved together:
+    a bad age, level or plan refuses the whole request and nothing is created."""
+    if profile is not None:
+        _check_profile(profile.get("age"), profile.get("level"), profile.get("plan_code"))
     if relation_type not in RELATION_TYPES:
         raise ValidationError(f"relation_type must be one of {sorted(RELATION_TYPES)}.")
     name = (name or "").strip()
@@ -50,6 +74,8 @@ def create_invite(session: Session, manager_user_id: str, relation_type: str, na
         manager_user_id=manager_user_id, relation_type=relation_type, name=name,
         status="pending", invite_token=secrets.token_urlsafe(32),
     )
+    if profile is not None:
+        row.pending_age, row.pending_level, row.pending_plan_code = profile["age"], profile["level"], profile["plan_code"]
     session.add(row)
     session.flush()
     return _out(row)
@@ -66,19 +92,12 @@ def list_my_relationships(session: Session, manager_user_id: str) -> list[dict]:
 
 def set_pending_profile(session: Session, manager_user_id: str, relationship_id: str, *,
                         age, level, plan_code) -> dict:
-    from app.gym.models import LEVELS, PLAN_CODES
-
     row = session.get(ManagedRelationship, relationship_id)
     if row is None or row.manager_user_id != manager_user_id:
         raise NotFound("No such managed relationship.")
     if row.status != "pending":
         raise Conflict("This invite has already been claimed.")
-    if isinstance(age, bool) or not isinstance(age, int) or not 1 <= age <= 120:
-        raise ValidationError("Age must be a whole number between 1 and 120.")
-    if level not in LEVELS:
-        raise ValidationError(f"level must be one of {', '.join(LEVELS)}.")
-    if plan_code not in PLAN_CODES:
-        raise ValidationError(f"plan_code must be one of {', '.join(PLAN_CODES)}.")
+    _check_profile(age, level, plan_code)
     row.pending_age, row.pending_level, row.pending_plan_code = age, level, plan_code
     session.flush()
     return {"age": age, "level": level, "plan_code": plan_code}
@@ -99,6 +118,8 @@ def open_invite(session: Session, cfg: Config, invite_token: str, device_id: str
         raise NotFound("Unknown invite link.")
     if row.status == "revoked":
         raise Forbidden("This link has been revoked by whoever created it.")
+    if row.status == "paused":
+        raise ServicePaused()
 
     if row.status == "pending":
         user = User(email=f"managed+{secrets.token_hex(12)}@managed.invalid",
@@ -124,6 +145,36 @@ def open_invite(session: Session, cfg: Config, invite_token: str, device_id: str
     raw_refresh, refresh_row = tk.issue_refresh_token(session, cfg, user.id, device_id)
     pair = tk.TokenPair(access, raw_refresh, access_exp, refresh_row.expires_at)
     return pair, user, row
+
+
+def _own_row_locked(session: Session, manager_user_id: str, relationship_id: str) -> ManagedRelationship:
+    row = session.scalar(select(ManagedRelationship).where(ManagedRelationship.id == relationship_id).with_for_update())
+    if row is None or row.manager_user_id != manager_user_id:
+        raise NotFound("No such managed relationship.")
+    return row
+
+
+def pause_service(session: Session, manager_user_id: str, relationship_id: str) -> dict:
+    """Pause service: the person's link and sign-in stop working (they see "Access paused") until the manager starts it again."""
+    row = _own_row_locked(session, manager_user_id, relationship_id)
+    if row.status == "paused":
+        return _out(row)                                   # a second tap changes nothing
+    if row.status != "active":
+        raise Conflict("Only a person who has opened their link can be paused.")
+    row.status = "paused"
+    session.flush()
+    return _out(row)
+
+
+def start_service(session: Session, manager_user_id: str, relationship_id: str) -> dict:
+    row = _own_row_locked(session, manager_user_id, relationship_id)
+    if row.status == "active":
+        return _out(row)
+    if row.status != "paused":
+        raise Conflict("Only a paused person can be started again.")
+    row.status = "active"
+    session.flush()
+    return _out(row)
 
 
 def revoke_relationship(session: Session, manager_user_id: str, relationship_id: str,

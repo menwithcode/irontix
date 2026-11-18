@@ -14,6 +14,13 @@ def _monday(offset_weeks=0):
     return service._week_start(service.today_ist()) + WEEK * offset_weeks
 
 
+def _join_on_monday(user_id):
+    """These tests use Monday-to-Sunday windows, so the person must have signed up on a Monday (windows start on the sign-up day)."""
+    with session_scope() as s:
+        m = _monday(-12)
+        s.get(GymProfile, user_id).onboarded_at = datetime(m.year, m.month, m.day, 6, tzinfo=timezone.utc)
+
+
 def _pick(**where):
     with session_scope() as s:
         stmt = select(GymExercise).where(GymExercise.start_weight_kg.is_not(None)).order_by(GymExercise.exercise_id)
@@ -113,6 +120,7 @@ def test_lifting_lighter_lowers_the_score(lifter):
 def test_six_day_plan_expects_two_sessions_so_one_perfect_session_only_holds(make_user):
     user = make_user(plan_code="ppl_6day")
     uid = user["user_id"]
+    _join_on_monday(uid)
     ex = _pick(load_type="barbell_total", level="medium", is_curated=True)
     wk = _monday(-3)
     e = _entry(uid, ex, wk)
@@ -129,6 +137,7 @@ def test_six_day_plan_expects_two_sessions_so_one_perfect_session_only_holds(mak
 
 def test_three_day_plan_needs_only_one_session(make_user):
     uid = make_user(plan_code="ppl_3day")["user_id"]
+    _join_on_monday(uid)
     ex = _pick(load_type="barbell_total", level="medium", is_curated=True)
     wk = _monday(-2)
     _entry(uid, ex, wk)
@@ -218,6 +227,7 @@ def test_logging_reports_this_weeks_progress(client, make_user):
 def test_plan_read_closes_finished_weeks_and_the_history_endpoint_lists_them(client, make_user):
     user = make_user()
     uid, h = user["user_id"], user["headers"]
+    _join_on_monday(uid)
     first = client.get("/v1/gym/plan", headers=h).get_json()["days"]["push"][0]
     ex = first["exercise"]["exercise_id"]
     base = _monday(-3)
@@ -282,7 +292,11 @@ def test_swapping_starts_a_fresh_unreviewed_exercise(client, make_user):
     e = client.get("/v1/gym/plan", headers=h).get_json()["days"]["push"][0]
     alt = client.get(f"/v1/gym/plan/{e['entry_id']}/alternatives?limit=1", headers=h).get_json()["items"][0]
     client.put(f"/v1/gym/plan/{e['entry_id']}/lock", json={"locked": True}, headers=h)
-    swapped = client.post(f"/v1/gym/plan/{e['entry_id']}/swap", json={"exercise_id": alt["exercise_id"]}, headers=h).get_json()
+    refused = client.post(f"/v1/gym/plan/{e['entry_id']}/swap", json={"exercise_id": alt["exercise_id"]}, headers=h)
+    assert refused.status_code == 409 and refused.get_json()["error"]["code"] == "exercise_locked"        # the person must confirm first
+    still = client.get("/v1/gym/plan", headers=h).get_json()["days"]["push"][0]
+    assert still["exercise"]["exercise_id"] == e["exercise"]["exercise_id"] and still["locked"] is True    # nothing changed
+    swapped = client.post(f"/v1/gym/plan/{e['entry_id']}/swap", json={"exercise_id": alt["exercise_id"], "confirm_unlock": True}, headers=h).get_json()
     assert swapped["locked"] is False and swapped["target_reps"] == 7
     assert client.get("/v1/gym/weekly", headers=h).get_json()["weeks"] == []
 
@@ -299,3 +313,47 @@ def test_a_stale_tab_cannot_skew_last_weeks_judgement(lifter, monkeypatch):
     with session_scope() as s:
         row = s.scalars(select(GymWeeklyReview).where(GymWeeklyReview.user_id == uid)).one()
     assert row.decision == "progress" and float(row.old_weight_kg) == 40.0 and row.new_target_reps == 9
+
+
+# ---------------------------------------------------------------- assisted exercises: the assistance is learned from what is logged
+def _assisted(make_user):
+    uid = make_user(plan_code="ppl_6day")["user_id"]
+    _join_on_monday(uid)
+    with session_scope() as s:
+        ex = s.scalars(select(GymExercise).where(GymExercise.name.ilike("%assist%"), GymExercise.start_weight_kg.is_(None))
+                       .order_by(GymExercise.exercise_id)).first().exercise_id
+    return uid, ex
+
+
+def test_an_assisted_exercise_at_the_top_of_the_range_lowers_the_assistance_it_learned(make_user):
+    uid, ex = _assisted(make_user)
+    wk = _monday(-3)
+    e = _entry(uid, ex, wk, weight=None, target=13)
+    _log(uid, ex, wk, [(13, 30)] * 3)                                   # 13 reps with 30 kg of help
+    _log(uid, ex, wk + timedelta(days=3), [(13, 30)] * 3)
+    row = _close(uid, wk)[0]
+    assert row["decision"] == "progress" and row["old_weight_kg"] == 30.0 and row["new_weight_kg"] == 25.0
+    assert _state(e)[:2] == (7, 25.0)                                   # less help, reps reset: the message is true
+
+
+def test_an_assisted_exercise_with_no_assistance_logged_holds_with_a_clear_message(make_user):
+    uid, ex = _assisted(make_user)
+    wk = _monday(-3)
+    e = _entry(uid, ex, wk, weight=None, target=13)
+    with session_scope() as s:
+        for i in range(3):
+            for d in (0, 3):
+                s.add(GymSetLog(user_id=uid, exercise_id=ex, logged_on=wk + timedelta(days=d), set_number=i + 1, reps=13, weight_kg=None))
+    row = _close(uid, wk)[0]
+    assert row["decision"] == "hold" and "Log the assistance" in row["reason"]
+    assert _state(e)[0] == 13                                           # the reps are not reset
+
+
+def test_a_learned_assistance_is_shown_in_the_plan_even_before_the_top(make_user, client):
+    uid, ex = _assisted(make_user)
+    wk = _monday(-3)
+    e = _entry(uid, ex, wk, weight=None, target=8)
+    _log(uid, ex, wk, [(8, 25)] * 3)
+    _log(uid, ex, wk + timedelta(days=3), [(8, 25)] * 3)
+    _close(uid, wk)
+    assert _state(e)[1] == 25.0

@@ -10,7 +10,7 @@ from flask_cors import CORS
 from app.platform import redis_clients as rc
 from app.platform.config import load_config
 from app.platform.db import init_engine
-from app.platform.converters import UuidStrConverter
+from app.platform.converters import DbIntConverter, UuidStrConverter
 from app.platform.errors import register_error_handlers
 
 
@@ -19,6 +19,7 @@ def create_app() -> Flask:
 
     app = Flask(__name__)
     app.url_map.converters["uid"] = UuidStrConverter
+    app.url_map.converters["int"] = DbIntConverter
     app.config["APP_CONFIG"] = cfg
     app.config["SECRET_KEY"] = cfg.secret_key
     app.config["MAX_CONTENT_LENGTH"] = 1 * 1024 * 1024
@@ -45,6 +46,35 @@ def create_app() -> Flask:
     def _assign_request_id():
         g.request_id = request.headers.get("X-Request-Id") or f"req-{uuid.uuid4().hex[:12]}"
 
+    @app.before_request
+    def _refuse_null_characters():
+        """PostgreSQL cannot store a NUL character in text, so one in the address, the query or the JSON body would end
+        in a 500. Refuse it up front with a normal 422 (refused, not cleaned: stripping could change which value matches)."""
+        from app.platform.errors import ValidationError
+        bad = "\x00" in request.path or any("\x00" in k or "\x00" in v for k, v in request.args.items(multi=True))
+        if not bad and request.content_length:
+            raw = request.get_data(cache=True)
+            if b"\x00" in raw or b"\u0000" in raw.lower():           # cheap test first; only then parse
+                try:
+                    data = request.get_json(silent=True)
+                except RecursionError:
+                    data = None
+                stack = [data]
+                while stack and not bad:
+                    x = stack.pop()
+                    if isinstance(x, str):
+                        bad = "\x00" in x
+                    elif isinstance(x, dict):
+                        for k, v in x.items():
+                            if isinstance(k, str) and "\x00" in k:
+                                bad = True
+                                break
+                            stack.append(v)
+                    elif isinstance(x, list):
+                        stack.extend(x)
+        if bad:
+            raise ValidationError("Text can't contain a null character.")
+
     @app.after_request
     def _echo_request_id(response):
         response.headers["X-Request-Id"] = getattr(g, "request_id", "")
@@ -65,6 +95,7 @@ def create_app() -> Flask:
 
     if cfg.service_role in ("all", "web"):
         from app.auth.routes import account_bp, bp as auth_bp
+        from app.activity.routes import bp as activity_bp
         from app.admin.routes import bp as admin_bp
         from app.gym.routes import bp as gym_bp
         from app.relationships.routes import bp as relationships_bp
@@ -72,6 +103,7 @@ def create_app() -> Flask:
         app.register_blueprint(account_bp)
         app.register_blueprint(gym_bp)
         app.register_blueprint(admin_bp)
+        app.register_blueprint(activity_bp)
         app.register_blueprint(relationships_bp)
     if cfg.service_role in ("all", "chat"):
         from app.chat.routes import bp as chat_bp
@@ -121,6 +153,7 @@ def create_app() -> Flask:
             "minimum_supported_version": os.environ.get("MIN_APP_VERSION", "1.0.0"),
             "soft_update_version": os.environ.get("SOFT_UPDATE_VERSION", "1.0.0"),
             "google_client_id": app.config["APP_CONFIG"].google_client_id,
+            "gps_enabled": app.config["APP_CONFIG"].gps_enabled,
         })
 
     return app

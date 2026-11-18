@@ -20,7 +20,7 @@ const check = (name, ok, extra) => { results.push(ok); console.log((ok ? "PASS "
   const errors = [];
   w.addEventListener("error", (e) => errors.push(e.message));
   w.addEventListener("unhandledrejection", (e) => errors.push(String(e.reason)));
-  w.eval(js.replace(/^import\s.*$/m, ""));
+  w.eval(js.replace(/^import\s.*$/m, "").replace(/export\{[^}]*\};?\s*$/, ""));
   const $ = (id) => w.document.getElementById(id);
   const q = (sel) => w.document.querySelector(sel);
   const qa = (sel) => [...w.document.querySelectorAll(sel)];
@@ -112,7 +112,7 @@ const check = (name, ok, extra) => { results.push(ok); console.log((ok ? "PASS "
   check("chat replies", /coming soon/i.test($("thread").textContent));
   click("#h-avatar"); await sleep(400);
   const st = sheet();
-  check("settings is a menu of buttons", qa("#sheet-content .mrow").length === 8 && /Edit profile/.test(st) && /Progress analysis/.test(st) && /Personal records/.test(st) && /Activity log/.test(st) && /Sign out/.test(st) && /Delete my account/.test(st), String(qa("#sheet-content .mrow").length));
+  check("settings is a menu of buttons", qa("#sheet-content .mrow").length === 10 && /Edit profile/.test(st) && /Progress analysis/.test(st) && /Personal records/.test(st) && /Activity log/.test(st) && /Sign out/.test(st) && /Delete my account/.test(st), String(qa("#sheet-content .mrow").length));
   check("settings shows the profile summary", /Little Experienced/.test(st) && /Age 27/.test(st));
   check("settings no longer dumps the analysis inline", !q("#analysis"));
 
@@ -120,7 +120,7 @@ const check = (name, ok, extra) => { results.push(ok); console.log((ok ? "PASS "
   check("analysis popup shows summary cards and all 15 exercises", /Progress analysis/.test(sheet()) && /Strength/.test(sheet()) && /Consistency/.test(sheet()) && /Volume/.test(sheet()) && qa("#analysis .arow").length === 15 && qa("#analysis .arow .tr").length === 15, String(qa("#analysis .arow").length));
   check("analysis popup has a back button", !$("sheet-back").classList.contains("hidden"));
   click('[data-act="back"]'); await sleep(300);
-  check("back returns to the settings menu", qa("#sheet-content .mrow").length === 8);
+  check("back returns to the settings menu", qa("#sheet-content .mrow").length === 10);
 
   click('[data-act="menu-records"]'); await sleep(1500);
   check("records popup lists personal records", /Personal records/.test(sheet()) && qa("#rec-list .card.row").length >= 1, sheet().slice(0, 120));

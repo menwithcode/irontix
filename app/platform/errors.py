@@ -36,6 +36,15 @@ class Forbidden(ApiError):
     status, code = 403, "forbidden"
 
 
+class ServicePaused(ApiError):
+    """The person who manages this account has paused the service (the screens show a pause message, not a sign-out)."""
+    status, code = 403, "service_paused"
+    MESSAGE = "Access paused. Ask your link manager."
+
+    def __init__(self, message: str | None = None):
+        super().__init__(message or self.MESSAGE)
+
+
 class NotFound(ApiError):
     status, code = 404, "not_found"
 

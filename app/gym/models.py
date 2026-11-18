@@ -4,9 +4,9 @@ from datetime import date, datetime
 
 from sqlalchemy import (
     Boolean, CheckConstraint, Date, DateTime, ForeignKey, Index, Integer, Numeric, String, Text,
-    UniqueConstraint, func,
+    UniqueConstraint, func, text,
 )
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.platform.db import Base
@@ -183,6 +183,8 @@ class GymPause(Base):
     start_on: Mapped[date] = mapped_column(Date, nullable=False)
     end_on: Mapped[date | None] = mapped_column(Date)
     reason: Mapped[str] = mapped_column(String(16), nullable=False)
+    # a personal break started by someone who trained 2 of the last 4 weeks: its first days can protect the streak
+    eligible: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
 
     __table_args__ = (
         CheckConstraint("reason IN ('injured','sick','travelling','busy','other')", name="gpz_reason_known"),
@@ -228,3 +230,92 @@ class GymRecoveryWeek(Base):
         DateTime(timezone=True), server_default=func.now(), nullable=False)
 
     __table_args__ = (UniqueConstraint("user_id", "week_start", name="uq_grw_user_week"),)
+
+
+class GymRestCredit(Base):
+    """One credit, earned by training on a planned rest day. `used_for` is the training day it now covers."""
+    __tablename__ = "gym_rest_credits"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    earned_on: Mapped[date] = mapped_column(Date, nullable=False)
+    earned_by: Mapped[str] = mapped_column(String(8), nullable=False)
+    used_for: Mapped[date | None] = mapped_column(Date)
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False)
+    __table_args__ = (
+        UniqueConstraint("user_id", "earned_on", name="uq_grc_user_earned"),
+        CheckConstraint("earned_by IN ('lift','run','cycle')", name="grc_earned_by_known"),
+        Index("uq_grc_user_used", "user_id", "used_for", unique=True, postgresql_where=text("used_for IS NOT NULL")),
+    )
+
+
+class GymSetTarget(Base):
+    """The target for one set of one plan exercise (set 1, 2 or 3): its own reps and its own weight."""
+    __tablename__ = "gym_set_targets"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    entry_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("gym_plan_entries.id", ondelete="CASCADE"), nullable=False)
+    set_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    target_reps: Mapped[int] = mapped_column(Integer, nullable=False)
+    target_weight_kg: Mapped[float] = mapped_column(Numeric(6, 2), nullable=False)
+    target_strength: Mapped[float | None] = mapped_column(Numeric(8, 3))      # the exact target; reps and weight are its rounded form
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+    __table_args__ = (
+        UniqueConstraint("entry_id", "set_number", name="uq_gst_entry_set"),
+        CheckConstraint("set_number BETWEEN 1 AND 3", name="gst_set_number_known"),
+        CheckConstraint("target_reps BETWEEN 8 AND 13", name="gst_reps_range"),
+        CheckConstraint("target_weight_kg > 0", name="gst_weight_positive"),
+    )
+
+
+class GymExerciseLevel(Base):
+    """The level a person has reached on one exercise (0 Beginner, 1 Intermediate, 2 Pro, 3 Elite)."""
+    __tablename__ = "gym_exercise_levels"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    exercise_id: Mapped[str] = mapped_column(
+        String(8), ForeignKey("gym_exercises.exercise_id"), nullable=False)
+    level_idx: Mapped[int] = mapped_column(Integer, nullable=False)
+    weeks_below: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    up_action: Mapped[str | None] = mapped_column(String(8))              # 'kept' or 'replaced': what was chosen at the last level-up
+    replaced_from_exercise_id: Mapped[str | None] = mapped_column(String(8))
+    replaced_targets: Mapped[list | None] = mapped_column(JSONB)          # the old exercise's three targets, to bring back on a drop
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+    __table_args__ = (
+        UniqueConstraint("user_id", "exercise_id", name="uq_gel_user_exercise"),
+        CheckConstraint("level_idx BETWEEN 0 AND 3", name="gel_level_known"),
+        CheckConstraint("up_action IS NULL OR up_action IN ('kept','replaced')", name="gel_action_known"),
+    )
+
+
+class GymLevelPrompt(Base):
+    """A choice the person must make: replace or keep an exercise that levelled up, or add more exercises."""
+    __tablename__ = "gym_level_prompts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    kind: Mapped[str] = mapped_column(String(10), nullable=False)          # 'level_up' or 'add_more'
+    exercise_id: Mapped[str | None] = mapped_column(String(8))
+    day_category: Mapped[str | None] = mapped_column(String(8))
+    from_level: Mapped[int] = mapped_column(Integer, nullable=False)
+    to_level: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False)
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    choice: Mapped[str | None] = mapped_column(String(10))                 # keep, replace, add, skip
+    chosen_exercise_id: Mapped[str | None] = mapped_column(String(8))
+    __table_args__ = (
+        CheckConstraint("kind IN ('level_up','add_more')", name="glp_kind_known"),
+        Index("ix_glp_user_open", "user_id", "resolved_at"),
+        Index("uq_glp_one_open_level_up", "user_id", "exercise_id", unique=True,
+              postgresql_where=text("kind = 'level_up' AND resolved_at IS NULL")),
+    )

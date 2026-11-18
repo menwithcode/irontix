@@ -58,7 +58,7 @@ async function open(tok) {
   check("Growth shows how many people were invited by link", /Invited by link/.test($("view").textContent));
   check("Growth splits the average by how people joined", /By how they joined|Not enough training history/.test($("view").textContent));
   click('.nav-item[data-page="features"]'); await sleep(900);
-  check("Features mentions GPS is not built yet", /GPS/.test($("view").textContent));
+  check("Features shows the GPS block", /GPS/.test($("view").textContent));
   click('.nav-item[data-page="server"]'); await sleep(4500);
   check("Server load shows a verdict", /Healthy|Getting busy|Upgrade recommended/.test($("view").textContent), $("view").textContent.slice(0, 120));
   check("Server load shows CPU, memory, swap, disk and database gauges", ["CPU", "Memory", "Swap", "Disk", "Database connections"].every((n) => $("view").textContent.includes(n)));

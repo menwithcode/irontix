@@ -1,6 +1,8 @@
 # Testing folder
 
 - `tools/e2e_login.py` local-only login helper: `python testing/tools/e2e_login.py <email>` prints tokens as JSON. It refuses to run when `FLASK_ENV=production`.
+- `tools/seed_weeks.py <email> [ppl_3day|ppl_6day] [weeks]` an account that already trained for several weeks, with the weekly update run on each week (mixed performance). `tools/make_set_target_user.py`, `make_credit_user.py` and `make_level_prompt_user.py` make accounts with different targets per set, rest-day credits, and open level-up or "add more" choices.
+- `tools/show_errors.py [minutes]` prints the server errors recorded in `app_issues` since N minutes ago (read-only). Use it after a manual or browser test: "no errors" is the expected answer.
 - `tools/simulate_weekly.py` an 8-week weekly-upgrade simulation (patches "today" in-process; uses temporary users and deletes them).
 - `tools/weekly_oracle_test.py` an independent re-implementation of the weekly rules, compared against the app.
 - `dom/*.cjs` DOM-harness flow tests (jsdom, not a real browser). They need `jsdom` and a built copy of the frontend.
@@ -18,3 +20,5 @@ node <harness>/flow_name.cjs
 ```
 
 The scripts expect `TOK` as JSON with `at`, `rt` and `dev`. A brand-new account lands on onboarding, which several flows expect. jsdom is not a browser, so these flows cannot check layout, colour, scrolling or touch behaviour.
+
+- `dom/flow_two_tabs.cjs` needs the test backend started with `REFRESH_GRACE_SECONDS=1` (so "after the grace period" takes 2 seconds). `dom/flow_service_pause.cjs` covers Pause/Start/Delete service, the all-or-nothing invite form, the invite-link guard, the tour end, Library "No matches" and "End break and start workout".

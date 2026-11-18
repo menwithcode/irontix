@@ -19,7 +19,7 @@ const check = (name, ok, extra) => { results.push(ok); console.log((ok ? "PASS "
   const errors = [];
   w.addEventListener("error", (e) => errors.push(e.message));
   w.addEventListener("unhandledrejection", (e) => errors.push(String(e.reason)));
-  w.eval(js.replace(/^import\s.*$/m, ""));
+  w.eval(js.replace(/^import\s.*$/m, "").replace(/export\{[^}]*\};?\s*$/, ""));
   const $ = (id) => w.document.getElementById(id);
   const q = (sel) => w.document.querySelector(sel);
   const qa = (sel) => [...w.document.querySelectorAll(sel)];
@@ -49,8 +49,7 @@ const check = (name, ok, extra) => { results.push(ok); console.log((ok ? "PASS "
   check("What to do today reopens the workout where you left off", !$("player").classList.contains("hidden") && /Exercise 2 of/.test($("pl-counter").textContent), $("pl-counter").textContent);
   click('[data-act="pl-close"]'); await sleep(400);
   click('#chips [data-act="today"]'); await sleep(500);
-  check("the Today's plan chip does the same", !$("player").classList.contains("hidden"));
-  click('[data-act="pl-close"]'); await sleep(400);
+  check("the Today's plan chip opens the exercise list, not the player", $("player").classList.contains("hidden") && /Continue workout/.test(sheet()), sheet().slice(0, 100));
   const b = w.document.createElement("button"); b.dataset.act = "panel"; b.dataset.name = "today"; w.document.body.appendChild(b); b.click();
   await sleep(300);
   check("it has a Continue workout button and the progress line", /Continue workout/.test(sheet()) && new RegExp("1 of " + total + " exercises done").test(sheet()), sheet().slice(0, 200));

@@ -12,7 +12,7 @@ const jres = (o) => new Response(JSON.stringify(o), { status: 200, headers: { "C
   check("I1.1", "Recovery day chip shows on a fresh day", /Recovery day/.test(t.$("chips").textContent), t.$("chips").textContent);
   t.click('#chips [data-act="recovery"]'); await sleep(900);
   const items = t.qa(".rc").length;
-  check("I1.2", "recovery sheet lists optional stretches with GIFs and Back", items >= 6 && !t.$("sheet-back").classList.contains("hidden") && t.qa("#sheet-content label.ex img").length === items, "items=" + items + " imgs=" + t.qa("#sheet-content label.ex img").length);
+  check("I1.2", "recovery sheet lists optional stretches (text only, no picture boxes) and Back", items >= 6 && !t.$("sheet-back").classList.contains("hidden") && t.qa("#sheet-content label.ex img, #sheet-content label.ex .thumb").length === 0, "items=" + items + " pictures=" + t.qa("#sheet-content label.ex img, #sheet-content label.ex .thumb").length);
   console.log("INFO recovery list is one flat list of", items, "stretches (no grouping or search)");
   check("I1.3", "A11Y: recovery checkboxes are inside labels (name is the exercise name) but checkbox is a 12px-padded default control", t.qa("#sheet-content label.ex input.rc").length === items);
   t.qa(".rc").slice(0, 6).forEach((c) => { c.checked = true; });

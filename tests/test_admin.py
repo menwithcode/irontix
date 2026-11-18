@@ -11,7 +11,7 @@ from app.admin.service import mask_email, summarise_growth
 from app.auth.models import User
 from app.platform.db import session_scope
 
-ROUTES = ("/me", "/overview", "/timeseries", "/progress", "/server", "/levels", "/weekly-engine", "/invites", "/users", "/errors", "/health")
+ROUTES = ("/me", "/overview", "/timeseries", "/progress", "/server", "/levels", "/weekly-engine", "/invites", "/users", "/errors", "/gps", "/health")
 
 
 def test_mask_email():

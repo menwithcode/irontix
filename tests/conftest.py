@@ -13,6 +13,8 @@ def _load_env():
     os.environ.setdefault("FLASK_ENV", "development")
     os.environ.setdefault("DATABASE_URL", env.get("DATABASE_URL") or "postgresql+psycopg://postgres:postgres@localhost:5432/gym_app")
     os.environ.setdefault("BREACH_CHECK_ENABLED", "false")
+    os.environ.setdefault("GPS_ENABLED", "true")
+    os.environ.setdefault("TRUSTED_PROXY_COUNT", "1")        # the tests pretend one proxy in front, so each test user has its own forwarded address
     os.environ["OPENROUTER_API_KEY"] = env.get("OPENROUTER_API_KEY", "")
 
 
@@ -64,6 +66,20 @@ def make_user(client):
         return {"headers": auth_headers, "user_id": body["user_id"]}
 
     return _make
+
+
+@pytest.fixture
+def advance_day(monkeypatch):
+    """Call it to move "today" one day forward. A second save of the same exercise on the same day is an edit of the
+    first, so tests that need several separate sessions save each one on its own day."""
+    from datetime import timedelta
+    from app.gym import service
+    real, state = service.today_ist, {"n": 0}
+
+    def step():
+        state["n"] += 1
+        monkeypatch.setattr(service, "today_ist", lambda: real() + timedelta(days=state["n"]))
+    return step
 
 
 @pytest.fixture

@@ -19,7 +19,7 @@ const check = (name, ok, extra) => { results.push(ok); console.log((ok ? "PASS "
   const errors = [];
   w.addEventListener("error", (e) => errors.push(e.message));
   w.addEventListener("unhandledrejection", (e) => errors.push(String(e.reason)));
-  w.eval(js.replace(/^import\s.*$/m, ""));
+  w.eval(js.replace(/^import\s.*$/m, "").replace(/export\{[^}]*\};?\s*$/, ""));
   const $ = (id) => w.document.getElementById(id);
   const q = (sel) => w.document.querySelector(sel);
   const qa = (sel) => [...w.document.querySelectorAll(sel)];
@@ -50,7 +50,7 @@ const check = (name, ok, extra) => { results.push(ok); console.log((ok ? "PASS "
   click('[data-act="lock-toggle"]'); await sleep(800);
   check("keep fixed locks the exercise", /Fixed/.test($("pl-body").textContent));
   click('[data-act="lock-toggle"]'); await sleep(800);
-  check("tapping again lets it adapt", /Keep this exercise fixed/.test($("pl-body").textContent));
+  check("tapping again lets it adapt", /Keep fixed/.test(q(".pl-tools").textContent));
   click('[data-act="pl-close"]'); await sleep(200);
 
   check("chips offer Take a break", /Take a break/.test($("chips").textContent));

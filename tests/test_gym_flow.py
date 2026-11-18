@@ -187,15 +187,17 @@ def test_water_tracking(client, make_user):
         assert client.put("/v1/gym/water", json={"glasses": bad}, headers=h).status_code == 422
 
 
-def test_personal_records_and_new_record_message(client, make_user):
+def test_personal_records_and_new_record_message(client, make_user, advance_day):
     user = make_user()
     h = user["headers"]
     first = client.get("/v1/gym/plan", headers=h).get_json()["days"]["push"][0]
     url = f"/v1/gym/plan/{first['entry_id']}/log"
     one = client.post(url, json={"sets": [{"reps": 8, "weight_kg": 20}], "confirmed": True}, headers=h).get_json()
     assert one["new_record"] is None
+    advance_day()
     two = client.post(url, json={"sets": [{"reps": 8, "weight_kg": 30}], "confirmed": True}, headers=h).get_json()
     assert two["new_record"] and two["new_record"]["weight_kg"] == 30
+    advance_day()
     lighter = client.post(url, json={"sets": [{"reps": 8, "weight_kg": 10}], "confirmed": True}, headers=h).get_json()
     assert lighter["new_record"] is None
     dash = client.get("/v1/gym/dashboard", headers=h).get_json()
@@ -211,7 +213,8 @@ def test_dashboard_has_streak_heatmap_records_water_and_days(client, make_user):
     d = client.get("/v1/gym/dashboard", headers=h).get_json()
     assert set(d) == {"streak", "days_using_app", "heatmap", "personal_records", "water"}
     assert d["days_using_app"] == 1 and set(d["streak"]) >= {"current", "best", "type", "unit"}
-    assert len(d["heatmap"]) == 140 and d["heatmap"][-1]["sets"] == 3 and d["heatmap"][0]["sets"] == 0
+    assert len(d["heatmap"]) == 140 and d["heatmap"][0]["sets"] == 3 and d["heatmap"][0]["date"] == service.today_ist().isoformat()
+    assert all(c["future"] for c in d["heatmap"][1:]) and not d["heatmap"][0]["future"]
     assert d["personal_records"] and d["water"]["target"] == 8
 
 
@@ -399,3 +402,21 @@ def _pick_added_weight():
     from app.gym.models import GymExercise
     with session_scope() as s:
         return s.scalars(select(GymExercise).where(GymExercise.load_type == "bodyweight_added", GymExercise.category == "push", ~GymExercise.name.like("Assisted%")).order_by(GymExercise.exercise_id)).first().exercise_id
+
+
+def test_heatmap_starts_on_the_sign_up_day_and_slides_after_140_days(client, make_user):
+    user = make_user()
+    uid = user["user_id"]
+    ids = _plan_ids(client, user)
+    today = date(2026, 11, 15)
+    _set_onboarded(uid, datetime(2026, 11, 10, 6, tzinfo=timezone.utc))               # signed up five days ago
+    _log_day(uid, date(2026, 11, 12), ids["push"][0])                                  # first training on the third day
+    with session_scope() as s:
+        h = service.heatmap(s, uid, on=today)
+    assert len(h) == 140 and h[0]["date"] == "2026-11-10" and h[0]["sets"] == 0         # block 1 is the sign-up day
+    assert h[2]["date"] == "2026-11-12" and h[2]["sets"] > 0                            # block 3 is the day it was logged
+    assert [c["future"] for c in h[:7]] == [False] * 6 + [True]                         # 10th..15th are past, the 16th is still to come
+    _set_onboarded(uid, datetime(2025, 1, 1, 6, tzinfo=timezone.utc))                  # an old account: a sliding window ending today
+    with session_scope() as s:
+        old = service.heatmap(s, uid, on=today)
+    assert old[0]["date"] == "2026-06-29" and old[-1]["date"] == "2026-11-15" and not any(c["future"] for c in old)

@@ -1,9 +1,9 @@
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 from sqlalchemy import func, select
 
 from app.gym import service
-from app.gym.models import GymExercise, GymPlanEntry, GymSetLog
+from app.gym.models import GymExercise, GymPlanEntry, GymProfile, GymSetLog
 from app.platform.db import session_scope
 
 WEEK = timedelta(days=7)
@@ -18,6 +18,9 @@ def _entry(uid, weight=45.0, target=8, review_from=None):
                          target_reps=target, working_weight_kg=weight, added_week=wk - WEEK, last_review_week=wk)
         s.add(e)
         s.flush()
+        prof = s.get(GymProfile, uid) or GymProfile(user_id=uid, level="easy", plan_code="ppl_3day")
+        prof.onboarded_at = datetime(wk.year, wk.month, wk.day, 6, tzinfo=timezone.utc)     # windows start on the sign-up day: a Monday here
+        s.add(prof)
         return e.id, ex.exercise_id
 
 
@@ -52,20 +55,22 @@ def test_a_much_heavier_weight_asks_first_then_saves_as_a_possible_record(client
 def test_a_much_lighter_weight_is_a_quiet_light_day(client, make_user):
     user = make_user(onboard=False)
     uid, h = user["user_id"], user["headers"]
+    assert client.put("/v1/gym/profile", json={"plan_code": "ppl_6day"}, headers=h).status_code == 200     # the 6-day plan has a recovery day
     eid, ex = _entry(uid, weight=45.0)
     r = _post(client, h, eid, [{"reps": 12, "weight_kg": 10}] * 3)
     assert r["status"] == "confirm_weights" and r["outliers"][0]["kind"] == "light" and _count(uid, ex) == 0
     r = _post(client, h, eid, [{"reps": 12, "weight_kg": 10}] * 3, confirmed=True)
-    assert r["status"] == "saved" and r["progression"]["type"] == "light" and "light day" in r["progression"]["message"] and r["new_record"] is None
+    assert r["status"] == "saved" and r["progression"]["type"] == "light" and "recovery day" in r["progression"]["message"] and r["new_record"] is None
     with session_scope() as s:                                                   # the plan did not follow the light day
         assert float(s.get(GymPlanEntry, eid).working_weight_kg) == 45.0
     assert _count(uid, ex, "light") == 3
 
 
-def test_flagged_sets_never_count_for_the_weekly_plan(client, make_user):
+def test_flagged_sets_never_count_for_the_weekly_plan(client, make_user, monkeypatch):
     user = make_user(onboard=False)
     uid, h = user["user_id"], user["headers"]
     wk = service._week_start(service.today_ist())
+    monkeypatch.setattr(service, "today_ist", lambda: wk)           # a Monday, a training day: logging on a rest day would earn a credit and delay the review
     eid, ex = _entry(uid, weight=45.0, review_from=wk)
     _post(client, h, eid, [{"reps": 8, "weight_kg": 90}] * 3, confirmed=True)     # a record attempt, no normal sessions
     with session_scope() as s:
@@ -73,10 +78,11 @@ def test_flagged_sets_never_count_for_the_weekly_plan(client, make_user):
     assert rows[0]["decision"] == "empty_hold" and rows[0]["sessions_done"] == 0
 
 
-def test_a_mixed_session_is_judged_on_the_normal_sets_only(client, make_user):
+def test_a_mixed_session_is_judged_on_the_normal_sets_only(client, make_user, monkeypatch):
     user = make_user(onboard=False)
     uid, h = user["user_id"], user["headers"]
     wk = service._week_start(service.today_ist())
+    monkeypatch.setattr(service, "today_ist", lambda: wk)           # a Monday, a training day: logging on a rest day would earn a credit and delay the review
     eid, ex = _entry(uid, weight=45.0, review_from=wk)
     sets = [{"reps": 8, "weight_kg": 45}, {"reps": 8, "weight_kg": 45}, {"reps": 8, "weight_kg": 10}]
     r = _post(client, h, eid, sets)
@@ -94,17 +100,21 @@ def test_a_second_session_in_a_row_at_the_new_level_is_the_new_normal(client, ma
     start = date(2026, 11, 10)
     monkeypatch.setattr(service, "today_ist", lambda: start)
     assert _post(client, h, eid, [{"reps": 8, "weight_kg": 20}] * 3)["status"] == "confirm_weights"
-    _post(client, h, eid, [{"reps": 8, "weight_kg": 20}] * 3, confirmed=True)
+    first = _post(client, h, eid, [{"reps": 8, "weight_kg": 20}] * 3, confirmed=True)
+    assert first["progression"]["type"] == "adapt" and first["progression"]["next_weight_kg"] == 20.0     # no recovery left on the 3-day plan: it counts, the plan follows
     monkeypatch.setattr(service, "today_ist", lambda: start + timedelta(days=2))
     r = _post(client, h, eid, [{"reps": 8, "weight_kg": 20}] * 3)                  # no question the second time
-    assert r["status"] == "saved" and r["progression"]["type"] == "adapt" and r["progression"]["next_weight_kg"] == 20.0
+    assert r["status"] == "saved"
+    with session_scope() as s:
+        assert float(s.get(GymPlanEntry, eid).working_weight_kg) == 20.0
 
 
-def test_the_average_comes_from_recent_normal_sets_not_the_plan_weight(client, make_user):
+def test_the_average_comes_from_recent_normal_sets_not_the_plan_weight(client, make_user, advance_day):
     user = make_user(onboard=False)
     uid, h = user["user_id"], user["headers"]
     eid, ex = _entry(uid, weight=45.0)
     _post(client, h, eid, [{"reps": 8, "weight_kg": 60}] * 3)                      # 60 is only +15 (not +22.5): normal
+    advance_day()
     r = _post(client, h, eid, [{"reps": 8, "weight_kg": 130}] * 3)                 # heavy against an average of 60, not 45
     assert r["status"] == "confirm_weights" and r["average_kg"] == 60.0
 

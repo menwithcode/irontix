@@ -201,7 +201,7 @@ Every event carries `session_id`, `app_version`, `platform`. `props` are tiny an
 | People | `people_open`, `invite_create (relation)`, `invite_open`, `invite_accept` | managed plans |
 | Settings | `settings_open`, `profile_save`, `account_delete_start`, `account_delete_confirm` | feature use, churn |
 | Coach | `chat_open`, `chat_message (length)`, `chat_chip_tap` | **how many want the coach** |
-| GPS (when built) | `gps_start`, `gps_stop`, `gps_denied` | how many people use GPS |
+| GPS | built: counts come straight from `gps_activities` (`GET /v1/admin/gps`); `gps_denied` would need the tracker | how many people use GPS |
 | Quality | `client_error (fingerprint, screen)`, `api_failure (endpoint, status)` | crashes |
 
 Coach messages store their **length only**, not the text. If you later want the text to learn what people ask for, add it as a separate, clearly worded opt-in, and say so in the privacy page.

@@ -41,8 +41,11 @@ def create_invite():
     name = d.get("name")
     if not isinstance(name, str):
         raise ValidationError("name is required.")
+    profile = None
+    if any(k in d for k in ("age", "level", "plan_code")):          # the person and the plan choices are saved together (all or nothing)
+        profile = {"age": d.get("age"), "level": d.get("level"), "plan_code": d.get("plan_code")}
     with session_scope() as s:
-        return jsonify(service.create_invite(s, g.user_id, relation_type, name)), 201
+        return jsonify(service.create_invite(s, g.user_id, relation_type, name, profile)), 201
 
 
 @bp.get("")
@@ -94,6 +97,20 @@ def revoke(relationship_id: str):
         except Exception:
             log.exception("could not end live access tokens for managed account %s", to_sign_out)
     return jsonify({"status": "revoked", "signed_out": signed_out})
+
+
+@bp.post("/<uid:relationship_id>/pause")
+@require_auth
+def pause_service(relationship_id: str):
+    with session_scope() as s:
+        return jsonify(service.pause_service(s, g.user_id, relationship_id))
+
+
+@bp.post("/<uid:relationship_id>/start")
+@require_auth
+def start_service(relationship_id: str):
+    with session_scope() as s:
+        return jsonify(service.start_service(s, g.user_id, relationship_id))
 
 
 @bp.get("/<uid:relationship_id>/activity")

@@ -19,7 +19,7 @@ const check = (name, ok, extra) => { results.push(ok); console.log((ok ? "PASS "
   const errors = [];
   w.addEventListener("error", (e) => errors.push(e.message));
   w.addEventListener("unhandledrejection", (e) => errors.push(String(e.reason)));
-  w.eval(js.replace(/^import\s.*$/m, ""));
+  w.eval(js.replace(/^import\s.*$/m, "").replace(/export\{[^}]*\};?\s*$/, ""));
   const $ = (id) => w.document.getElementById(id);
   const q = (sel) => w.document.querySelector(sel);
   const qa = (sel) => [...w.document.querySelectorAll(sel)];
@@ -56,7 +56,7 @@ const check = (name, ok, extra) => { results.push(ok); console.log((ok ? "PASS "
   w.fetch = (u, o) => {
     const url = String(u);
     if (url.includes("/v1/auth/refresh")) { refreshCalls++; return Promise.reject(new TypeError("Failed to fetch")); }
-    if (url.includes("/v1/gym/water") && o && o.method === "PUT" && putCalls++ === 0) return Promise.resolve(new Response(JSON.stringify({ error: { message: "expired" } }), { status: 401, headers: { "Content-Type": "application/json" } }));
+    if (url.includes("/v1/gym/water/add") && o && o.method === "POST" && putCalls++ === 0) return Promise.resolve(new Response(JSON.stringify({ error: { message: "expired" } }), { status: 401, headers: { "Content-Type": "application/json" } }));
     return realFetch(u, o);
   };
   click('#dock [data-act="water-add"][data-d="1"]'); await sleep(800);
