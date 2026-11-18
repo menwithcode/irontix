@@ -354,7 +354,7 @@ Legal
 
 ## 18. Working agreements for this project
 
-- Do not commit or push from the old working folder. It still carries another organisation's git remotes. Work and push only from the repository folder that points to the Irontix repository.
+- Do not commit or push from the old working folder. Work and push only from the repository folder that points to the Irontix repository.
 - The owner runs git commands. AI assistants should edit files and run tests, then tell the owner what to commit.
 - Never paste secrets (keys, passwords, tokens, webhook URLs) into chats, issues or commits.
 - GIFs, `.env*` files, backups and logs are never committed.
