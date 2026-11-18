@@ -134,8 +134,7 @@ function openSheet(html, back) {
   $("sheet-content").innerHTML = html;
   $("sheet").classList.remove("hidden");
   $("sheet-back").classList.toggle("hidden", !back);
-  document.querySelector(".sheet-body").classList.toggle("has-back", !!back);
-  document.querySelector(".sheet-body").scrollTop = 0;
+  $("sheet-content").scrollTop = 0;                          // the header stays put; only this area scrolls
   S.back = back || null;
 }
 function closeSheet() { destroySheetMap(); $("sheet").classList.add("hidden"); $("sheet-content").innerHTML = ""; S.back = null; }

@@ -244,6 +244,7 @@ How `main.js` works:
 - Workout player (`P` state): rows for every set (logged ones filled, remaining ones shown as "Logged N of M sets"), rest timer, weight-check confirmation, extra set button, edit-today. Unfinished work is saved in `localStorage` under `wip` so closing the browser mid-workout loses nothing.
 - GIFs load from `VITE_ASSET_URL` (the CDN) when set.
 - All user-supplied text is escaped before it is put into HTML.
+- **Screen sizes (rule for every new screen or pop-up):** every pop-up uses the one shared container (`#sheet` with `.sheet-head` for the x and Back, and `#sheet-content` as the only scrolling area). Never put a close or Back button inside scrolling content, never size an overlay with `vh` alone or fixed pixels (use `dvh` with a `vh` fallback), and keep clear of the notch and home bar with `env(safe-area-inset-*)`. `testing/viewport/check_popups.cjs` opens every pop-up in Chrome at 10 phone, tablet and desktop sizes and checks that the x and Back stay on screen and tappable; add a new pop-up to its list.
 
 Admin portal (`admin.js`): 13 screens: Overview, Growth, Levels & plans, Engagement, Time in app, Features, Funnels, Coach interest, Reliability, Server load, Weekly engine, Invite links, People. The first screens use real data. Time in app, Features, Funnels and Coach interest need tracking that is not built yet (placeholders).
 
@@ -328,6 +329,7 @@ Cron entries needed on the server (check `crontab -l`): backup daily, `collect_s
 - Frontend: `testing/dom/flow_*.cjs` run the built bundle in jsdom against a live local backend (player, edit logged sets, recovery week, break mode, device save and refresh, admin portal with 39 checks, and more).
 - Simulation helpers for the weekly engine are in `testing/tools/` (oracle comparisons and multi-week simulations).
 - CI (`ci.yml`): backend job (validate dataset, migrate, pytest) and frontend job (`npm ci`, `npm run build`).
+- Layout (`layout.yml`, a separate workflow so it never blocks a deploy): builds the app, starts the backend and runs `testing/viewport/check_popups.cjs` in Chrome.
 
 ## 17. Open items and risks (as of 2026-11-14)
 

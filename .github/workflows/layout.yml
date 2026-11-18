@@ -1,0 +1,66 @@
+name: Layout
+
+# Opens every pop-up in a real Chrome at phone, tablet and desktop sizes and checks that the x and Back buttons stay on screen.
+# A separate workflow on purpose: a problem here never blocks the backend deploy (deploy.yml only waits for "CI").
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  popups:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: gym_app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      FLASK_ENV: development
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/gym_app
+      CORS_ORIGINS: http://localhost:5173
+      GYM_PER_SET_ENGINE: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m alembic upgrade head
+      - run: python -m app.gym.loader
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build the app for a backend on port 5070
+        working-directory: frontend
+        run: |
+          npm ci
+          VITE_API_URL=http://127.0.0.1:5070 npm run build
+      - name: Install the test browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y > /dev/null
+          npm i playwright-core
+          npx playwright-core install --with-deps chromium
+      - name: Start the backend
+        run: |
+          nohup python -c "from app import create_app; create_app().run(host='127.0.0.1', port=5070)" > backend.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:5070/v1/gym/meta > /dev/null && break; sleep 2; done
+          curl -fs http://127.0.0.1:5070/v1/gym/meta > /dev/null || { cat backend.log; exit 1; }
+      - name: Check every pop-up at every screen size
+        run: |
+          export CHROME_PATH="$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -1)"
+          HARNESS="$RUNNER_TEMP/pw" DIST="$GITHUB_WORKSPACE/frontend/dist" API=http://127.0.0.1:5070 CI=true node testing/viewport/check_popups.cjs
