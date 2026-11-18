@@ -18,8 +18,11 @@ jobs:
       - name: Prepare the SSH key
         run: |
           install -m 700 -d ~/.ssh
-          printf '%s\n' "${{ secrets.VM_SSH_KEY }}" | tr -d '\r' > ~/.ssh/deploy_key
+          # The key is stored as ONE line of base64 text (secret VM_SSH_KEY_B64) so pasting cannot change its line endings.
+          printf '%s' "${{ secrets.VM_SSH_KEY_B64 }}" | base64 -d | tr -d '\r' > ~/.ssh/deploy_key
+          printf '\n' >> ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
+          ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null || { echo "VM_SSH_KEY_B64 is not a valid private key"; exit 1; }
           ssh-keyscan -H "${{ secrets.VM_HOST }}" >> ~/.ssh/known_hosts
       - name: Update the server
         run: ssh -i ~/.ssh/deploy_key "${{ secrets.VM_USER }}@${{ secrets.VM_HOST }}" "bash /opt/gymapp/scripts/deploy.sh ${{ github.event.workflow_run.head_sha }}"
