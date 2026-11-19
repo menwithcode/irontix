@@ -69,6 +69,13 @@ def onboarding():
             plan_code=_opt_str(d, "plan_code"))), 201
 
 
+@bp.post("/tour-seen")
+@require_auth
+def tour_seen():
+    with session_scope() as s:
+        return jsonify(service.mark_tour_seen(s, g.user_id))
+
+
 @bp.get("/profile")
 @require_auth
 def get_profile():

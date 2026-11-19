@@ -167,11 +167,10 @@ async function flushPendingRevokes() {
 
 function signedOut(message) {
   const keepDraft = message ? store.get("gps_draft") : null;          // a session that ended by itself must not lose a recording
-  const keepRevoke = store.get("revoke_pending"), keepInvites = store.get("seen_invites");
+  const keepRevoke = store.get("revoke_pending");
   store.clear(); AT = RT = null; store.set("dev", DEVICE);
   if (keepDraft) store.set("gps_draft", keepDraft);
   if (keepRevoke) store.set("revoke_pending", keepRevoke);
-  if (keepInvites) store.set("seen_invites", keepInvites);
   Object.assign(S, { profile: null, plan: null, today: null, streak: null, entries: {}, chat: [], panel: null });
   closeSheet(); hideLevelGate(); view("auth");
   if (message) showAuthError(message);
@@ -214,9 +213,14 @@ async function route() {
   renderDock();
   greet();
   gpsOfferDraft();
-  if (store.get("tour_pending")) {                       // only right after sign-up, or the first time an invite link is opened
+  if (store.get("tour_pending")) {                       // right after sign-up, or when an invite link was just opened
     store.del("tour_pending");
-    openTour(0);
+    if (!S.profile.tour_seen && !tourShown) {            // the server remembers it per person: another phone, browser or chat app never shows it again
+      tourShown = true;
+      S.profile.tour_seen = true;
+      api("POST", "/v1/gym/tour-seen").catch(() => {});  // marked when it OPENS, so a refresh half way does not bring it back
+      openTour(0);
+    }
   }
 }
 
@@ -865,6 +869,7 @@ const TOUR_PAGES = [
 ];
 
 let tourStep = 0;
+let tourShown = false;               // the tour already opened in this page load
 
 function openTour(step = 0) {
   tourStep = Math.max(0, Math.min(step, TOUR_PAGES.length - 1));
@@ -876,7 +881,6 @@ function openTour(step = 0) {
 function closeTour() {
   const m = $("tour-modal");
   if (m) m.classList.add("hidden");
-  store.set("tour_seen", "1");
 }
 
 function renderTour() {
@@ -894,7 +898,7 @@ function renderTour() {
   const nextBtn = $("tour-next");
   if (nextBtn) {
     const isLast = tourStep === TOUR_PAGES.length - 1;
-    nextBtn.innerHTML = isLast ? "Start My First Workout &#128640;" : "Next &rsaquo;";
+    nextBtn.innerHTML = isLast ? "Start my workout" : "Next &rsaquo;";
     nextBtn.classList.toggle("finish", isLast);
   }
 
@@ -1267,7 +1271,7 @@ async function loadPeople() {
     const r = await api("GET", "/v1/relationships");
     const box = $("people"); if (!box) return;
     if (!r.relationships.length) { box.innerHTML = `<p class="muted">No one yet. Tap Invite someone.</p>`; return; }
-    box.innerHTML = r.relationships.map((x) => `<div class="card"><div class="row" style="flex-wrap:wrap;gap:6px"><div class="grow"><b>${esc(x.name)}</b><div class="muted small">${esc(cap(x.relation_type))} &middot; ${esc(x.status)}</div></div>
+    box.innerHTML = r.relationships.map((x) => `<div class="card"><div class="row" style="flex-wrap:wrap;gap:6px"><div class="grow${x.name.length > 20 ? " wide" : ""}"><b>${esc(x.name)}</b><div class="muted small">${esc(cap(x.relation_type))} &middot; ${esc(x.status)}</div></div>
       ${x.status === "active" ? `<button class="btn secondary small" data-act="view-person" data-id="${x.id}">View</button><button class="btn secondary small" data-act="pause-service" data-id="${x.id}">Pause service</button>` : ""}
       ${x.status === "paused" ? `<button class="btn small" data-act="start-service" data-id="${x.id}">Start service</button>` : ""}
       ${x.status === "pending" ? `<button class="btn secondary small" data-act="copy-invite" data-token="${esc(x.invite_token)}">Copy link</button>` : ""}
@@ -1335,9 +1339,7 @@ async function openInviteLink(token) {
     const d = await api("POST", "/v1/relationships/open", { invite_token: token });
     setTokens(d);
     store.del("em");                                       // the stored email belonged to whoever was signed in before
-    const key = "inv:" + String(token).slice(0, 16);
-    let seen = []; try { seen = JSON.parse(store.get("seen_invites") || "[]"); } catch { seen = []; }
-    if (!seen.includes(key)) { store.set("seen_invites", JSON.stringify(seen.concat(key).slice(-20))); store.set("tour_pending", "1"); }
+    store.set("tour_pending", "1");                        // whether the tour really shows is decided by the server (once per person)
     history.replaceState({}, "", location.pathname);
     await route();
   } catch (e) {
@@ -2237,7 +2239,6 @@ const actions = {
   },
   "tour-next": nextTour,
   "tour-prev": prevTour,
-  "tour-close": closeTour,
   "menu-tour": () => { closeSheet(); openTour(0); },
 };
 

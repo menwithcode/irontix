@@ -58,7 +58,7 @@ app/
   platform/           config, db, redis, errors, alerts (Slack), metrics, mailer, llm
 data/gym/             exercise dataset and validator
 frontend/             web app (index.html, admin.html, src/, public/)
-migrations/versions/  0001 to 0017
+migrations/versions/  0001 to 0018
 scripts/              backup_db.sh, deploy.sh, collect_server_metrics.py, cleanup_expired_refresh_tokens.py
 tests/                backend tests
 testing/dom/          frontend flow tests (jsdom) ; testing/tools/ manual scripts
@@ -84,7 +84,7 @@ Needs Python 3.11, Node 20+, PostgreSQL, Redis (optional locally, see below).
 
 In development, if Redis is unreachable the app falls back to in-memory fakeredis. In production it refuses to start without both Redis URLs.
 
-Tests: `python -m pytest tests` (about 450 tests). Dataset check: `python data/gym/validate_dataset.py`. Frontend flows: `testing/dom/flow_*.cjs` (see `testing/README.md`).
+Tests: `python -m pytest tests` (about 455 tests). Dataset check: `python data/gym/validate_dataset.py`. Frontend flows: `testing/dom/flow_*.cjs` (see `testing/README.md`).
 
 ## 5. Configuration (environment variables)
 
@@ -123,7 +123,7 @@ Accounts (`app/auth/models.py`)
 
 Gym (`app/gym/models.py`)
 - `gym_exercises`: the library (1,275 rows). Key fields: exercise_id (4-char text like `0576`), exercise_key, name, category (push/pull/legs), muscle_group, equipment, movement_type, load_type, per_side, level, priority, instructions (steps joined by `|`), start_weight_kg, levelup_weight_kg (the "ceiling milestone"; null for Elite and bodyweight), has_gif, is_curated (134 default staples used to build plans), review_flag/review_note.
-- `gym_profiles`: one per user: level, plan_code (`ppl_3day`/`ppl_6day`), age, onboarded_at.
+- `gym_profiles`: one per user: level, plan_code (`ppl_3day`/`ppl_6day`), age, onboarded_at, tour_seen_at (when the feature tour was first shown).
 - `gym_plan_entries`: the user's plan: day_category, position, exercise_id, sets (3), target_reps, working_weight_kg, ceiling fields, snapshot fields (`snap_*`, used by edit-today), locked, added_week, last_review_week, adjust_note. Unique per user and exercise.
 - `gym_set_logs`: each logged set: logged_on (IST date), set_number, reps (1 to 100), weight_kg (0 to 1000), flag (`light`/`heavy` when the user confirmed an unusual weight).
 - `gym_recovery_logs`: one recovery day per user per date, with the movement ids.
@@ -377,7 +377,7 @@ Legal
 
 1. Read the section above for the area you touch, then the code itself.
 2. Backend change: edit the code, add or update tests in `tests/`, run `python -m pytest tests`.
-3. Database change: add a new migration file in `migrations/versions/` (next number after `0017`), never edit an old one. Update the model. Test `alembic upgrade head` on a fresh database.
+3. Database change: add a new migration file in `migrations/versions/` (next number after `0018`), never edit an old one. Update the model. Test `alembic upgrade head` on a fresh database.
 4. Exercise data change: edit the CSV, run `python data/gym/validate_dataset.py`, then `python -m app.gym.loader`.
 5. New route: add it in the matching `routes.py`, document it in `API_REFERENCE.md`, protect it with `require_auth`, validate every input, return errors through `app/platform/errors.py`.
 6. Frontend change: `npm run build` must pass; run the matching `testing/dom/flow_*.cjs`; escape any user text put into HTML.

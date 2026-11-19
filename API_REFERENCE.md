@@ -23,7 +23,8 @@ Levels are cumulative: `easy < medium < hard < pro`. GIFs are served at `/static
 |---|---|
 | `GET /v1/gym/meta` | Public. Levels, plan codes, muscle groups, schedules, rep range. |
 | `POST /v1/gym/onboarding {age, level, plan_code}` | Saves the profile and builds the default plan. |
-| `GET/PUT /v1/gym/profile` | Level, plan code, age, `onboarded`, `is_managed`. `PUT {level?, plan_code?, age?}`. |
+| `GET/PUT /v1/gym/profile` | Level, plan code, age, `onboarded`, `tour_seen`, `is_managed`. `PUT {level?, plan_code?, age?}`. |
+| `POST /v1/gym/tour-seen` | The feature tour was shown to this person: remembered on the server (`tour_seen: true`), so it never shows again on another phone or browser. Safe to repeat; no body. |
 | `POST /v1/gym/plan/generate {level?, plan_code?}` | Rebuilds the plan from curated staples only. Each entry starts at `start_weight_kg`, 3 sets, 7 reps. |
 | `GET /v1/gym/plan` | `{level, plan_code, schedule, days: {push, pull, legs}}` with the full exercise for each entry. |
 | `GET /v1/gym/today` | Today's status (`lift`, `done`, `rest`, `recovery_done`), the category, the exercises with today's logged sets, and whether a recovery day is available. The muscle day slides: the next category is whatever follows the last one trained. |

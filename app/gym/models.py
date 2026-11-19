@@ -72,6 +72,7 @@ class GymProfile(Base):
     plan_code: Mapped[str] = mapped_column(String(16), nullable=False, default="ppl_3day")
     age: Mapped[int | None] = mapped_column(Integer)
     onboarded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    tour_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))   # when the feature tour was first shown to this person
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
 

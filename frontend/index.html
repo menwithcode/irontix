@@ -36,7 +36,7 @@
     <header class="top-bar">
       <nav class="pills" aria-label="Main">
         <button data-act="panel" data-name="dashboard">Dashboard</button>
-        <button data-act="today">What to do today</button>
+        <button data-act="today" aria-label="What to do today"><span class="lbl-long">What to do today</span><span class="lbl-short">Today</span></button>
         <button data-act="panel" data-name="library">Library</button>
       </nav>
       <button class="icon-btn hidden" id="h-gps" data-act="gps-open" aria-label="Run, walk or cycle">&#127939;<span id="h-gps-dot" class="gps-dot hidden"></span></button>
@@ -94,13 +94,12 @@
 </div>
 
 <div id="tour-modal" class="tour-modal hidden" role="dialog" aria-modal="true" aria-label="Feature Tour">
-  <div class="tour-backdrop" data-act="tour-close"></div>
+  <div class="tour-backdrop"></div>
   <div class="tour-container">
     <div class="tour-top">
       <div class="tour-progress" id="tour-pills"></div>
       <div class="tour-top-meta">
         <span class="tour-badge" id="tour-badge">Step 1 of 5</span>
-        <button class="tour-skip" data-act="tour-close" aria-label="Skip tour">Skip</button>
       </div>
     </div>
     <div id="tour-body" class="tour-body"></div>

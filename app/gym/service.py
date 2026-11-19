@@ -123,9 +123,19 @@ def profile_out(prof: GymProfile) -> dict:
     cfg = level_config()
     return {"level": prof.level, "plan_code": prof.plan_code, "age": prof.age,
             "onboarded": prof.onboarded_at is not None,
+            "tour_seen": prof.tour_seen_at is not None,
             "levels": [{"level": k, "label": v["label"], "visible_levels": v["visible"],
                         "exercises_per_day": v["counts"]} for k, v in sorted(cfg.items(), key=lambda kv: kv[1]["order"])],
             "plan_codes": list(PLAN_CODES)}
+
+
+def mark_tour_seen(session: Session, user_id: str) -> dict:
+    """The feature tour was shown to this person: remember it, so it never shows again on any phone or browser. Safe to repeat."""
+    prof = get_profile(session, user_id)
+    if prof.tour_seen_at is None:
+        prof.tour_seen_at = _now()
+        session.flush()
+    return {"tour_seen": True}
 
 
 def set_profile(session: Session, user_id: str, *, level: str | None = None,
